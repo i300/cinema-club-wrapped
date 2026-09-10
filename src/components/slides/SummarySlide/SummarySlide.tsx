@@ -80,9 +80,8 @@ const TopAtendeesCard = ({ stats }: { stats: Stats }) => {
 };
 
 const TopHostsCard = ({ stats }: { stats: Stats }) => {
-  if (!stats.topHosts) return null;
-
   const topHost = stats.topHosts[0];
+  if (!topHost) return null;
 
   return (
     <SummaryItemContainer title="Most Movies Chosen" subtitle={topHost.name}>
@@ -105,7 +104,7 @@ const SummarySlide = ({ stats }: { stats: Stats }) => {
         <SummaryItem
           icon="🎭"
           title="Top Genre"
-          subtitle={stats.topGenre!.genre}
+          subtitle={stats.topGenre?.genre}
         />
         <SummaryItem
           poster={stats.mostAttendedEvent}

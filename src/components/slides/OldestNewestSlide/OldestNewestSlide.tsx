@@ -3,9 +3,7 @@ import type { Stats } from "../../../types";
 
 const OldestNewestSlide = ({ stats }: { stats: Stats }) => {
   const decades = Object.entries(stats.decadeCounts)
-    // @ts-expect-error pre-existing bug: subtracting string keys yields NaN, so
-    // this sort is a no-op. Kept as-is to avoid a behavior change (see migration notes).
-    .sort((a, b) => a[0] - b[0])
+    .sort((a, b) => Number(a[0]) - Number(b[0]))
     .map(([decade, count]) => ({
       decade: `${decade}s`,
       count,

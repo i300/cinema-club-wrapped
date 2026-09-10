@@ -23,13 +23,14 @@ const MoviePoster = ({
   fallback = null,
 }: MoviePosterProps) => {
   const posterPath = typeof movie === "string" ? movie : movie?.posterPath;
-  const posterUrl = `https://image.tmdb.org/t/p/w500${posterPath}`;
   const altText =
     alt || (typeof movie === "object" ? movie?.title : "Movie poster");
 
-  if (!posterUrl) {
+  if (!posterPath) {
     return fallback;
   }
+
+  const posterUrl = `https://image.tmdb.org/t/p/w500${posterPath}`;
 
   return (
     <div

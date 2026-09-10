@@ -46,7 +46,7 @@ const YearWrapped = ({ movies }: YearWrappedProps) => {
 
   useEffect(() => {
     const handleResize = () => {
-      const containerWidth = containerRef.current!.offsetWidth || 1;
+      const containerWidth = containerRef.current?.offsetWidth || 1;
       const targetX = -index * containerWidth;
       x.set(targetX);
     };

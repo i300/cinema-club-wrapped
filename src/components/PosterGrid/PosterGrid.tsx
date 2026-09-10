@@ -29,7 +29,11 @@ const PosterGrid = ({ movies, className, cols = "4" }: PosterGridProps) => {
   return (
     <div className={clsx("grid gap-2 w-full", colsClass, className)}>
       {movies.map((movie, index) => (
-        <MoviePoster key={movie.id || index} movie={movie} alt={movie.title} />
+        <MoviePoster
+          key={movie.title ?? index}
+          movie={movie}
+          alt={movie.title}
+        />
       ))}
     </div>
   );

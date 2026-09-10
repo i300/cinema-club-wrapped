@@ -3,18 +3,18 @@ import ProfileImage from "../../ProfileImage/ProfileImage";
 import StatCard from "../../StatCard/StatCard";
 import PosterGrid from "../../PosterGrid/PosterGrid";
 import ScrollableFade from "../../ScrollableFade/ScrollableFade";
-import type { Stats } from "../../../types";
+import type { StatMovie, Stats, TopHost } from "../../../types";
 
 const TopHostSlide = ({ stats }: { stats: Stats }) => {
-  if (!stats.topHosts) return null;
-
   const topHost = stats.topHosts[0];
+  if (!topHost) return null;
+
   const topHostedMovies = stats.movies.filter((m) => m.host === topHost.name);
 
-  const secondPlace = stats.topHosts[1];
-  const secondPlaceMovies = stats.movies.filter(
-    (m) => m.host === secondPlace.name
-  );
+  const secondPlace: TopHost | undefined = stats.topHosts[1];
+  const secondPlaceMovies: StatMovie[] = secondPlace
+    ? stats.movies.filter((m) => m.host === secondPlace.name)
+    : [];
 
   return (
     <Slide className="flex flex-col items-center w-full mx-auto max-sm:h-full">
@@ -38,19 +38,24 @@ const TopHostSlide = ({ stats }: { stats: Stats }) => {
         )}
 
         {/* Second place host card */}
-        <StatCard secondary className="gap-2 flex-row justify-between!">
-          <div className="flex gap-2 items-center justify-center">
-            <ProfileImage name={secondPlace.name} className="w-14 h-14" />
-            <p className="text-5xl max-sm:text-4xl font-semibold text-white">
-              {secondPlace.name}
-            </p>
-          </div>
-          <p className="text-xl font-extralight italic">
-            {secondPlace.count} {secondPlace.count === 1 ? "movie" : "movies"}
-          </p>
-        </StatCard>
-        {secondPlaceMovies.length > 0 && (
-          <PosterGrid movies={secondPlaceMovies} cols="3" />
+        {secondPlace && (
+          <>
+            <StatCard secondary className="gap-2 flex-row justify-between!">
+              <div className="flex gap-2 items-center justify-center">
+                <ProfileImage name={secondPlace.name} className="w-14 h-14" />
+                <p className="text-5xl max-sm:text-4xl font-semibold text-white">
+                  {secondPlace.name}
+                </p>
+              </div>
+              <p className="text-xl font-extralight italic">
+                {secondPlace.count}{" "}
+                {secondPlace.count === 1 ? "movie" : "movies"}
+              </p>
+            </StatCard>
+            {secondPlaceMovies.length > 0 && (
+              <PosterGrid movies={secondPlaceMovies} cols="3" />
+            )}
+          </>
         )}
       </ScrollableFade>
     </Slide>

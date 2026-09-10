@@ -159,5 +159,4 @@ export type PopularMovie = StatMovie & { movieName: string };
 export interface PosterLike {
   posterPath?: string | null;
   title?: string;
-  id?: number;
 }
