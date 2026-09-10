@@ -22,7 +22,7 @@ npm run dev
 
 ### Adding New Movies
 
-1. Edit `src/data/movieList.js` and add your movie to the `movieList` array:
+1. Edit `src/data/2025/movieList.js` and add your movie to the `movieList` array:
    ```javascript
    {
      title: "Inception",
@@ -46,7 +46,7 @@ npm run dev
 
 4. Commit both files to git:
    ```bash
-   git add src/data/movieList.js src/data/enriched-movies.json
+   git add src/data/2025/movieList.js src/data/2025/enriched-movies.json
    git commit -m "Add new movie"
    ```
 

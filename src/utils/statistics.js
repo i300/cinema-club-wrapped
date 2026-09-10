@@ -1,4 +1,4 @@
-import { ratings, userToName } from "../data/ratings";
+import { ratings, userToName } from "../data/2025/ratings";
 
 // Helper function to get all valid reviews with calculated scores
 const getValidReviews = (ratingsData, userToNameMap) => {

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, animate } from "framer-motion";
-import enrichedMoviesData from "./data/enriched-movies.json";
+import enrichedMoviesData from "./data/2025/enriched-movies.json";
 import { calculateStats } from "./utils/statistics";
 import WelcomeSlide from "./components/slides/WelcomeSlide/WelcomeSlide";
 import TotalMoviesSlide from "./components/slides/TotalMoviesSlide/TotalMoviesSlide";

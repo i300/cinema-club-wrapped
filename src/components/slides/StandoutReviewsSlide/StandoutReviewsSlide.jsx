@@ -3,7 +3,7 @@ import ScrollableFade from "../../ScrollableFade/ScrollableFade";
 import StatCard from "../../StatCard/StatCard";
 import MoviePoster from "../../MoviePoster/MoviePoster";
 import ProfileImage from "../../ProfileImage/ProfileImage";
-import { userToName } from "../../../data/ratings";
+import { userToName } from "../../../data/2025/ratings";
 
 const StandoutReviewsSlide = ({ stats }) => {
   const moviesWithStandoutReviews =

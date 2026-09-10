@@ -28,7 +28,7 @@ const CAST_ANALYSIS_DEPTH = 10;
 
 // Import the movie list from the data file
 // We need to use dynamic import since we're in an async context
-const { movieList } = await import("../src/data/movieList.js");
+const { movieList } = await import("../src/data/2025/movieList.js");
 
 console.log(`Starting TMDB data fetch for ${movieList.length} movies...\n`);
 
@@ -144,7 +144,10 @@ if (enrichedMovies.length === 0) {
 }
 
 // Write to JSON file
-const outputPath = path.resolve(__dirname, "../src/data/enriched-movies.json");
+const outputPath = path.resolve(
+  __dirname,
+  "../src/data/2025/enriched-movies.json"
+);
 
 try {
   await fs.writeFile(
