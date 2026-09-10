@@ -1,130 +1,61 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useMotionValue, animate } from "framer-motion";
-import enrichedMoviesData from "./data/2025/enriched-movies.json";
-import { calculateStats } from "./utils/statistics";
-import WelcomeSlide from "./components/slides/WelcomeSlide/WelcomeSlide";
-import TotalMoviesSlide from "./components/slides/TotalMoviesSlide/TotalMoviesSlide";
-import TopGenreSlide from "./components/slides/TopGenreSlide/TopGenreSlide";
-import MostAttendedEventSlide from "./components/slides/MostAttendedEventSlide/MostAttendedEventSlide";
-import TopHostSlide from "./components/slides/TopHostSlide/TopHostSlide";
-import TopAttendeeSlide from "./components/slides/TopAttendeeSlide/TopAttendeeSlide";
-import TopMoviesSlide from "./components/slides/TopMoviesSlide/TopMoviesSlide";
-import StandoutReviewsSlide from "./components/slides/StandoutReviewsSlide/StandoutReviewsSlide";
-import BustOfTheYearSlide from "./components/slides/BustOfTheYearSlide/BustOfTheYearSlide";
-import SummarySlide from "./components/slides/SummarySlide/SummarySlide";
-import ProgressBar from "./components/ProgressBar/ProgressBar";
-import DirectorsCommentarySlide from "./components/slides/DirectorsCommentarySlide/DirectorsCommentarySlide";
+import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import enrichedMovies2025 from "./data/2025/enriched-movies.json";
+import AppBackground from "./components/AppBackground/AppBackground";
+import BackButton from "./components/BackButton/BackButton";
+import LandingPage from "./components/LandingPage/LandingPage";
+import YearWrapped from "./components/YearWrapped/YearWrapped";
+import ComingSoon from "./components/ComingSoon/ComingSoon";
+
+const fade = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
+  transition: { duration: 0.35, ease: "easeInOut" },
+};
 
 function App() {
-  const [index, setIndex] = useState(0);
-  const containerRef = useRef(null);
-  const x = useMotionValue(0);
-
-  const stats = calculateStats(enrichedMoviesData);
-
-  const slides = [
-    <WelcomeSlide key="welcome" />,
-    <TotalMoviesSlide key="total" stats={stats} />,
-    <TopGenreSlide key="genre" stats={stats} />,
-    <MostAttendedEventSlide key="most-attended" stats={stats} />,
-    <TopHostSlide key="top-host" stats={stats} />,
-    <TopAttendeeSlide key="top-attendee" stats={stats} />,
-    <StandoutReviewsSlide key="standout-reviews" stats={stats} />,
-    <BustOfTheYearSlide key="bust" stats={stats} />,
-    <TopMoviesSlide key="top-movies" stats={stats} />,
-    <SummarySlide key="summary" stats={stats} />,
-    <DirectorsCommentarySlide />,
-  ];
+  // null means the landing page is showing
+  const [year, setYear] = useState(null);
 
   useEffect(() => {
-    const handleResize = () => {
-      const containerWidth = containerRef.current.offsetWidth || 1;
-      const targetX = -index * containerWidth;
-      x.set(targetX);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [index, x]);
+    if (year === null) {
+      return;
+    }
 
-  useEffect(() => {
     const handleKeyDown = (e) => {
-      let newIndex = -1;
-      if (e.key === "ArrowRight" || e.key === " ") {
-        e.preventDefault();
-        newIndex = Math.min(slides.length - 1, index + 1);
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        newIndex = Math.max(0, index - 1);
-      } else {
-        return;
+      if (e.key === "Escape") {
+        setYear(null);
       }
-
-      setIndex(newIndex);
-      const containerWidth = containerRef.current?.offsetWidth || 1;
-      const targetX = -newIndex * containerWidth;
-      animate(x, targetX, {
-        type: "spring",
-        stiffness: 300,
-        damping: 30,
-      });
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [slides.length, index, x]);
-
-  if (!stats) {
-    return null;
-  }
+  }, [year]);
 
   return (
-    <div className="w-full h-full flex flex-col justify-center items-center relative overflow-hidden scrollbar-custom">
-      <ProgressBar totalSlides={slides.length} currentSlide={index} />
+    <div className="w-full h-full relative overflow-hidden">
+      <AppBackground theme={year ?? "landing"} />
 
-      <div className="w-full h-full pt-16 pb-2 max-md:pt-12 relative overflow-hidden">
-        <motion.div
-          className="flex h-full cursor-grab active:cursor-grabbing select-none"
-          ref={containerRef}
-          drag="x"
-          dragElastic={0.1}
-          dragDirectionLock
-          dragMomentum={false}
-          onDragEnd={(_, info) => {
-            const containerWidth = containerRef.current?.offsetWidth || 1;
-            const offset = info.offset.x;
-            const velocity = info.velocity.x;
-            let newIndex = index;
-            // If fast swipe, use velocity
-            if (Math.abs(velocity) > 500) {
-              newIndex = velocity > 0 ? index - 1 : index + 1;
-            }
-            // Otherwise use offset threshold (30% of container width)
-            else if (Math.abs(offset) > containerWidth * 0.3) {
-              newIndex = offset > 0 ? index - 1 : index + 1;
-            }
-            // Clamp index
-            newIndex = Math.max(0, Math.min(slides.length - 1, newIndex));
-            setIndex(newIndex);
-
-            const targetX = -newIndex * containerWidth;
-            animate(x, targetX, {
-              type: "spring",
-              stiffness: 300,
-              damping: 30,
-            });
-          }}
-          style={{ x }}
-        >
-          {slides.map((slide, i) => (
-            <div
-              key={i}
-              className="w-full h-full flex shrink-0 items-start md:justify-center md:items-center px-2"
-            >
-              {slide}
-            </div>
-          ))}
-        </motion.div>
+      <div className="w-full h-full relative">
+        <AnimatePresence mode="wait">
+          {year === null ? (
+            <motion.div key="landing" className="w-full h-full" {...fade}>
+              <LandingPage onSelectYear={setYear} />
+            </motion.div>
+          ) : (
+            <motion.div key={year} className="w-full h-full" {...fade}>
+              {year === 2025 ? (
+                <YearWrapped movies={enrichedMovies2025} />
+              ) : (
+                <ComingSoon year={year} />
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
+
+      {year !== null && <BackButton onClick={() => setYear(null)} />}
     </div>
   );
 }

@@ -18,6 +18,18 @@
   --gradient-summary: linear-gradient(135deg, #868f96 0%, #596164 100%);
 
   --gradient-app: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  --gradient-landing: linear-gradient(
+    160deg,
+    #2b1245 0%,
+    #45205e 45%,
+    #150f26 100%
+  );
+  --gradient-2026: linear-gradient(
+    160deg,
+    #06202a 0%,
+    #0d3f45 45%,
+    #08131e 100%
+  );
   --gradient-card: linear-gradient(
     147.68deg,
     rgb(142, 45, 226) 17.394%,
@@ -135,6 +147,25 @@
   background: var(--gradient-decade-bar);
 }
 
+/* Background themes, cross-faded by AppBackground when switching years */
+.theme-landing {
+  background: var(--gradient-landing);
+}
+
+.theme-2025 {
+  background: var(--gradient-app);
+}
+
+.theme-2026 {
+  background: var(--gradient-2026);
+}
+
+@media (max-width: 768px) {
+  .theme-2025 {
+    background: hsl(240, 28%, 7%);
+  }
+}
+
 /* Global scrollbar styling */
 .scrollbar-custom {
   scrollbar-width: thin;
@@ -163,18 +194,13 @@
 
   color-scheme: dark;
   color: #ffffff;
-  background: var(--gradient-app);
+  /* Flat base behind the animated theme layers */
+  background: #150f26;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-@media (max-width: 768px) {
-  :root {
-    background: hsl(240, 28%, 7%);
-  }
 }
 
 body {

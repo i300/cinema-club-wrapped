@@ -1,8 +1,17 @@
 import { motion } from 'framer-motion';
+import clsx from 'clsx';
 
-const ProgressBar = ({ totalSlides, currentSlide }) => {
+const ProgressBar = ({ totalSlides, currentSlide, inset = false }) => {
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 w-[calc(100%-4rem)] max-w-[900px] flex gap-1.5 z-[1000] md:top-6 max-md:top-4 max-md:w-[calc(100%-2rem)] max-md:gap-1">
+    <div
+      className={clsx(
+        "fixed top-6 left-1/2 -translate-x-1/2 max-w-[900px] flex gap-1.5 z-[1000] md:top-6 max-md:top-4 max-md:gap-1",
+        // Leave room for the back button in the left gutter
+        inset
+          ? "w-[calc(100%-9rem)] max-md:w-[calc(100%-8rem)]"
+          : "w-[calc(100%-4rem)] max-md:w-[calc(100%-2rem)]"
+      )}
+    >
       {Array.from({ length: totalSlides }).map((_, index) => (
         <div key={index} className="flex-1 h-[3px] bg-white/25 rounded-[2px] overflow-hidden max-md:h-[2px]">
           <motion.div
