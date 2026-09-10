@@ -22,14 +22,15 @@ npm run dev
 
 ### Adding New Movies
 
-1. Edit `src/data/2025/movieList.js` and add your movie to the `movieList` array:
-   ```javascript
+1. Edit `src/data/2025/movieList.ts` and add your movie to the `movieList` array:
+   ```typescript
    {
      title: "Inception",
      year: 2010,
      watchedDate: "2026-01-15",
      eventName: "Mind Bender Night",
-     attendees: ["Jerry", "Nir", "Alex"]
+     attendees: ["Jerry", "Nir", "Alex"],
+     host: "Jerry"
    }
    ```
 
@@ -46,7 +47,7 @@ npm run dev
 
 4. Commit both files to git:
    ```bash
-   git add src/data/2025/movieList.js src/data/2025/enriched-movies.json
+   git add src/data/2025/movieList.ts src/data/2025/enriched-movies.json
    git commit -m "Add new movie"
    ```
 
@@ -70,7 +71,12 @@ This app uses pre-fetched data from The Movie Database (TMDB) to display movie s
 ## Tech Stack
 
 - React 19
+- TypeScript
 - Vite
 - Framer Motion
 - Tailwind CSS
 - TMDB API
+
+> The `fetch-tmdb` script is run directly with `node scripts/fetch-tmdb-data.ts`
+> and relies on Node's built-in TypeScript type stripping, so it needs Node 22.18+
+> (or 23.6+).
