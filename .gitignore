@@ -26,3 +26,9 @@ dist-ssr
 
 # Playwright MCP screenshots and logs
 .playwright-mcp/
+
+# Letterboxd scraper page cache (letterboxd-diary-csv skill)
+.letterboxd_cache/
+
+# Claude Code local settings and skills
+.claude/

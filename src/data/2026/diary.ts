@@ -5,9 +5,27 @@ import csv from "./letterboxd_2026_diary.csv?raw";
  * The 2026 diary — the single source of truth for the personal year in review.
  * Edit the CSV to change the deck; nothing here or in the slides is hardcoded.
  *
- * Columns: Date Watched, Movie, Release Year, Director, Liked,
- *          People Watched With, Favorite Rank, Location
+ * Columns are read by header name, so their order doesn't matter (the
+ * letterboxd-diary-csv export puts Location before Favorite Rank):
+ *   required: Date Watched, Movie, Release Year, Director, Liked,
+ *             People Watched With
+ *   optional: Favorite Rank, Location
  */
+
+const REQUIRED_COLUMNS = [
+  "Date Watched",
+  "Movie",
+  "Release Year",
+  "Director",
+  "Liked",
+  "People Watched With",
+] as const;
+
+const OPTIONAL_COLUMNS = ["Favorite Rank", "Location"] as const;
+
+type Column =
+  | (typeof REQUIRED_COLUMNS)[number]
+  | (typeof OPTIONAL_COLUMNS)[number];
 
 /** Split one CSV line on commas, respecting double-quoted fields. */
 const splitRow = (line: string): string[] => {
@@ -41,7 +59,7 @@ const splitRow = (line: string): string[] => {
 const LOCATION_PLACEHOLDER = "TBD";
 
 /** A blank or placeholder location is unknown, not a venue called "TBD". */
-const parseLocation = (raw: string | undefined): string | null =>
+const parseLocation = (raw: string): string | null =>
   raw && raw !== LOCATION_PLACEHOLDER ? raw : null;
 
 const parseDiary = (raw: string): DiaryEntry[] => {
@@ -50,18 +68,33 @@ const parseDiary = (raw: string): DiaryEntry[] => {
     .map((line) => line.trim())
     .filter(Boolean);
 
-  // Drop the header row.
+  if (lines.length === 0) return [];
+
+  // Map each column name to its position from the header row.
+  const header = splitRow(lines[0]);
+  const missing = REQUIRED_COLUMNS.filter((name) => !header.includes(name));
+  if (missing.length > 0) {
+    throw new Error(
+      `letterboxd_2026_diary.csv is missing column(s): ${missing.join(", ")}`
+    );
+  }
+
   return lines.slice(1).map((line) => {
-    const [
-      date,
-      title,
-      releaseYear,
-      director,
-      liked,
-      people,
-      favoriteRank,
-      location,
-    ] = splitRow(line);
+    const fields = splitRow(line);
+    /** The cell under `name`, or "" when the column or cell is absent. */
+    const get = (name: Column): string => {
+      const position = header.indexOf(name);
+      return position >= 0 ? (fields[position] ?? "") : "";
+    };
+
+    const date = get("Date Watched");
+    const title = get("Movie");
+    const releaseYear = get("Release Year");
+    const director = get("Director");
+    const liked = get("Liked");
+    const people = get("People Watched With");
+    const favoriteRank = get("Favorite Rank");
+    const location = get("Location");
 
     return {
       date,
