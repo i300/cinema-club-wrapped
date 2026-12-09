@@ -1,57 +1,57 @@
-Date Watched,Movie,Liked,People Watched With,Favorite Rank
-2026-01-01,No Other Choice,Yes,"zoe, mo",5
-2026-01-08,Burn After Reading,No,,
-2026-01-13,Speed Racer,Yes,"jojo, sam, tessa, michael, juliet, alex, brenna, zoe, nir",4
-2026-01-16,Only the River Flows,No,"zoe, mo",
-2026-01-19,The Naked Gun: From the Files of Police Squad!,Yes,zoe,
-2026-01-24,Avatar: Fire and Ash,Yes,jeremy,
-2026-01-25,Fargo,Yes,zoe,
-2026-02-07,Scarlet,No,"zoe, victoria, mo",
-2026-02-28,Hard Boiled,Yes,"zoe, mo",12
-2026-03-07,Shutter Island,Yes,,2
-2026-03-13,Weapons,No,zoe,
-2026-03-16,Tenet,Yes,"alex, nir",
-2026-03-22,Project Hail Mary,No,"zoe, michael, alex, nir, jojo, jcs, brenna, juliet, eric, tessa, rohan, sam, peter",
-2026-03-23,V for Vendetta,Yes,"nir, alex, juliet, brenna, michael, jojo, sam",3
-2026-03-31,Arrival,Yes,"alex, brenna, michael, nir",10
-2026-04-03,The Drama,No,zoe,
-2026-04-04,Shaun of the Dead,Yes,zoe,
-2026-04-06,The Super Mario Galaxy Movie,No,"zoe, nir, michael, jojo, alex, brenna, tessa, sam",
-2026-04-09,The Emperor's New Groove,Yes,zoe,
-2026-04-20,Speed Racer,Yes,"alex, michael, nir",4
-2026-04-21,Gone Girl,Yes,"nir, jojo, alex, brenna, michael, juliet, sam",9
-2026-04-25,Zodiac,No,,
-2026-04-26,Gangs of New York,No,callie,
-2026-05-03,Django Unchained,Yes,,
-2026-05-07,Interstellar,Yes,"alex, nir",6
-2026-05-14,Best in Show,Yes,zoe,
-2026-05-15,Arco,No,jojo,
-2026-05-16,Cure,Yes,"zoe, mo",
-2026-05-20,By Design,No,zoe,
-2026-05-22,I Love Boosters,Yes,zoe,
-2026-05-24,Top Gun: Maverick,Yes,caroline,
-2026-05-24,The Fall,Yes,caroline,
-2026-06-09,Ocean's Eight,No,"jojo, michael, alex, nir, brenna, sam",
-2026-06-20,Lady Vengeance,No,,
-2026-06-24,The Prestige,Yes,"zoe, mo",1
-2026-06-27,Batman Begins,Yes,zoe,
-2026-06-28,Disclosure Day,No,"zoe, victoria",
-2026-07-01,The Dark Knight,Yes,"zoe, michael",7
-2026-07-06,Catch Me If You Can,Yes,,
-2026-07-09,"The French Dispatch of the Liberty, Kansas Evening Sun",Yes,,
-2026-07-09,The Death of Stalin,No,,
-2026-07-11,The Life Aquatic with Steve Zissou,No,,
-2026-07-12,Star Wars,No,,
-2026-07-13,The Fugitive,Yes,,8
-2026-07-15,The Sound of Music,Yes,zoe,
-2026-07-16,Inglourious Basterds,Yes,,
-2026-07-18,The Odyssey,No,"zoe, michael, alex, nir, brenna",
-2026-07-21,The Lobster,No,zoe,
-2026-08-04,Spider-Man: No Way Home,No,"jojo, juliet, eric",
-2026-08-08,Spider-Man: Brand New Day,Yes,zoe,
-2026-08-10,The Big Lebowski,Yes,"michael, alex, nir, cameron, michaela",
-2026-08-14,The Informant!,Yes,"michael, nir",
-2026-08-22,Inglourious Basterds,Yes,brenna,
-2026-08-22,The Hunt,No,brenna,
-2026-08-23,Teenage Sex and Death at Camp Miasma,Yes,zoe,11
-2026-09-01,Coyote vs. Acme,Yes,"zoe, alex, michael, nir",
+Date Watched,Movie,Release Year,Director,Liked,People Watched With,Favorite Rank,Location
+2026-01-01,No Other Choice,2025,Park Chan-wook,Yes,"zoe, mo",5,TBD
+2026-01-08,Burn After Reading,2008,"Joel Coen, Ethan Coen",No,,,TBD
+2026-01-13,Speed Racer,2008,"Lana Wachowski, Lilly Wachowski",Yes,"jojo, sam, tessa, michael, juliet, alex, brenna, zoe, nir",4,TBD
+2026-01-16,Only the River Flows,2023,Wei Shujun,No,"zoe, mo",,TBD
+2026-01-19,The Naked Gun: From the Files of Police Squad!,1988,David Zucker,Yes,zoe,,TBD
+2026-01-24,Avatar: Fire and Ash,2025,James Cameron,Yes,jeremy,,TBD
+2026-01-25,Fargo,1996,"Joel Coen, Ethan Coen",Yes,zoe,,TBD
+2026-02-07,Scarlet,2025,Mamoru Hosoda,No,"zoe, victoria, mo",,TBD
+2026-02-28,Hard Boiled,1992,John Woo,Yes,"zoe, mo",12,TBD
+2026-03-07,Shutter Island,2010,Martin Scorsese,Yes,,2,TBD
+2026-03-13,Weapons,2025,Zach Cregger,No,zoe,,TBD
+2026-03-16,Tenet,2020,Christopher Nolan,Yes,"alex, nir",,TBD
+2026-03-22,Project Hail Mary,2026,"Phil Lord, Christopher Miller",No,"zoe, michael, alex, nir, jojo, jcs, brenna, juliet, eric, tessa, rohan, sam, peter",,TBD
+2026-03-23,V for Vendetta,2005,James McTeigue,Yes,"nir, alex, juliet, brenna, michael, jojo, sam",3,TBD
+2026-03-31,Arrival,2016,Denis Villeneuve,Yes,"alex, brenna, michael, nir",10,TBD
+2026-04-03,The Drama,2026,Kristoffer Borgli,No,zoe,,TBD
+2026-04-04,Shaun of the Dead,2004,Edgar Wright,Yes,zoe,,TBD
+2026-04-06,The Super Mario Galaxy Movie,2026,"Aaron Horvath, Michael Jelenic",No,"zoe, nir, michael, jojo, alex, brenna, tessa, sam",,TBD
+2026-04-09,The Emperor's New Groove,2000,Mark Dindal,Yes,zoe,,TBD
+2026-04-20,Speed Racer,2008,"Lana Wachowski, Lilly Wachowski",Yes,"alex, michael, nir",4,TBD
+2026-04-21,Gone Girl,2014,David Fincher,Yes,"nir, jojo, alex, brenna, michael, juliet, sam",9,TBD
+2026-04-25,Zodiac,2007,David Fincher,No,,,TBD
+2026-04-26,Gangs of New York,2002,Martin Scorsese,No,callie,,TBD
+2026-05-03,Django Unchained,2012,Quentin Tarantino,Yes,,,TBD
+2026-05-07,Interstellar,2014,Christopher Nolan,Yes,"alex, nir",6,TBD
+2026-05-14,Best in Show,2000,Christopher Guest,Yes,zoe,,TBD
+2026-05-15,Arco,2025,Ugo Bienvenu,No,jojo,,TBD
+2026-05-16,Cure,1997,Kiyoshi Kurosawa,Yes,"zoe, mo",,TBD
+2026-05-20,By Design,2025,Amanda Kramer,No,zoe,,TBD
+2026-05-22,I Love Boosters,2026,Boots Riley,Yes,zoe,,TBD
+2026-05-24,Top Gun: Maverick,2022,Joseph Kosinski,Yes,caroline,,TBD
+2026-05-24,The Fall,2006,Tarsem Singh,Yes,caroline,,TBD
+2026-06-09,Ocean's Eight,2018,Gary Ross,No,"jojo, michael, alex, nir, brenna, sam",,TBD
+2026-06-20,Lady Vengeance,2005,Park Chan-wook,No,,,TBD
+2026-06-24,The Prestige,2006,Christopher Nolan,Yes,"zoe, mo",1,TBD
+2026-06-27,Batman Begins,2005,Christopher Nolan,Yes,zoe,,TBD
+2026-06-28,Disclosure Day,2026,Steven Spielberg,No,"zoe, victoria",,TBD
+2026-07-01,The Dark Knight,2008,Christopher Nolan,Yes,"zoe, michael",7,TBD
+2026-07-06,Catch Me If You Can,2002,Steven Spielberg,Yes,,,TBD
+2026-07-09,"The French Dispatch of the Liberty, Kansas Evening Sun",2021,Wes Anderson,Yes,,,TBD
+2026-07-09,The Death of Stalin,2017,Armando Iannucci,No,,,TBD
+2026-07-11,The Life Aquatic with Steve Zissou,2004,Wes Anderson,No,,,TBD
+2026-07-12,Star Wars,1977,George Lucas,No,,,TBD
+2026-07-13,The Fugitive,1993,Andrew Davis,Yes,,8,TBD
+2026-07-15,The Sound of Music,1965,Robert Wise,Yes,zoe,,TBD
+2026-07-16,Inglourious Basterds,2009,Quentin Tarantino,Yes,,,TBD
+2026-07-18,The Odyssey,2026,Christopher Nolan,No,"zoe, michael, alex, nir, brenna",,TBD
+2026-07-21,The Lobster,2015,Yorgos Lanthimos,No,zoe,,TBD
+2026-08-04,Spider-Man: No Way Home,2021,Jon Watts,No,"jojo, juliet, eric",,TBD
+2026-08-08,Spider-Man: Brand New Day,2026,Destin Daniel Cretton,Yes,zoe,,TBD
+2026-08-10,The Big Lebowski,1998,"Joel Coen, Ethan Coen",Yes,"michael, alex, nir, cameron, michaela",,TBD
+2026-08-14,The Informant!,2009,Steven Soderbergh,Yes,"michael, nir",,TBD
+2026-08-22,Inglourious Basterds,2009,Quentin Tarantino,Yes,brenna,,TBD
+2026-08-22,The Hunt,2012,Thomas Vinterberg,No,brenna,,TBD
+2026-08-23,Teenage Sex and Death at Camp Miasma,2026,Jane Schoenbrun,Yes,zoe,11,TBD
+2026-09-01,Coyote vs. Acme,2026,Dave Green,Yes,"zoe, alex, michael, nir",,TBD

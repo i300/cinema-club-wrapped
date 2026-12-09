@@ -11,7 +11,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "fetch-tmdb": "node scripts/fetch-tmdb-data.ts"
+    "fetch-tmdb": "node scripts/fetch-tmdb-data.ts",
+    "fetch-tmdb-2026": "node scripts/fetch-tmdb-2026.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

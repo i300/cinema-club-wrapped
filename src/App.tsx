@@ -5,6 +5,7 @@ import AppBackground from "./components/AppBackground/AppBackground";
 import BackButton from "./components/BackButton/BackButton";
 import LandingPage from "./components/LandingPage/LandingPage";
 import YearWrapped from "./components/YearWrapped/YearWrapped";
+import Wrapped2026 from "./components/Wrapped2026/Wrapped2026";
 import ComingSoon from "./components/ComingSoon/ComingSoon";
 import type { EnrichedMovie } from "./types";
 
@@ -50,6 +51,8 @@ function App() {
             <motion.div key={year} className="w-full h-full" {...fade}>
               {year === 2025 ? (
                 <YearWrapped movies={enrichedMovies2025} />
+              ) : year === 2026 ? (
+                <Wrapped2026 />
               ) : (
                 <ComingSoon year={year} />
               )}

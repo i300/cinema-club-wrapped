@@ -41,6 +41,18 @@
     rgba(74, 0, 224, 0.1) 82.606%
   );
 
+  /* 2026 — "Projector Amber": warm accents on the existing deep-teal base */
+  --gradient-card-2026: linear-gradient(
+    147.68deg,
+    #0e4c52 17.394%,
+    #0a2f38 82.606%
+  );
+  --gradient-card-2026-secondary: linear-gradient(
+    147.68deg,
+    rgba(14, 76, 82, 0.35) 17.394%,
+    rgba(10, 47, 56, 0.35) 82.606%
+  );
+
   --gradient-avatar: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --gradient-overlay: linear-gradient(
     to top,
@@ -54,6 +66,14 @@
   --color-gold: #ffd700;
   --color-bust: #ff6b6b;
   --color-purple-primary: #8e2de2;
+
+  /* 2026 accents */
+  --color-projector: #f2b44a;
+  --color-marquee: #ff7a5c;
+  --color-mist: #8fb3b0;
+
+  /* 2026 display face */
+  --font-marquee: "Oswald", "Helvetica Neue", Arial, sans-serif;
 
   /* Custom shadows */
   --shadow-slide: 0 20px 60px rgba(0, 0, 0, 0.4);
@@ -163,6 +183,25 @@
 @media (max-width: 768px) {
   .theme-2025 {
     background: hsl(240, 28%, 7%);
+  }
+}
+
+/*
+ * Retint every StatCard in the 2026 deck by overriding the tokens the shared
+ * `bg-gradient-card*` / `border-purple-primary` utilities resolve at use time.
+ * No component change needed — scope this class onto the deck wrapper.
+ */
+.cards-2026 {
+  --gradient-card: var(--gradient-card-2026);
+  --gradient-card-secondary: var(--gradient-card-2026-secondary);
+  --color-purple-primary: #176f74;
+}
+
+/* Scrollable without a visible scrollbar (e.g. the person carousel) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 

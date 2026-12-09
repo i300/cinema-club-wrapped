@@ -1,0 +1,803 @@
+{
+  "No Other Choice": {
+    "title": "No Other Choice",
+    "year": 2025,
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Thriller"
+    ],
+    "director": "Park Chan-wook",
+    "runtime": 139,
+    "rating": 7.519,
+    "posterPath": "/vc2S0dvgpsM0XfSiXZDMVkRCSSU.jpg",
+    "backdropPath": "/1eM6Ey1FzpgJigrxRiSYtntSWq7.jpg",
+    "overview": "After being laid off and humiliated by a ruthless job market, a veteran paper mill manager descends into violence in a desperate bid to reclaim his dignity."
+  },
+  "Burn After Reading": {
+    "title": "Burn After Reading",
+    "year": 2008,
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "director": "Ethan Coen, Joel Coen",
+    "runtime": 96,
+    "rating": 6.679,
+    "posterPath": "/jdwSkQu3XirmX18MNj8CqFWsCk.jpg",
+    "backdropPath": "/dGaV9hfxztBIaCs0MsMlamRw9hC.jpg",
+    "overview": "When a disc containing memoirs of a former CIA analyst falls into the hands of gym employees, Linda and Chad, they see a chance to make enough money for Linda to have life-changing cosmetic surgery. Predictably, events whirl out of control for the duo, and those in their orbit."
+  },
+  "Speed Racer": {
+    "title": "Speed Racer",
+    "year": 2008,
+    "genres": [
+      "Family",
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "director": "Lana Wachowski, Lilly Wachowski",
+    "runtime": 135,
+    "rating": 6.385,
+    "posterPath": "/rVNpkV6ksY1hqjkun1WCTxqyK9v.jpg",
+    "backdropPath": "/4CLeg52cRU2hBZk2O6bvsAf57sD.jpg",
+    "overview": "Speed Racer is a young and brilliant racing driver. When corruption in the racing leagues costs his brother his life, Speed must team up with the police and the mysterious Racer X to bring an end to the corruption and criminal activities."
+  },
+  "Only the River Flows": {
+    "title": "Only the River Flows",
+    "year": 2023,
+    "genres": [
+      "Thriller",
+      "Drama",
+      "Crime"
+    ],
+    "director": "Wei Shujun",
+    "runtime": 102,
+    "rating": 6.4,
+    "posterPath": "/qdlcJnXY63t17xKFfROfafTbXsD.jpg",
+    "backdropPath": "/jZjzMYXD8H9gnS1GMORTPynrHXI.jpg",
+    "overview": "Dedicated police detective Ma Zhe is tasked with solving a series of brutal murders in a rural Chinese town. As pressure mounts from his superiors, a hasty arrest is made, but while his colleagues celebrate, several clues push Ma Zhe deeper into a desperate investigation of his own."
+  },
+  "The Naked Gun: From the Files of Police Squad!": {
+    "title": "The Naked Gun: From the Files of Police Squad!",
+    "year": 1988,
+    "genres": [
+      "Comedy",
+      "Crime"
+    ],
+    "director": "David Zucker",
+    "runtime": 86,
+    "rating": 7.281,
+    "posterPath": "/zT0mhZqZQJE1gSY5Eg9qcGP4NYo.jpg",
+    "backdropPath": "/qpjuVCGZvNsbDa4UyxrbAa4Dno3.jpg",
+    "overview": "When the bumbling Lieutenant Frank Drebin investigates events following the shooting of his partner, he stumbles upon an attempt to assassinate Queen Elizabeth II."
+  },
+  "Avatar: Fire and Ash": {
+    "title": "Avatar: Fire and Ash",
+    "year": 2025,
+    "genres": [
+      "Science Fiction",
+      "Adventure",
+      "Fantasy"
+    ],
+    "director": "James Cameron",
+    "runtime": 198,
+    "rating": 7.645,
+    "posterPath": "/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
+    "backdropPath": "/u8DU5fkLoM5tTRukzPC31oGPxaQ.jpg",
+    "overview": "In the wake of the devastating war against the RDA and the loss of their eldest son, Jake Sully and Neytiri face a new threat on Pandora: the Ash People, a violent and power-hungry Na'vi tribe led by the ruthless Varang. Jake's family must fight for their survival and the future of Pandora in a conflict that pushes them to their emotional and physical limits."
+  },
+  "Fargo": {
+    "title": "Fargo",
+    "year": 1996,
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "director": "Joel Coen",
+    "runtime": 98,
+    "rating": 7.849,
+    "posterPath": "/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
+    "backdropPath": "/747dgDfL5d8esobk7h4odaOFhUq.jpg",
+    "overview": "Jerry, a small-town Minnesota car salesman is bursting at the seams with debt... but he's got a plan. He's going to hire two thugs to kidnap his wife in a scheme to collect a hefty ransom from his wealthy father-in-law. It's going to be a snap and nobody's going to get hurt... until people start dying. Enter Police Chief Marge, a coffee-drinking, parka-wearing - and extremely pregnant - investigator who'll stop at nothing to get her man. And if you think her small-time investigative skills will give the crooks a run for their ransom... you betcha!"
+  },
+  "Scarlet": {
+    "title": "Scarlet",
+    "year": 2025,
+    "genres": [
+      "Animation",
+      "Action",
+      "Drama",
+      "Science Fiction"
+    ],
+    "director": "Mamoru Hosoda",
+    "runtime": 112,
+    "rating": 7.008,
+    "posterPath": "/2O2tOyS4kvO9GtFPHpWmbXvfRQv.jpg",
+    "backdropPath": "/4ZZiOP4Imzv6ULF9QczvfQ1VdEO.jpg",
+    "overview": "After failing to avenge her father's murder, Princess Scarlet, wakes up in the \"Land of the Dead.\" In this world filled with madness, if she does not achieve her revenge against her nemesis and reach the \"No End Place,\" she will become \"Void\" and cease to exist. Can Scarlet find a way to live at the end of her endless journey?"
+  },
+  "Hard Boiled": {
+    "title": "Hard Boiled",
+    "year": 1992,
+    "genres": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "director": "John Woo",
+    "runtime": 126,
+    "rating": 7.521,
+    "posterPath": "/oMqr4CGGqVlfI8DdrSelK1e9aFM.jpg",
+    "backdropPath": "/bL3rgYFs0NTAoLBMpCBIJ7aX6hp.jpg",
+    "overview": "A cop who loses his partner in a shoot-out with gun smugglers goes on a mission to catch them. In order to get closer to the leaders of the ring he joins forces with an undercover cop who's working as a gangster hitman. They use all means of excessive force to find them."
+  },
+  "Shutter Island": {
+    "title": "Shutter Island",
+    "year": 2010,
+    "genres": [
+      "Drama",
+      "Thriller",
+      "Mystery"
+    ],
+    "director": "Martin Scorsese",
+    "runtime": 138,
+    "rating": 8.197,
+    "posterPath": "/nrmXQ0zcZUL8jFLrakWc90IR8z9.jpg",
+    "backdropPath": "/rbZvGN1A1QyZuoKzhCw8QPmf2q0.jpg",
+    "overview": "World War II soldier-turned-U.S. Marshal Teddy Daniels investigates the disappearance of a patient from a hospital for the criminally insane, but his efforts are compromised by troubling visions and a mysterious doctor."
+  },
+  "Weapons": {
+    "title": "Weapons",
+    "year": 2025,
+    "genres": [
+      "Horror",
+      "Mystery"
+    ],
+    "director": "Zach Cregger",
+    "runtime": 129,
+    "rating": 7.256,
+    "posterPath": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
+    "backdropPath": "/8VyTWJrNEyV2MTWvniDVp0MpOAe.jpg",
+    "overview": "When all but one child from the same class mysteriously vanish on the same night at exactly the same time, a community is left questioning who or what is behind their disappearance."
+  },
+  "Tenet": {
+    "title": "Tenet",
+    "year": 2020,
+    "genres": [
+      "Action",
+      "Thriller",
+      "Science Fiction"
+    ],
+    "director": "Christopher Nolan",
+    "runtime": 150,
+    "rating": 7.17,
+    "posterPath": "/aCIFMriQh8rvhxpN1IWGgvH0Tlg.jpg",
+    "backdropPath": "/mQOUyqDybTqxl73hO5LujCZsM1o.jpg",
+    "overview": "Armed with only one word - Tenet - and fighting for the survival of the entire world, the Protagonist journeys through a twilight world of international espionage on a mission that will unfold in something beyond real time."
+  },
+  "Project Hail Mary": {
+    "title": "Project Hail Mary",
+    "year": 2026,
+    "genres": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "director": "Phil Lord, Christopher Miller",
+    "runtime": 157,
+    "rating": 8.642,
+    "posterPath": "/yihdXomYb5kTeSivtFndMy5iDmf.jpg",
+    "backdropPath": "/8Tfys3mDZVp4tNoH2ktm06a0Tau.jpg",
+    "overview": "Science teacher Ryland Grace wakes up on a spaceship light years from home with no recollection of who he is or how he got there. As his memory returns, he begins to uncover his mission: solve the riddle of the mysterious substance causing the sun to die out. He must call on his scientific knowledge and unorthodox ideas to save everything on Earth from extinction."
+  },
+  "V for Vendetta": {
+    "title": "V for Vendetta",
+    "year": 2006,
+    "genres": [
+      "Action",
+      "Thriller",
+      "Science Fiction"
+    ],
+    "director": "James McTeigue",
+    "runtime": 132,
+    "rating": 7.897,
+    "posterPath": "/piZOwjyk1g51oPHonc7zaQY3WOv.jpg",
+    "backdropPath": "/sFEYsEfzTx7hhjetlNrme8B5OUo.jpg",
+    "overview": "In a world in which Great Britain has become a fascist state, a masked vigilante known only as “V” conducts guerrilla warfare against the oppressive British government. When V rescues a young woman from the secret police, he finds in her an ally with whom he can continue his fight to free the people of Britain."
+  },
+  "Arrival": {
+    "title": "Arrival",
+    "year": 2016,
+    "genres": [
+      "Drama",
+      "Science Fiction",
+      "Mystery"
+    ],
+    "director": "Denis Villeneuve",
+    "runtime": 116,
+    "rating": 7.633,
+    "posterPath": "/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
+    "backdropPath": "/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg",
+    "overview": "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in peace or are a threat."
+  },
+  "The Drama": {
+    "title": "The Drama",
+    "year": 2026,
+    "genres": [
+      "Romance",
+      "Comedy",
+      "Drama"
+    ],
+    "director": "Kristoffer Borgli",
+    "runtime": 105,
+    "rating": 6.918,
+    "posterPath": "/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg",
+    "backdropPath": "/1oKLEA9JOhvaBwLpqjROisvWMy7.jpg",
+    "overview": "A happily engaged couple is put to the test when an unexpected turn sends their wedding week off the rails."
+  },
+  "Shaun of the Dead": {
+    "title": "Shaun of the Dead",
+    "year": 2004,
+    "genres": [
+      "Horror",
+      "Comedy"
+    ],
+    "director": "Edgar Wright",
+    "runtime": 99,
+    "rating": 7.545,
+    "posterPath": "/dgXPhzNJH8HFTBjXPB177yNx6RI.jpg",
+    "backdropPath": "/wb34q3VgzHgL8frVMywrN3wXmqx.jpg",
+    "overview": "Shaun lives a supremely uneventful life, which revolves around his girlfriend, his mother, and, above all, his local pub. This gentle routine is threatened when the dead return to life and make strenuous attempts to snack on ordinary Londoners."
+  },
+  "The Super Mario Galaxy Movie": {
+    "title": "The Super Mario Galaxy Movie",
+    "year": 2026,
+    "genres": [
+      "Family",
+      "Comedy",
+      "Adventure",
+      "Fantasy",
+      "Animation"
+    ],
+    "director": "Aaron Horvath, Michael Jelenic",
+    "runtime": 98,
+    "rating": 8.229,
+    "posterPath": "/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg",
+    "backdropPath": "/kDOl4pwu6QSqcOD3O7FyxY2p95m.jpg",
+    "overview": "Having thwarted Bowser's previous plot to marry Princess Peach, Mario and Luigi now face a fresh threat in Bowser Jr., who is determined to liberate his father from captivity and restore the family legacy. Alongside companions new and old, the brothers travel across the stars to stop the young heir's crusade."
+  },
+  "The Emperor's New Groove": {
+    "title": "The Emperor's New Groove",
+    "year": 2000,
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "director": "Mark Dindal",
+    "runtime": 78,
+    "rating": 7.566,
+    "posterPath": "/wwbgkXQBEKtnyIJapk6gUgWkVw8.jpg",
+    "backdropPath": "/mZj8EUr6F1x2PWZjKPxaeYd5WRw.jpg",
+    "overview": "When the self‑absorbed Emperor Kuzco is accidentally transformed into a llama, he must rely on a humble villager to survive the jungle and reclaim his throne."
+  },
+  "Gone Girl": {
+    "title": "Gone Girl",
+    "year": 2014,
+    "genres": [
+      "Mystery",
+      "Thriller",
+      "Drama"
+    ],
+    "director": "David Fincher",
+    "runtime": 149,
+    "rating": 7.889,
+    "posterPath": "/ts996lKsxvjkO2yiYG0ht4qAicO.jpg",
+    "backdropPath": "/iWak7wT0j6ycCc8lKr4NBz9c7n5.jpg",
+    "overview": "With his wife's disappearance having become the focus of an intense media circus, a man sees the spotlight turned on him when it's suspected that he may not be innocent."
+  },
+  "Zodiac": {
+    "title": "Zodiac",
+    "year": 2007,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "director": "David Fincher",
+    "runtime": 157,
+    "rating": 7.532,
+    "posterPath": "/6YmeO4pB7XTh8P8F960O1uA14JO.jpg",
+    "backdropPath": "/3zCPI4JFc54xvLaJ71oI2KoP3az.jpg",
+    "overview": "Over the course of a decade, editors of the San Francisco Chronicle entice themselves in the murders of the Zodiac Killer. However, as time runs its course, interest in the case dwindles in the eyes of the professionals. The Killer stops interacting with the public. However, believing he has the answers, an amateur cartoonist from the initial sightings races against time to prevent what he believes is another murder."
+  },
+  "Gangs of New York": {
+    "title": "Gangs of New York",
+    "year": 2002,
+    "genres": [
+      "Drama",
+      "History",
+      "Crime"
+    ],
+    "director": "Martin Scorsese",
+    "runtime": 168,
+    "rating": 7.317,
+    "posterPath": "/lemqKtcCuAano5aqrzxYiKC8kkn.jpg",
+    "backdropPath": "/p8yXQse3IDZiwEjWRHda3EzDQjA.jpg",
+    "overview": "In early 1860s New York, Irish immigrant Amsterdam Vallon is released from prison and returns to the Five Points, seeking revenge against his father's killer, William Cutting, a powerful anti-immigrant gang leader. He knows that revenge can only be attained by infiltrating Cutting's inner circle. Vallon's journey becomes a fight for personal survival and to find a place for the Irish people."
+  },
+  "Django Unchained": {
+    "title": "Django Unchained",
+    "year": 2012,
+    "genres": [
+      "Drama",
+      "Western"
+    ],
+    "director": "Quentin Tarantino",
+    "runtime": 165,
+    "rating": 8.193,
+    "posterPath": "/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
+    "backdropPath": "/2oZklIzUbvZXXzIFzv7Hi68d6xf.jpg",
+    "overview": "With the help of a German bounty hunter, a freed slave sets out to rescue his wife from a brutal Mississippi plantation owner."
+  },
+  "Interstellar": {
+    "title": "Interstellar",
+    "year": 2014,
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Science Fiction"
+    ],
+    "director": "Christopher Nolan",
+    "runtime": 169,
+    "rating": 8.487,
+    "posterPath": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+    "backdropPath": "/5XNQBqnBwPA9yT0jZ0p3s8bbLh0.jpg",
+    "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage."
+  },
+  "Best in Show": {
+    "title": "Best in Show",
+    "year": 2000,
+    "genres": [
+      "Comedy"
+    ],
+    "director": "Christopher Guest",
+    "runtime": 91,
+    "rating": 6.887,
+    "posterPath": "/2SqHjWWqfJjQE6zLCbQR9HMla4Q.jpg",
+    "backdropPath": "/itVxHnmzMJbfHhX3rbzCuyI9mfB.jpg",
+    "overview": "The tension is palpable, the excitement is mounting and the heady scent of competition is in the air as hundreds of eager contestants from across America prepare to take part in what is undoubtedly one of the greatest events of their lives -- the Mayflower Dog Show. The canine contestants and their owners are as wondrously diverse as the great country that has bred them."
+  },
+  "Arco": {
+    "title": "Arco",
+    "year": 2025,
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Family",
+      "Science Fiction"
+    ],
+    "director": "Ugo Bienvenu",
+    "runtime": 89,
+    "rating": 7.5,
+    "posterPath": "/mWlvHFxTDhq9O5WSOHywa32QIez.jpg",
+    "backdropPath": "/reQELo8rDiLIOoYIA7M6q7KGRW0.jpg",
+    "overview": "Ten-year-old Arco lives in a far future. During his first flight in his rainbow suit, he loses control and falls into the past. Iris, a girl his age from 2075, comes to his rescue and tries by any means to help send him back to his own era."
+  },
+  "Cure": {
+    "title": "Cure",
+    "year": 1997,
+    "genres": [
+      "Crime",
+      "Horror",
+      "Mystery"
+    ],
+    "director": "Kiyoshi Kurosawa",
+    "runtime": 111,
+    "rating": 7.577,
+    "posterPath": "/xNVJr9q6AtSbjosS6Ed9YirOkSo.jpg",
+    "backdropPath": "/xxIRKSd9LmHojUD5grvMuGypwVC.jpg",
+    "overview": "A frustrated detective deals with the case of several gruesome murders committed by people who have no recollection of what they've done."
+  },
+  "By Design": {
+    "title": "By Design",
+    "year": 2026,
+    "genres": [
+      "Comedy",
+      "Fantasy",
+      "Romance"
+    ],
+    "director": "Amanda Kramer",
+    "runtime": 91,
+    "rating": 5.889,
+    "posterPath": "/vsxdWuHSR69euI3O3qjlJyudNUg.jpg",
+    "backdropPath": "/v8dorP6IGgBmH0DJYvA5SJ05D8m.jpg",
+    "overview": "A woman swaps bodies with a chair, and everyone likes her better as a chair."
+  },
+  "I Love Boosters": {
+    "title": "I Love Boosters",
+    "year": 2026,
+    "genres": [
+      "Comedy",
+      "Science Fiction",
+      "Crime"
+    ],
+    "director": "Boots Riley",
+    "runtime": 113,
+    "rating": 6.107,
+    "posterPath": "/4pNKIUFy7tkZiBx0rnSmG9ysRy.jpg",
+    "backdropPath": "/fBZ9cWUI1yB9Fcs2eoYZ4mmMUmI.jpg",
+    "overview": "A group of shoplifters take aim at a cutthroat fashion maven by stealing from her stores and reselling them at a lower price — what they call 'fashion-forward philanthropy'."
+  },
+  "Top Gun: Maverick": {
+    "title": "Top Gun: Maverick",
+    "year": 2022,
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "director": "Joseph Kosinski",
+    "runtime": 131,
+    "rating": 8.157,
+    "posterPath": "/n0YuM4f5lvGAP6MAW2kBIzugXnc.jpg",
+    "backdropPath": "/AaV1YIdWKnjAIAOe8UUKBFm327v.jpg",
+    "overview": "After more than thirty years of service as one of the Navy’s top aviators, and dodging the advancement in rank that would ground him, Pete “Maverick” Mitchell finds himself training a detachment of TOP GUN graduates for a specialized mission the likes of which no living pilot has ever seen."
+  },
+  "The Fall": {
+    "title": "The Fall",
+    "year": 2006,
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Drama"
+    ],
+    "director": "Tarsem Singh",
+    "runtime": 117,
+    "rating": 7.629,
+    "posterPath": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg",
+    "backdropPath": "/vNrXoT45xscHY6AN4IGf44vHxVJ.jpg",
+    "overview": "In a hospital on the outskirts of 1920s Los Angeles, an injured stuntman begins to tell a fellow patient, a little girl with a broken arm, a fantastic story about 5 mythical heroes. Thanks to his fractured state of mind and her vivid imagination, the line between fiction and reality starts to blur as the tale advances."
+  },
+  "Ocean's Eight": {
+    "title": "Ocean's Eight",
+    "year": 2018,
+    "genres": [
+      "Crime",
+      "Comedy",
+      "Action"
+    ],
+    "director": "Gary Ross",
+    "runtime": 111,
+    "rating": 6.946,
+    "posterPath": "/MvYpKlpFukTivnlBhizGbkAe3v.jpg",
+    "backdropPath": "/scQf03Fm3jeyv4FH04qvi4fp4wh.jpg",
+    "overview": "Debbie Ocean, a criminal mastermind, gathers a crew of female thieves to pull off the heist of the century at New York's annual Met Gala."
+  },
+  "Lady Vengeance": {
+    "title": "Lady Vengeance",
+    "year": 2005,
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "director": "Park Chan-wook",
+    "runtime": 115,
+    "rating": 7.517,
+    "posterPath": "/ifcxaKfzNQ6W8uSLpnGo7AfiSL8.jpg",
+    "backdropPath": "/1N45Z1UQY3LMNJEHuyHj6NygOYq.jpg",
+    "overview": "Released after being wrongfully convicted and imprisoned for 13 years, a woman begins executing her elaborate plan of retribution."
+  },
+  "The Prestige": {
+    "title": "The Prestige",
+    "year": 2006,
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Science Fiction"
+    ],
+    "director": "Christopher Nolan",
+    "runtime": 130,
+    "rating": 8.211,
+    "posterPath": "/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
+    "backdropPath": "/z3br1ub7spqGMkxgjgJSdM4DC21.jpg",
+    "overview": "A mysterious story of two magicians whose intense rivalry leads them on a life-long battle for supremacy -- full of obsession, deceit and jealousy with dangerous and deadly consequences."
+  },
+  "Batman Begins": {
+    "title": "Batman Begins",
+    "year": 2005,
+    "genres": [
+      "Drama",
+      "Crime",
+      "Action"
+    ],
+    "director": "Christopher Nolan",
+    "runtime": 140,
+    "rating": 7.729,
+    "posterPath": "/sPX89Td70IDDjVr85jdSBb4rWGr.jpg",
+    "backdropPath": "/9IIBboV7MCT0bTxzXHmWK1Hq558.jpg",
+    "overview": "Driven by tragedy, billionaire Bruce Wayne dedicates his life to uncovering and defeating the corruption that plagues his home, Gotham City.  Unable to work within the system, he instead creates a new identity, a symbol of fear for the criminal underworld - The Batman."
+  },
+  "Disclosure Day": {
+    "title": "Disclosure Day",
+    "year": 2026,
+    "genres": [
+      "Science Fiction",
+      "Thriller"
+    ],
+    "director": "Steven Spielberg",
+    "runtime": 146,
+    "rating": 7.5,
+    "posterPath": "/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
+    "backdropPath": "/flxau5Iu7bChQHsESqvGZ3FQRaI.jpg",
+    "overview": "A cybersecurity expert becomes a whistleblower after uncovering secrets about aliens, putting him on the run from a corporation. Meanwhile, a meteorologist experiencing strange phenomena joins forces with him to prove there's life beyond our understanding."
+  },
+  "The Dark Knight": {
+    "title": "The Dark Knight",
+    "year": 2008,
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "director": "Christopher Nolan",
+    "runtime": 152,
+    "rating": 8.535,
+    "posterPath": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "backdropPath": "/9FE5eD92WfVCiivM9Pq9GVSrlWk.jpg",
+    "overview": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker."
+  },
+  "Catch Me If You Can": {
+    "title": "Catch Me If You Can",
+    "year": 2002,
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "director": "Steven Spielberg",
+    "runtime": 141,
+    "rating": 7.977,
+    "posterPath": "/ctjEj2xM32OvBXCq8zAdK3ZrsAj.jpg",
+    "backdropPath": "/sfW8gtA6Bz2F4zK1FoCKbMqTF8Z.jpg",
+    "overview": "A true story about Frank Abagnale Jr. who, before his 19th birthday, successfully conned millions of dollars worth of checks as a Pan Am pilot, doctor, and legal prosecutor. An FBI agent makes it his mission to put him behind bars. But Frank not only eludes capture, he revels in the pursuit."
+  },
+  "The French Dispatch of the Liberty, Kansas Evening Sun": {
+    "title": "The French Dispatch of the Liberty, Kansas Evening Sun",
+    "year": 2021,
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "director": "Wes Anderson",
+    "runtime": 108,
+    "rating": 7.006,
+    "posterPath": "/6JXR3KJH5roiBCjWFt09xfgxHZc.jpg",
+    "backdropPath": "/xS0rl1YrVt51ztzjRf6qoIPZ7TA.jpg",
+    "overview": "The staff of an American magazine based in France puts out its last issue, with stories featuring an artist sentenced to life imprisonment, student riots, and a kidnapping resolved by a chef."
+  },
+  "The Death of Stalin": {
+    "title": "The Death of Stalin",
+    "year": 2017,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "History"
+    ],
+    "director": "Armando Iannucci",
+    "runtime": 107,
+    "rating": 7.014,
+    "posterPath": "/AqH7q89NxGRDAyRWKqsL3OBtYfV.jpg",
+    "backdropPath": "/x2FqFdUxRekbNdow3vZdtDqL96z.jpg",
+    "overview": "When dictator Joseph Stalin dies, his parasitic cronies square off in a frantic power struggle to become the next Soviet leader. As they bumble, brawl and back-stab their way to the top, the question remains — just who is running the government?"
+  },
+  "The Life Aquatic with Steve Zissou": {
+    "title": "The Life Aquatic with Steve Zissou",
+    "year": 2004,
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Drama"
+    ],
+    "director": "Wes Anderson",
+    "runtime": 119,
+    "rating": 7.072,
+    "posterPath": "/qZoFLNBC78jzboWeDH6Ha0qavF2.jpg",
+    "backdropPath": "/7tWktnLQ81G8pHUkhuTebcTkcB3.jpg",
+    "overview": "Renowned oceanographer Steve Zissou has sworn vengeance upon the rare shark that devoured a member of his crew. In addition to his regular team, he is joined on his boat by Ned, a man who believes Zissou to be his father, and Jane, a journalist pregnant by a married man. They travel the sea, all too often running into pirates and, perhaps more traumatically, various figures from Zissou's past, including his estranged wife, Eleanor."
+  },
+  "Star Wars": {
+    "title": "Star Wars",
+    "year": 1977,
+    "genres": [
+      "Adventure",
+      "Action",
+      "Science Fiction"
+    ],
+    "director": "George Lucas",
+    "runtime": 121,
+    "rating": 8.207,
+    "posterPath": "/fai0rspsNeJCS69wHNjOdWxcI7P.jpg",
+    "backdropPath": "/zqkmTXzjkAgXmEWLRsY4UpTWCeo.jpg",
+    "overview": "Princess Leia is captured and held hostage by the evil Imperial forces in their effort to take over the galactic Empire. Venturesome Luke Skywalker and dashing captain Han Solo team together with the loveable robot duo R2-D2 and C-3PO to rescue the beautiful princess and restore peace and justice in the Empire."
+  },
+  "The Fugitive": {
+    "title": "The Fugitive",
+    "year": 1993,
+    "genres": [
+      "Action",
+      "Thriller",
+      "Drama"
+    ],
+    "director": "Andrew Davis",
+    "runtime": 131,
+    "rating": 7.489,
+    "posterPath": "/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg",
+    "backdropPath": "/7WVRxZ7KZmzoHnUkAjnEFT4o6Dw.jpg",
+    "overview": "Wrongfully convicted of murdering his wife and sentenced to death, Richard Kimble escapes from the law in an attempt to find the real killer and clear his name."
+  },
+  "The Sound of Music": {
+    "title": "The Sound of Music",
+    "year": 1965,
+    "genres": [
+      "Drama",
+      "Family",
+      "Music",
+      "Romance"
+    ],
+    "director": "Robert Wise",
+    "runtime": 174,
+    "rating": 7.73,
+    "posterPath": "/c6CrUZypAsBCaRWX0M3RVRDbhNS.jpg",
+    "backdropPath": "/ioQYjcRnU54ir5ltgyS7k53zw5x.jpg",
+    "overview": "In the years before World War II, a tomboyish postulant at an Austrian abbey is hired as a governess in the home of a widowed naval captain with seven children and brings a new love of life and music into the home."
+  },
+  "Inglourious Basterds": {
+    "title": "Inglourious Basterds",
+    "year": 2009,
+    "genres": [
+      "Drama",
+      "Thriller",
+      "War"
+    ],
+    "director": "Quentin Tarantino",
+    "runtime": 153,
+    "rating": 8.217,
+    "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg",
+    "backdropPath": "/hwNtEmmugU5Yd7hpfprNWI0DGIn.jpg",
+    "overview": "In Nazi-occupied France during World War II, a group of Jewish-American soldiers known as \"The Basterds\" are chosen specifically to spread fear throughout the Third Reich by scalping and brutally killing Nazis. The Basterds, lead by Lt. Aldo Raine soon cross paths with a French-Jewish teenage girl who runs a movie theater in Paris which is targeted by the soldiers."
+  },
+  "The Odyssey": {
+    "title": "The Odyssey",
+    "year": 2026,
+    "genres": [
+      "Adventure",
+      "Action",
+      "Fantasy"
+    ],
+    "director": "Christopher Nolan",
+    "runtime": 173,
+    "rating": 8.001,
+    "posterPath": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+    "backdropPath": "/RMXG8myu1aGlNUsRjtxzmpdMK0.jpg",
+    "overview": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point."
+  },
+  "The Lobster": {
+    "title": "The Lobster",
+    "year": 2015,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "director": "Yorgos Lanthimos",
+    "runtime": 119,
+    "rating": 7.022,
+    "posterPath": "/7Y9ILV1unpW9mLpGcqyGQU72LUy.jpg",
+    "backdropPath": "/iH2esZUZvt8qlJgu74WBvibDnfF.jpg",
+    "overview": "In a dystopian near future, single people, according to the laws of The City, are taken to The Hotel, where they are obliged to find a romantic partner in forty-five days or are transformed into animals and sent off into The Woods."
+  },
+  "Spider-Man: No Way Home": {
+    "title": "Spider-Man: No Way Home",
+    "year": 2021,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "director": "Jon Watts",
+    "runtime": 148,
+    "rating": 7.946,
+    "posterPath": "/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+    "backdropPath": "/uyrOU4BDm2kbVxFsMiDFIHDhc4d.jpg",
+    "overview": "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of being a super-hero. When he asks for help from Doctor Strange the stakes become even more dangerous, forcing him to discover what it truly means to be Spider-Man."
+  },
+  "Spider-Man: Brand New Day": {
+    "title": "Spider-Man: Brand New Day",
+    "year": 2026,
+    "genres": [
+      "Science Fiction",
+      "Action",
+      "Adventure"
+    ],
+    "director": "Destin Daniel Cretton",
+    "runtime": 145,
+    "rating": 7.857,
+    "posterPath": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+    "backdropPath": "/qeQJx07rK2xm8SD2sJxFKhE7gs0.jpg",
+    "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see."
+  },
+  "The Big Lebowski": {
+    "title": "The Big Lebowski",
+    "year": 1998,
+    "genres": [
+      "Comedy",
+      "Crime"
+    ],
+    "director": "Joel Coen, Ethan Coen",
+    "runtime": 117,
+    "rating": 7.834,
+    "posterPath": "/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg",
+    "backdropPath": "/77ElMccPnTMPouRxSdbJ4nEjf69.jpg",
+    "overview": "Jeffrey 'The Dude' Lebowski, a Los Angeles slacker who only wants to bowl and drink White Russians, is mistaken for another Jeffrey Lebowski, a wheelchair-bound millionaire, and finds himself dragged into a strange series of events involving nihilists, adult film producers, ferrets, errant toes, and large sums of money."
+  },
+  "The Informant!": {
+    "title": "The Informant!",
+    "year": 2009,
+    "genres": [
+      "Drama",
+      "Comedy",
+      "Crime"
+    ],
+    "director": "Steven Soderbergh",
+    "runtime": 108,
+    "rating": 6.157,
+    "posterPath": "/eV8u5crNe4QYWcu0zjKxFVq2Qem.jpg",
+    "backdropPath": "/gDgSTQfkDG4y3SyGE2XVRBX80gy.jpg",
+    "overview": "A rising star at agri-industry giant Archer Daniels Midland (ADM), Mark Whitacre suddenly turns whistleblower. Even as he exposes his company’s multi-national price-fixing conspiracy to the FBI, Whitacre envisions himself being hailed as a hero of the common man and handed a promotion."
+  },
+  "The Hunt": {
+    "title": "The Hunt",
+    "year": 2012,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Thomas Vinterberg",
+    "runtime": 116,
+    "rating": 8.095,
+    "posterPath": "/jkixsXzRh28q3PCqFoWcf7unghT.jpg",
+    "backdropPath": "/jmVWlCZ8hRtmrQGbKXXFHsrSohp.jpg",
+    "overview": "A teacher lives a lonely life, all the while struggling over his son’s custody. His life slowly gets better as he finds love and receives good news from his son, but his new luck is about to be brutally shattered by an innocent little lie."
+  },
+  "Teenage Sex and Death at Camp Miasma": {
+    "title": "Teenage Sex and Death at Camp Miasma",
+    "year": 2026,
+    "genres": [
+      "Comedy",
+      "Horror",
+      "Romance"
+    ],
+    "director": "Jane Schoenbrun",
+    "runtime": 112,
+    "rating": 6.7,
+    "posterPath": "/nLsFnXifieSTqSeWxjXSS8RvaUZ.jpg",
+    "backdropPath": "/xS1JTVWuovzIem6tHXBtNBOptWz.jpg",
+    "overview": "After years of slapdash sequels and waning fandom, the Camp Miasma slasher franchise is handed over to an enthusiastic young director for resurrection. But when she visits the original's star, a now-reclusive actress shrouded in mystery, the two women fall into a blood-soaked world of desire, fear, and delirium."
+  },
+  "Coyote vs. Acme": {
+    "title": "Coyote vs. Acme",
+    "year": 2026,
+    "genres": [
+      "Comedy",
+      "Adventure",
+      "Family"
+    ],
+    "director": "Dave Green",
+    "runtime": 103,
+    "rating": 7.662,
+    "posterPath": "/orkLtdgMGiO9rTVMqJ1kKwrnup1.jpg",
+    "backdropPath": "/l9mFW9HQnAZ4r1ChZJHoOT3jaal.jpg",
+    "overview": "After Acme products fail him one too many times in his dogged pursuit of the Roadrunner, Wile E. Coyote decides to hire a billboard lawyer to sue the Acme Corporation."
+  }
+}

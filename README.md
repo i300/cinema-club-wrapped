@@ -51,6 +51,27 @@ npm run dev
    git commit -m "Add new movie"
    ```
 
+### Updating the 2026 personal diary
+
+2026 is a personal Letterboxd year in review, not a club season. Its single
+source of truth is `src/data/2026/letterboxd_2026_diary.csv` (columns:
+`Date Watched, Movie, Release Year, Director, Liked, People Watched With,
+Favorite Rank`). Every stat and slide is derived from it at runtime.
+
+To change it:
+
+1. Edit the CSV — add a watch, fix a rank, correct a companion list.
+2. Refresh the poster/runtime cache:
+   ```bash
+   npm run fetch-tmdb-2026
+   ```
+   Read the resolution report it prints. If a title resolved to the wrong
+   film, add an entry to `src/data/2026/tmdbOverrides.ts` and re-run.
+3. Commit the CSV and `src/data/2026/tmdb.json` together.
+
+The deck renders fine before step 2 — a new film just shows without a poster
+and doesn't contribute to the runtime total until the cache is refreshed.
+
 ### Getting a TMDB API Key
 
 1. Create a free account at [https://www.themoviedb.org/](https://www.themoviedb.org/)
@@ -62,7 +83,8 @@ npm run dev
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build
-- `npm run fetch-tmdb` - Fetch TMDB data for movies in movieList
+- `npm run fetch-tmdb` - Fetch TMDB data for movies in the 2025 movieList
+- `npm run fetch-tmdb-2026` - Refresh the poster/runtime cache for the 2026 diary
 
 ## How It Works
 

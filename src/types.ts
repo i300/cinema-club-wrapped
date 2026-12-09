@@ -160,3 +160,152 @@ export interface PosterLike {
   posterPath?: string | null;
   title?: string;
 }
+
+/* ===================================================================== *
+ * 2026 — a personal Letterboxd year in review.                          *
+ *                                                                       *
+ * The 2026 diary has a different shape from the 2025 club data (binary  *
+ * "liked" instead of numeric ratings, freeform companions instead of    *
+ * attendees, no host/event). It gets its own types, stats module, and   *
+ * slides; the 2025 path above is untouched.                             *
+ *                                                                       *
+ * The CSV (`data/2026/letterboxd_2026_diary.csv`) is the single source  *
+ * of truth. Everything below is derived from it at runtime.             *
+ * ===================================================================== */
+
+/** One row of the 2026 diary CSV, parsed. */
+export interface DiaryEntry {
+  /** ISO date the film was watched, e.g. "2026-03-22". */
+  date: string;
+  /** Film title exactly as logged — this is what the UI displays. */
+  title: string;
+  releaseYear: number;
+  /**
+   * Director credit verbatim from the CSV, e.g. "Joel Coen, Ethan Coen".
+   * A directing duo is treated as one credit, never split on the comma.
+   */
+  director: string;
+  liked: boolean;
+  /** Lowercase first names Jerry watched with; empty for a solo watch. */
+  people: string[];
+  /** Position in Jerry's ranked favorites, or null if unranked. */
+  favoriteRank: number | null;
+  /** Where the film was watched, e.g. "Metrograph"; null until logged (CSV "TBD"). */
+  location: string | null;
+}
+
+/** TMDB metadata for one film, cached in `data/2026/tmdb.json`, keyed by CSV title. */
+export interface TmdbFields {
+  title: string;
+  year: number;
+  genres: string[];
+  director: string;
+  runtime: number;
+  rating: number;
+  posterPath: string | null;
+  backdropPath: string | null;
+  overview: string;
+}
+
+/** The TMDB cache: CSV title (verbatim) -> metadata. May be missing entries. */
+export type TmdbLookup = Record<string, TmdbFields>;
+
+/** A diary entry joined with its TMDB metadata (null when not yet fetched). */
+export interface DiaryWatch extends DiaryEntry {
+  tmdb: TmdbFields | null;
+}
+
+/** A person Jerry watched films with, with their tallies. */
+export interface DiaryPerson {
+  name: string;
+  count: number;
+  likedCount: number;
+}
+
+/** A director Jerry watched, aggregated by the full credit string. */
+export interface DiaryDirector {
+  name: string;
+  count: number;
+  likedCount: number;
+  watches: DiaryWatch[];
+}
+
+/** Films watched more than once in the year. */
+export interface Rewatch {
+  title: string;
+  count: number;
+  watches: DiaryWatch[];
+}
+
+/** A calendar month with its watch tally. `key` is "YYYY-MM". */
+export interface MonthBucket {
+  key: string;
+  /** 0-indexed month number. */
+  month: number;
+  label: string;
+  count: number;
+}
+
+/** A release decade with its watch tally (counted per diary entry). */
+export interface DecadeBucket {
+  decade: number;
+  label: string;
+  count: number;
+}
+
+/** The longest stretch of the year with no film. */
+export interface WatchGap {
+  days: number;
+  from: string;
+  to: string;
+}
+
+/** A liked/watched split (used for solo vs. social). */
+export interface LikedSplit {
+  count: number;
+  likedCount: number;
+}
+
+/**
+ * Everything the 2026 deck renders, derived from the diary by
+ * `calculateStats2026`. Every field is computed — nothing here is hardcoded,
+ * and every collection may be empty for a sparser future CSV.
+ */
+export interface Stats2026 {
+  /** Diary rows (rewatches counted). */
+  totalWatches: number;
+  /** Distinct titles. */
+  uniqueFilms: number;
+  likedCount: number;
+  /** 0-100, rounded. */
+  likedPercent: number;
+  /** Summed TMDB runtimes; only covers `runtimeKnownFor` of the watches. */
+  totalHours: number;
+  totalMinutes: number;
+  runtimeKnownFor: number;
+  people: DiaryPerson[];
+  uniquePeopleCount: number;
+  solo: LikedSplit;
+  social: LikedSplit;
+  /** The single largest group watch, or null for an empty diary. */
+  biggestWatch: DiaryWatch | null;
+  months: MonthBucket[];
+  /** The busiest month, or null for an empty diary. */
+  peakMonth: MonthBucket | null;
+  longestGap: WatchGap | null;
+  /** Dates with more than one film. */
+  doubleFeatures: DiaryWatch[][];
+  firstWatch: DiaryWatch | null;
+  lastWatch: DiaryWatch | null;
+  /** Ranked favorites, deduped by title, ordered by rank. */
+  favorites: DiaryWatch[];
+  decades: DecadeBucket[];
+  oldestWatch: DiaryWatch | null;
+  /** Films whose release year is the diary's year. */
+  releasedThisYear: number;
+  /** Directors with more than one watch, most-watched first. */
+  topDirectors: DiaryDirector[];
+  rewatches: Rewatch[];
+  /** Every diary row, chronological, joined with TMDB. */
+  watches: DiaryWatch[];
+}

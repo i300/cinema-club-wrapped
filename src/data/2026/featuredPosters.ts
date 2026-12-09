@@ -1,8 +1,16 @@
-// Poster paths for a few standouts from the 2026 diary, used on the landing page.
-export const featuredPosters: string[] = [
-  "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg", // The Odyssey
-  "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg", // Weapons
-  "/rVNpkV6ksY1hqjkun1WCTxqyK9v.jpg", // Speed Racer
-  "/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg", // Avatar: Fire and Ash
-  "/yihdXomYb5kTeSivtFndMy5iDmf.jpg", // Project Hail Mary
+import { diary } from "./diary";
+import tmdbData from "./tmdb.json";
+import type { TmdbLookup } from "../../types";
+
+// Every poster in the 2026 diary, deduped. Derived, so it tracks the CSV;
+// entries with no cached poster are dropped. The landing card samples from
+// this pool. Empty until `npm run fetch-tmdb-2026` has been run.
+const tmdb = tmdbData as TmdbLookup;
+
+export const posterPool: string[] = [
+  ...new Set(
+    diary
+      .map((entry) => tmdb[entry.title]?.posterPath)
+      .filter((posterPath): posterPath is string => Boolean(posterPath))
+  ),
 ];
