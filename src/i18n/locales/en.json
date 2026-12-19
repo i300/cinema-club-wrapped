@@ -46,9 +46,9 @@
     "next": "Next person"
   },
   "welcome": {
-    "eyebrow": "Jerry · letterboxd diary",
+    "eyebrow": "Your personalized review for 2026",
     "title": "Movies with Jerry Wrapped",
-    "tagline": "A year mostly spent watching movies with other people.",
+    "tagline": "Dazzling lights on a huge silver screen",
     "openingNight": "opening night",
     "mostRecent": "most recent",
     "dataFrom": "Data from",
@@ -81,10 +81,10 @@
   },
   "timeRanking": {
     "eyebrow": "screen time",
-    "title": "Ranked by hours in the dark",
+    "title": "Ranked by hours watched",
     "edgedOut_one": "{{leader}} edged out {{runnerUp}} by {{count}} minute.",
     "edgedOut_other": "{{leader}} edged out {{runnerUp}} by {{count}} minutes.",
-    "spent": "{{name}} spent {{time}} in the dark with Jerry."
+    "spent": "{{name}} spent {{time}} with Jerry."
   },
   "frequency": {
     "eyebrow": "frequent flyer",
@@ -107,12 +107,6 @@
     "solo": "liked watching solo — {{liked}} of {{total}}",
     "social": "liked watching with others — {{liked}} of {{total}}"
   },
-  "decades": {
-    "eyebrow": "vintage",
-    "title": "Which eras got watched",
-    "oldest": "Oldest watch: <hl>{{title}} ({{year}})</hl>",
-    "releasedThisYear": "<hl>{{count}}</hl> released this year"
-  },
   "director": {
     "eyebrow": "director loyalty",
     "titleNone": "No director came up twice",
@@ -133,14 +127,14 @@
   "person": {
     "moviesTogether_one": "movie together",
     "moviesTogether_other": "movies together",
-    "inTheDark": "in the dark",
+    "inTheDark": "hours watched",
     "together": {
       "eyebrow": "you & jerry",
       "title_one": "We saw {{count}} movie together",
       "title_other": "We saw {{count}} movies together",
       "rankTied": "Tied for #{{rank}} with {{names}}",
       "rankFirst": "You're Jerry's #1 movie buddy",
-      "rank": "#{{rank}} on Jerry's list",
+      "rank": "You're #{{rank}} on Jerry's list",
       "shareOfYear": "of Jerry's year",
       "justUs_one": "{{count}} of those was just the two of you.",
       "justUs_other": "{{count}} of those were just the two of you."
@@ -153,15 +147,15 @@
     },
     "month": {
       "eyebrow": "our month",
-      "title_one": "{{months}} was our month",
-      "title_other": "{{months}} were our months",
-      "heading_one": "{{month}} · {{count}} movie together",
-      "heading_other": "{{month}} · {{count}} movies together"
+      "title_one": "{{months}} was our top month",
+      "title_other": "{{months}} were our top months",
+      "heading_one": "{{month}} · {{count}} movie",
+      "heading_other": "{{month}} · {{count}} movies"
     },
     "sharedFavorites": {
-      "eyebrow": "shared favorites",
+      "eyebrow": "jerry's favorites",
       "title": "You were there for {{shared}} of Jerry’s top {{total}}",
-      "numberOne": "Jerry’s #1 movie of the year"
+      "numberOne": "Jerry’s #1 movie watched this year"
     },
     "openingNight": {
       "eyebrow": {
@@ -178,21 +172,21 @@
       "newReleasesLabel": "were new releases",
       "averageYearLabel": "average release year",
       "wholeYear": "Across Jerry’s whole year: {{percent}}% new releases, averaging {{year}}.",
-      "decadeTick": "'{{yy}}",
       "oldestTogether": "oldest together",
-      "ratingOlderWon": "The old stuff held up: Jerry gave the older ones {{older}}★ and the new releases {{fresh}}★.",
-      "ratingNewerWon": "The new stuff won: Jerry gave the new releases {{fresh}}★ and the older ones {{older}}★."
+      "newestTogether": "newest together",
+      "ratingOlderWon": "Old Good New Bad: Jerry gave older films {{older}}★ and newer ones {{fresh}}★ on average.",
+      "ratingNewerWon": "We're so back: Jerry gave newer films {{fresh}}★ and older ones {{older}}★ on average."
     },
     "card": {
-      "brand": "Movies with Jerry · {{year}}",
+      "brand": "Movies with Jerry Wrapped {{year}}",
       "ourSpot": "our spot",
       "ourMonth": "our month",
-      "sharedFavorites": "shared favorites",
+      "sharedFavorites": "jerry's favorites",
       "sharedFavoritesValue": "{{shared}} of Jerry's top {{total}}",
-      "bestTogether": "best one we saw together",
+      "bestTogether": "jerry's top movie, watched together",
       "jerrysRank": "Jerry’s #{{rank}}",
       "first": "first",
-      "latest": "latest",
+      "latest": "last",
       "bookend": "{{label}} · {{date}}"
     }
   }

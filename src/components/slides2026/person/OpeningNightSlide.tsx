@@ -1,10 +1,14 @@
 import clsx from "clsx";
 import Slide, { SlideTitle, SlideEyebrow } from "../../Slide";
 import MoviePoster from "../../MoviePoster/MoviePoster";
-import { isNewRelease } from "../../../utils/stats2026";
 import { t } from "../../../i18n";
 import { posterOf, ratingLabel } from "../format";
-import type { DiaryWatch, PersonStats2026, Stats2026 } from "../../../types";
+import type {
+  DecadeBucket,
+  DiaryWatch,
+  PersonStats2026,
+  Stats2026,
+} from "../../../types";
 import type { PersonSlideProps } from "./types";
 
 /** Percentage points their new-release share must stray from Jerry's. */
@@ -38,63 +42,70 @@ const Tile = ({ value, label }: { value: string; label: string }) => (
 );
 
 /**
- * One dot per watch, stacked by release year from the oldest film to the
- * diary's year. New releases are lit up.
+ * This person's watches per release decade. The diary year's decade is lit,
+ * matching the year-wide decade chart this slide replaced.
  */
-const ReleaseTimeline = ({
-  watches,
+const DecadeBars = ({
+  decades,
   diaryYear,
 }: {
-  watches: DiaryWatch[];
-  diaryYear: number;
+  decades: DecadeBucket[];
+  diaryYear: number | null;
 }) => {
-  const byYear = new Map<number, DiaryWatch[]>();
-  for (const w of watches) {
-    byYear.set(w.releaseYear, [...(byYear.get(w.releaseYear) ?? []), w]);
-  }
-  const first = Math.min(...byYear.keys());
-  // Round the axis out to whole decades so the labels read cleanly.
-  const start = Math.floor(first / 10) * 10;
-  const span = Math.max(diaryYear - start, 1);
-  const left = (year: number) => `${((year - start) / span) * 100}%`;
-  const tallest = Math.max(...[...byYear.values()].map((l) => l.length));
-  const decades: number[] = [];
-  for (let d = start; d <= diaryYear; d += 10) decades.push(d);
+  const maxCount = Math.max(1, ...decades.map((d) => d.count));
+  const currentDecade =
+    diaryYear === null ? null : Math.floor(diaryYear / 10) * 10;
 
   return (
-    <div className="w-full px-1">
-      <div
-        className="relative w-full"
-        style={{ height: `${tallest * 0.6 + 0.25}rem` }}
-      >
-        {[...byYear.entries()].map(([year, list]) =>
-          list.map((w, i) => (
-            <span
-              key={`${w.title}-${w.date}`}
-              title={t("format.titleWithYear", { title: w.title, year })}
-              className={clsx(
-                "absolute w-2 h-2 rounded-full -translate-x-1/2",
-                isNewRelease(w, diaryYear) ? "bg-marquee" : "bg-projector/70"
-              )}
-              style={{ left: left(year), bottom: `${i * 0.6}rem` }}
-            />
-          ))
-        )}
-      </div>
-      <div className="relative w-full h-5 border-t border-white/20 mt-1">
-        {decades.map((d) => (
+    <div className="flex flex-col gap-1.5 w-full">
+      {decades.map((d) => (
+        <div
+          key={d.decade}
+          className="grid grid-cols-[3.5rem_1fr_1.75rem] items-center gap-3"
+        >
+          <span className="font-marquee text-sm text-white">{d.label}</span>
+          <div className="h-4 bg-white/10 rounded-sm overflow-hidden">
+            {d.count > 0 && (
+              <div
+                className={clsx(
+                  "h-full rounded-sm",
+                  d.decade === currentDecade ? "bg-projector" : "bg-mist/60"
+                )}
+                style={{ width: `${Math.max(3, (d.count / maxCount) * 100)}%` }}
+              />
+            )}
+          </div>
           <span
-            key={d}
-            className="absolute top-1 text-[0.65rem] text-mist -translate-x-1/2"
-            style={{ left: left(d) }}
+            className={clsx(
+              "font-marquee text-sm text-right",
+              d.count > 0 ? "text-mist" : "text-white/25"
+            )}
           >
-            {t("person.openingNight.decadeTick", { yy: String(d).slice(2) })}
+            {d.count}
           </span>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 };
+
+/** Oldest or newest film together: poster, title, year. */
+const Bookend = ({ label, watch }: { label: string; watch: DiaryWatch }) => (
+  <div className="flex flex-1 min-w-0 items-center gap-3">
+    <MoviePoster
+      movie={posterOf(watch)}
+      className="w-10 shrink-0"
+      fallback={<span className="w-10" />}
+    />
+    <div className="min-w-0">
+      <p className="font-marquee uppercase tracking-[0.1em] text-[0.65rem] text-marquee">
+        {label}
+      </p>
+      <p className="font-marquee text-sm text-white truncate">{watch.title}</p>
+      <p className="text-xs text-mist">{watch.releaseYear}</p>
+    </div>
+  </div>
+);
 
 const ratingLine = (person: PersonStats2026): string | null => {
   const { newAverageRating: fresh, olderAverageRating: older } = person;
@@ -108,10 +119,14 @@ const ratingLine = (person: PersonStats2026): string | null => {
   );
 };
 
-/** New releases vs. older films: what era did this person watch with Jerry? */
+/**
+ * New releases vs. older films: what era did this person watch with Jerry?
+ * Their decade chart, new-release split and average year, bookended by the
+ * oldest and newest film together.
+ */
 const OpeningNightSlide = ({ person, stats }: PersonSlideProps) => {
   const verdict = verdictOf(person, stats);
-  const { oldestWatch } = person;
+  const { oldestWatch, newestWatch } = person;
   const rating = ratingLine(person);
 
   return (
@@ -121,7 +136,7 @@ const OpeningNightSlide = ({ person, stats }: PersonSlideProps) => {
         {t(`person.openingNight.title.${verdict}`)}
       </SlideTitle>
 
-      <div className="flex flex-col gap-5 w-full max-w-md">
+      <div className="flex flex-col gap-4 w-full max-w-md">
         <div className="flex gap-2">
           <Tile
             value={t("person.openingNight.newReleasesValue", {
@@ -144,26 +159,23 @@ const OpeningNightSlide = ({ person, stats }: PersonSlideProps) => {
           })}
         </p>
 
-        {stats.diaryYear !== null && (
-          <ReleaseTimeline watches={person.watches} diaryYear={stats.diaryYear} />
+        {person.decades.length > 0 && (
+          <DecadeBars decades={person.decades} diaryYear={stats.diaryYear} />
         )}
 
         {oldestWatch && (
-          <div className="flex items-center gap-3 border-t border-white/10 pt-4">
-            <MoviePoster
-              movie={posterOf(oldestWatch)}
-              className="w-12 shrink-0"
-              fallback={<span className="w-12" />}
+          <div className="flex gap-4 border-t border-white/10 pt-4">
+            <Bookend
+              label={t("person.openingNight.oldestTogether")}
+              watch={oldestWatch}
             />
-            <div className="min-w-0">
-              <p className="font-marquee uppercase tracking-[0.1em] text-[0.65rem] text-marquee">
-                {t("person.openingNight.oldestTogether")}
-              </p>
-              <p className="font-marquee text-base text-white truncate">
-                {oldestWatch.title}
-              </p>
-              <p className="text-xs text-mist">{oldestWatch.releaseYear}</p>
-            </div>
+            {newestWatch &&
+              newestWatch.releaseYear !== oldestWatch.releaseYear && (
+                <Bookend
+                  label={t("person.openingNight.newestTogether")}
+                  watch={newestWatch}
+                />
+              )}
           </div>
         )}
 

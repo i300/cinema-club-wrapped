@@ -5,7 +5,7 @@ import type {
   Stats2026,
   VenueCount,
 } from "../types";
-import { averageReleaseYear, isNewRelease } from "./stats2026";
+import { averageReleaseYear, decadeBuckets, isNewRelease } from "./stats2026";
 
 /**
  * Derive one viewer's per-person slides from the year-wide stats.
@@ -81,6 +81,11 @@ export const calculatePersonStats2026 = (
       oldest === null || w.releaseYear < oldest.releaseYear ? w : oldest,
     null
   );
+  const newestWatch = watches.reduce<DiaryWatch | null>(
+    (newest, w) =>
+      newest === null || w.releaseYear > newest.releaseYear ? w : newest,
+    null
+  );
 
   return {
     name: person,
@@ -104,7 +109,9 @@ export const calculatePersonStats2026 = (
     sharedFavorites,
     newReleaseCount: watches.filter(isNew).length,
     averageReleaseYear: averageReleaseYear(watches),
+    decades: decadeBuckets(watches, stats.diaryYear ?? undefined),
     oldestWatch,
+    newestWatch,
     newAverageRating: meanRating(watches.filter(isNew)),
     olderAverageRating: meanRating(watches.filter((w) => !isNew(w))),
     firstWatch: watches[0] ?? null,

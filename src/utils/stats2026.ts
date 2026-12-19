@@ -45,6 +45,33 @@ export const averageReleaseYear = (watches: DiaryEntry[]): number | null => {
     : null;
 };
 
+/**
+ * Watch counts per release decade, one per diary entry, from the oldest decade
+ * through the newest (or `throughYear`'s decade, if later). Empty decades in
+ * between are kept so the chart reads as a timeline.
+ */
+export const decadeBuckets = (
+  watches: DiaryEntry[],
+  throughYear?: number
+): DecadeBucket[] => {
+  const years = watches
+    .map((w) => w.releaseYear)
+    .filter((y) => Number.isFinite(y) && y > 0);
+  if (years.length === 0) return [];
+  const decadeOf = (year: number) => Math.floor(year / 10) * 10;
+  const minDecade = decadeOf(Math.min(...years));
+  const maxDecade = decadeOf(Math.max(...years, throughYear ?? 0));
+  const buckets: DecadeBucket[] = [];
+  for (let d = minDecade; d <= maxDecade; d += 10) {
+    buckets.push({ decade: d, label: t("format.decade", { decade: d }), count: 0 });
+  }
+  for (const year of years) {
+    const bucket = buckets.find((b) => b.decade === decadeOf(year));
+    if (bucket) bucket.count += 1;
+  }
+  return buckets;
+};
+
 export const calculateStats2026 = (
   diary: DiaryEntry[],
   tmdb: TmdbLookup = {}
@@ -179,22 +206,10 @@ export const calculateStats2026 = (
   );
 
   // Release decades — counted once per diary entry, so they sum to totalWatches.
-  const decades: DecadeBucket[] = [];
+  const decades = decadeBuckets(watches);
   const validYears = watches
     .map((w) => w.releaseYear)
     .filter((y) => Number.isFinite(y) && y > 0);
-  if (validYears.length > 0) {
-    const minDecade = Math.floor(Math.min(...validYears) / 10) * 10;
-    const maxDecade = Math.floor(Math.max(...validYears) / 10) * 10;
-    for (let d = minDecade; d <= maxDecade; d += 10) {
-      decades.push({ decade: d, label: t("format.decade", { decade: d }), count: 0 });
-    }
-    for (const year of validYears) {
-      const d = Math.floor(year / 10) * 10;
-      const bucket = decades.find((b) => b.decade === d);
-      if (bucket) bucket.count += 1;
-    }
-  }
 
   const oldestWatch =
     validYears.length > 0

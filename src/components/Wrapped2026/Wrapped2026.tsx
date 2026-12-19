@@ -8,16 +8,15 @@ import SlideDeck from "../SlideDeck/SlideDeck";
 import PersonPicker from "../PersonPicker/PersonPicker";
 import WelcomeSlide2026 from "../slides2026/WelcomeSlide2026";
 import TotalFilmsSlide from "../slides2026/TotalFilmsSlide";
-import PaceSlide from "../slides2026/PaceSlide";
-import RegularsSlide from "../slides2026/RegularsSlide";
-import BiggestHangoutSlide from "../slides2026/BiggestHangoutSlide";
+// import PaceSlide from "../slides2026/PaceSlide";
+// import RegularsSlide from "../slides2026/RegularsSlide";
+// import BiggestHangoutSlide from "../slides2026/BiggestHangoutSlide";
 import SoloVsSocialSlide from "../slides2026/SoloVsSocialSlide";
-import DecadesSlide from "../slides2026/DecadesSlide";
-import DirectorStreakSlide from "../slides2026/DirectorStreakSlide";
-import FavoritesCountdownSlide from "../slides2026/FavoritesCountdownSlide";
-import TimeRankingSlide from "../slides2026/TimeRankingSlide";
-import FrequencySlide from "../slides2026/FrequencySlide";
-import { frequencyRanking } from "../slides2026/frequency";
+// import DirectorStreakSlide from "../slides2026/DirectorStreakSlide";
+// import FavoritesCountdownSlide from "../slides2026/FavoritesCountdownSlide";
+// import TimeRankingSlide from "../slides2026/TimeRankingSlide";
+// import FrequencySlide from "../slides2026/FrequencySlide";
+// import { frequencyRanking } from "../slides2026/frequency";
 import OpeningNightSlide from "../slides2026/person/OpeningNightSlide";
 import TogetherSlide from "../slides2026/person/TogetherSlide";
 import OurSpotSlide from "../slides2026/person/OurSpotSlide";
@@ -50,13 +49,13 @@ const fade = {
 const Wrapped2026 = () => {
   const stats = useMemo(
     () => calculateStats2026(diary, tmdbData as TmdbLookup),
-    []
+    [],
   );
   // null until the viewer picks themselves in the PersonPicker.
   const [person, setPerson] = useState<string | null>(null);
   const personStats = useMemo(
     () => (person === null ? null : calculatePersonStats2026(stats, person)),
-    [stats, person]
+    [stats, person],
   );
 
   const pickerPeople = stats.people
@@ -68,16 +67,18 @@ const Wrapped2026 = () => {
   // there isn't enough data for it.
   const personSlides = personStats
     ? [
-        <TogetherSlide key="person-together" person={personStats} stats={stats} />,
+        <TogetherSlide
+          key="person-together"
+          person={personStats}
+          stats={stats}
+        />,
+        <SoloVsSocialSlide key="solo-social" stats={stats} />,
         showOurSpot(personStats) && (
           <OurSpotSlide key="person-spot" person={personStats} stats={stats} />
         ),
         showOurMonth(personStats) && (
-          <OurMonthSlide key="person-month" person={personStats} stats={stats} />
-        ),
-        showSharedFavorites(personStats) && (
-          <SharedFavoritesSlide
-            key="person-favorites"
+          <OurMonthSlide
+            key="person-month"
             person={personStats}
             stats={stats}
           />
@@ -89,35 +90,39 @@ const Wrapped2026 = () => {
             stats={stats}
           />
         ),
+        showSharedFavorites(personStats) && (
+          <SharedFavoritesSlide
+            key="person-favorites"
+            person={personStats}
+            stats={stats}
+          />
+        ),
         <YourCardSlide key="person-card" person={personStats} stats={stats} />,
       ].filter(Boolean)
     : [];
 
   const slides = [
-    ...personSlides,
     <WelcomeSlide2026 key="welcome" stats={stats} />,
+    ...personSlides,
     <TotalFilmsSlide key="total" stats={stats} />,
-    <PaceSlide key="pace" stats={stats} />,
-    <RegularsSlide key="regulars" stats={stats} />,
-    stats.runtimeKnownFor > 0 && (
-      <TimeRankingSlide
-        key="time-ranking"
-        stats={stats}
-        viewer={person ?? undefined}
-      />
-    ),
-    frequencyRanking(stats).length > 1 && (
-      <FrequencySlide
-        key="frequency"
-        stats={stats}
-        viewer={person ?? undefined}
-      />
-    ),
-    <BiggestHangoutSlide key="biggest" stats={stats} />,
-    <SoloVsSocialSlide key="solo-social" stats={stats} />,
-    <DecadesSlide key="decades" stats={stats} />,
-    <DirectorStreakSlide key="director" stats={stats} />,
-    <FavoritesCountdownSlide key="favorites" stats={stats} />,
+    // stats.runtimeKnownFor > 0 && (
+    //   <TimeRankingSlide
+    //     key="time-ranking"
+    //     stats={stats}
+    //     viewer={person ?? undefined}
+    //   />
+    // ),
+    // frequencyRanking(stats).length > 1 && (
+    //   <FrequencySlide
+    //     key="frequency"
+    //     stats={stats}
+    //     viewer={person ?? undefined}
+    //   />
+    // ),
+    // <RegularsSlide key="regulars" stats={stats} />,
+    // <BiggestHangoutSlide key="biggest" stats={stats} />,
+    // <DirectorStreakSlide key="director" stats={stats} />,
+    // <FavoritesCountdownSlide key="favorites" stats={stats} />,
   ].filter(Boolean);
 
   return (

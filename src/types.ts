@@ -366,8 +366,11 @@ export interface PersonStats2026 {
   newReleaseCount: number;
   /** Mean release year of watches together; null when there are none. */
   averageReleaseYear: number | null;
-  /** Oldest release together (earliest watch wins a tie). */
+  /** Watches together per release decade, through the diary year's decade. */
+  decades: DecadeBucket[];
+  /** Oldest / newest release together (earliest watch wins a tie). */
   oldestWatch: DiaryWatch | null;
+  newestWatch: DiaryWatch | null;
   /** Mean stars for new releases and for everything older; null if none rated. */
   newAverageRating: number | null;
   olderAverageRating: number | null;
