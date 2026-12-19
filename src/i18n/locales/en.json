@@ -136,6 +136,7 @@
       "rankFirst": "You're Jerry's #1 movie buddy",
       "rank": "You're #{{rank}} on Jerry's list",
       "shareOfYear": "of Jerry's year",
+      "timeWatched": "{{time}} watched together",
       "justUs_one": "{{count}} of those was just the two of you.",
       "justUs_other": "{{count}} of those were just the two of you."
     },

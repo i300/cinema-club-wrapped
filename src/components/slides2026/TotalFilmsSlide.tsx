@@ -22,37 +22,38 @@ const TotalFilmsSlide = ({ stats }: { stats: Stats2026 }) => {
       <SlideEyebrow>{t("totalFilms.eyebrow")}</SlideEyebrow>
       <SlideTitle variant="marquee">{t("totalFilms.title")}</SlideTitle>
 
-      <ScrollableFade className="flex flex-col items-center gap-2 w-full max-sm:h-full">
-        <div className="flex flex-col sm:flex-row gap-2 w-full">
-          <StatCard>
-            <p className="font-marquee text-6xl md:text-7xl font-semibold text-projector">
-              {stats.totalWatches}
-            </p>
-            <p className="text-base text-white/90 mt-1">
-              {t("totalFilms.entries", { unique: stats.uniqueFilms })}
-            </p>
-          </StatCard>
-          <StatCard secondary className="gap-1">
-            <p className="font-marquee text-4xl md:text-5xl font-semibold text-white">
-              {percent(stats.likedPercent)}
-            </p>
-            <p className="text-sm text-mist">
-              {t("totalFilms.liked", {
-                liked: stats.likedCount,
-                total: stats.totalWatches,
+      <div className="flex flex-col sm:flex-row gap-2 w-full">
+        <StatCard>
+          <p className="font-marquee text-6xl md:text-7xl font-semibold text-projector">
+            {stats.totalWatches}
+          </p>
+          <p className="text-base text-white/90 mt-1">
+            {t("totalFilms.entries", { unique: stats.uniqueFilms })}
+          </p>
+        </StatCard>
+        <StatCard secondary className="gap-1">
+          <p className="font-marquee text-4xl md:text-5xl font-semibold text-white">
+            {percent(stats.likedPercent)}
+          </p>
+          <p className="text-sm text-mist">
+            {t("totalFilms.liked", {
+              liked: stats.likedCount,
+              total: stats.totalWatches,
+            })}
+          </p>
+          {stats.runtimeKnownFor > 0 && (
+            <p className="text-sm text-white/80 mt-2">
+              {t("totalFilms.runtime", {
+                hours: stats.totalHours,
+                minutes: stats.totalMinutes,
               })}
             </p>
-            {stats.runtimeKnownFor > 0 && (
-              <p className="text-sm text-white/80 mt-2">
-                {t("totalFilms.runtime", {
-                  hours: stats.totalHours,
-                  minutes: stats.totalMinutes,
-                })}
-              </p>
-            )}
-          </StatCard>
-        </div>
+          )}
+        </StatCard>
+      </div>
 
+      {/* The numbers stay put; only the posters scroll on short screens. */}
+      <ScrollableFade className="w-full mt-2 max-h-[44vh] max-sm:max-h-none max-sm:flex-1 max-sm:min-h-0">
         <PosterGrid movies={posters} cols="4" />
       </ScrollableFade>
     </Slide>
