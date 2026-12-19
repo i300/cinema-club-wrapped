@@ -1,3 +1,4 @@
+import { monthName, t, tMaybe } from "../../i18n";
 import type { DiaryWatch, PosterLike } from "../../types";
 
 /** Date + label helpers shared by the 2026 slides. All parse dates as UTC. */
@@ -8,55 +9,120 @@ export const posterOf = (watch: DiaryWatch): PosterLike => ({
   title: watch.title,
 });
 
-const MONTHS_LONG = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
 const parse = (iso: string): Date => new Date(`${iso}T00:00:00Z`);
 
-const ordinal = (day: number): string => {
-  if (day % 10 === 1 && day !== 11) return `${day}st`;
-  if (day % 10 === 2 && day !== 12) return `${day}nd`;
-  if (day % 10 === 3 && day !== 13) return `${day}rd`;
-  return `${day}th`;
-};
+/** "22nd" */
+const ordinal = (day: number): string =>
+  t("format.dayOrdinal", { count: day, ordinal: true });
 
 /** "March 22nd" */
 export const longDate = (iso: string): string => {
   const d = parse(iso);
-  return `${MONTHS_LONG[d.getUTCMonth()]} ${ordinal(d.getUTCDate())}`;
+  return t("format.longDate", {
+    month: monthName(d.getUTCMonth()),
+    day: ordinal(d.getUTCDate()),
+  });
 };
 
 /** "March 22nd, 2026" */
-export const longDateWithYear = (iso: string): string => {
-  const d = parse(iso);
-  return `${longDate(iso)}, ${d.getUTCFullYear()}`;
-};
+export const longDateWithYear = (iso: string): string =>
+  t("format.longDateWithYear", {
+    date: longDate(iso),
+    year: parse(iso).getUTCFullYear(),
+  });
 
 /** "Mar 22" */
 export const shortDate = (iso: string): string => {
   const d = parse(iso);
-  return `${MONTHS_LONG[d.getUTCMonth()].slice(0, 3)} ${d.getUTCDate()}`;
+  return t("format.shortDate", {
+    month: monthName(d.getUTCMonth(), "short"),
+    day: d.getUTCDate(),
+  });
+};
+
+/** "2h 5m" */
+export const hoursMinutes = (hours: number, minutes: number): string =>
+  t("format.hoursMinutes", { hours, minutes });
+
+/** "1h 5m" from a total in minutes. */
+export const hm = (totalMinutes: number): string =>
+  hoursMinutes(Math.floor(totalMinutes / 60), totalMinutes % 60);
+
+/** "42%" */
+export const percent = (value: number): string =>
+  t("format.percent", { value });
+
+/** Join items with the locale's list separator: "a, b, c". */
+export const commaList = (items: string[]): string =>
+  items.join(t("format.listSeparator"));
+
+/** Join items with a middle dot: "a · b · c". */
+export const dotList = (items: string[]): string =>
+  items.join(t("format.dotSeparator"));
+
+const joinLast = (
+  key: "format.andList" | "format.ampersandList",
+  items: string[]
+): string => {
+  if (items.length <= 1) return items[0] ?? "";
+  return t(key, {
+    rest: commaList(items.slice(0, -1)),
+    last: items[items.length - 1],
+  });
 };
 
 /** Join names as "a, b & c". */
-export const nameList = (names: string[]): string => {
-  if (names.length === 0) return "";
-  if (names.length === 1) return names[0];
-  return `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
-};
+export const nameList = (names: string[]): string =>
+  joinLast("format.ampersandList", names);
 
 /** "with zoe & mo" / "solo watch" */
 export const companions = (people: string[]): string =>
-  people.length === 0 ? "solo watch" : `with ${nameList(people)}`;
+  people.length === 0
+    ? t("format.soloWatch")
+    : t("format.withPeople", { names: nameList(people) });
+
+/**
+ * How to show a venue tag to `viewer`: a label from the `venues` section of
+ * the translations, "your place" for the viewer's own "<name>'s" tag,
+ * "<name>'s place" for anyone else's, otherwise the raw tag.
+ *
+ * Venue labels follow "at …" in slide titles ("Most of our movies were at
+ * …"), so they include "the" where the sentence needs it.
+ */
+export const venueLabel = (tag: string, viewer: string): string => {
+  const mapped = tMaybe(`venues.${tag}`);
+  if (mapped) return mapped;
+  const owner = tag.match(/^(.+)'s$/)?.[1];
+  if (owner) {
+    return owner === viewer
+      ? t("format.yourPlace")
+      : t("format.someonesPlace", { owner });
+  }
+  return tag;
+};
+
+/** Join two or more labels as "a and b" / "a, b and c". */
+export const andList = (items: string[]): string =>
+  joinLast("format.andList", items);
+
+/** Full month name for a 0-indexed month, e.g. 2 -> "March". */
+export { monthName };
+
+/** Unique-by-title watches that have a poster, in order, capped at `limit`. */
+export const uniquePosters = (
+  watches: DiaryWatch[],
+  limit = Infinity
+): PosterLike[] => {
+  const seen = new Set<string>();
+  return watches
+    .filter((w) => {
+      if (!w.tmdb?.posterPath || seen.has(w.title)) return false;
+      seen.add(w.title);
+      return true;
+    })
+    .slice(0, limit)
+    .map(posterOf);
+};
+
+/** An average rating to one decimal, e.g. 3.77 -> "3.8". */
+export const ratingLabel = (rating: number): string => rating.toFixed(1);

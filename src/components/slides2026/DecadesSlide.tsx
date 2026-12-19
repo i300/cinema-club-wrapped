@@ -1,6 +1,8 @@
 import clsx from "clsx";
 import Slide, { SlideTitle, SlideEyebrow } from "../Slide";
 import ScrollableFade from "../ScrollableFade/ScrollableFade";
+import { t } from "../../i18n";
+import Trans from "../../i18n/Trans";
 import type { Stats2026 } from "../../types";
 
 const DecadesSlide = ({ stats }: { stats: Stats2026 }) => {
@@ -11,8 +13,8 @@ const DecadesSlide = ({ stats }: { stats: Stats2026 }) => {
 
   return (
     <Slide className="flex flex-col items-center w-full mx-auto max-sm:h-full">
-      <SlideEyebrow>vintage</SlideEyebrow>
-      <SlideTitle variant="marquee">Which eras got watched</SlideTitle>
+      <SlideEyebrow>{t("decades.eyebrow")}</SlideEyebrow>
+      <SlideTitle variant="marquee">{t("decades.title")}</SlideTitle>
 
       <ScrollableFade className="flex flex-col gap-2.5 w-full">
         {stats.decades.map((d) => {
@@ -42,16 +44,23 @@ const DecadesSlide = ({ stats }: { stats: Stats2026 }) => {
         <div className="flex flex-wrap gap-x-6 gap-y-1 mt-3 text-sm text-mist">
           {stats.oldestWatch && (
             <span>
-              Oldest watch:{" "}
-              <span className="text-white">
-                {stats.oldestWatch.title} ({stats.oldestWatch.releaseYear})
-              </span>
+              <Trans
+                k="decades.oldest"
+                vars={{
+                  title: stats.oldestWatch.title,
+                  year: stats.oldestWatch.releaseYear,
+                }}
+                components={{ hl: <span className="text-white" /> }}
+              />
             </span>
           )}
           {stats.releasedThisYear > 0 && (
             <span>
-              <span className="text-white">{stats.releasedThisYear}</span>{" "}
-              released this year
+              <Trans
+                k="decades.releasedThisYear"
+                vars={{ count: stats.releasedThisYear }}
+                components={{ hl: <span className="text-white" /> }}
+              />
             </span>
           )}
         </div>

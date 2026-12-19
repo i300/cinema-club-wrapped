@@ -72,6 +72,23 @@ To change it:
 The deck renders fine before step 2 — a new film just shows without a poster
 and doesn't contribute to the runtime total until the cache is refreshed.
 
+### Editing 2026 copy and adding languages
+
+Every piece of text in the 2026 deck lives in
+`src/i18n/locales/en.json`, grouped by slide. Edit it there; the components
+only reference keys.
+
+- `{{name}}` is filled in with a value at runtime.
+- `key_one` / `key_other` are singular/plural forms, picked by `{{count}}`.
+- `<hl>…</hl>` and similar tags mark styled spans (rendered by `Trans`).
+- `venues` maps Letterboxd location tags to display names.
+
+To add a language, create `src/i18n/locales/<code>.json` (e.g. `es.json`)
+with the same keys. It's picked up automatically; any key it leaves out falls
+back to English. The locale comes from `?lang=es`, then the browser language.
+Month names come from the browser's `Intl` data, so they translate without
+any work.
+
 ### Getting a TMDB API Key
 
 1. Create a free account at [https://www.themoviedb.org/](https://www.themoviedb.org/)

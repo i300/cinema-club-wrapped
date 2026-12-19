@@ -167,22 +167,54 @@
   background: var(--gradient-decade-bar);
 }
 
-/* Background themes, cross-faded by AppBackground when switching years */
+/*
+ * Background themes, cross-faded by AppBackground when switching years.
+ *
+ * Each theme has one flat page color (`--page-*`). AppBackground sets it as the
+ * page background, which mobile Safari uses to tint its status bar and
+ * toolbar. The diagonal gradients don't end in a single flat color, so each
+ * theme fades its top and bottom edges into its page color; otherwise there's
+ * a visible seam where the page meets the browser's bars.
+ */
+:root {
+  --page-landing: #150f26;
+  --page-2025: hsl(240, 28%, 7%);
+  --page-2026: #07192a;
+  /* How far the edge fade reaches into the page. */
+  --page-edge: 96px;
+}
+
+.theme-landing,
+.theme-2025,
+.theme-2026 {
+  background: linear-gradient(
+      to bottom,
+      var(--edge-color) 0,
+      transparent var(--page-edge),
+      transparent calc(100% - var(--page-edge)),
+      var(--edge-color) 100%
+    ),
+    var(--theme-gradient);
+}
+
 .theme-landing {
-  background: var(--gradient-landing);
+  --edge-color: var(--page-landing);
+  --theme-gradient: var(--gradient-landing);
 }
 
 .theme-2025 {
-  background: var(--gradient-app);
+  --edge-color: var(--page-2025);
+  --theme-gradient: var(--gradient-app);
 }
 
 .theme-2026 {
-  background: var(--gradient-2026);
+  --edge-color: var(--page-2026);
+  --theme-gradient: var(--gradient-2026);
 }
 
 @media (max-width: 768px) {
   .theme-2025 {
-    background: hsl(240, 28%, 7%);
+    --theme-gradient: var(--page-2025);
   }
 }
 
@@ -195,6 +227,39 @@
   --gradient-card: var(--gradient-card-2026);
   --gradient-card-secondary: var(--gradient-card-2026-secondary);
   --color-purple-primary: #176f74;
+}
+
+/*
+ * On phones, step the 2026 deck's small text up one size so it reads like the
+ * 2025 slides do there. Only the small sizes are bumped; headings and big
+ * numbers keep their size. Matches Tailwind's `max-sm` breakpoint (< 640px).
+ */
+@media (width < 40rem) {
+  .cards-2026 :is(
+      .text-\[0\.6rem\],
+      .text-\[0\.62rem\],
+      .text-\[0\.65rem\],
+      .text-\[0\.68rem\],
+      .text-\[0\.7rem\]
+    ) {
+    font-size: 0.8rem;
+  }
+  .cards-2026 .text-xs {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .cards-2026 .text-sm {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+  .cards-2026 .text-base {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+  }
+  .cards-2026 .text-lg {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+  }
 }
 
 /* Scrollable without a visible scrollbar (e.g. the person carousel) */
@@ -233,8 +298,11 @@
 
   color-scheme: dark;
   color: #ffffff;
-  /* Flat base behind the animated theme layers */
-  background: #150f26;
+  /* Flat base behind the animated theme layers; AppBackground updates it per
+     theme so mobile browser bars match the page. */
+  --page-bg: var(--page-landing);
+  background-color: var(--page-bg);
+  transition: background-color 0.8s ease-in-out;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -244,6 +312,8 @@
 
 body {
   margin: 0;
+  background-color: var(--page-bg);
+  transition: background-color 0.8s ease-in-out;
   display: flex;
   place-items: center;
   min-width: 320px;

@@ -2,6 +2,7 @@ import clsx from "clsx";
 import Slide, { SlideTitle, SlideEyebrow } from "../Slide";
 import ProfileImage from "../ProfileImage/ProfileImage";
 import ScrollableFade from "../ScrollableFade/ScrollableFade";
+import { t } from "../../i18n";
 import type { Stats2026 } from "../../types";
 
 const RegularsSlide = ({ stats }: { stats: Stats2026 }) => {
@@ -9,13 +10,13 @@ const RegularsSlide = ({ stats }: { stats: Stats2026 }) => {
 
   return (
     <Slide className="flex flex-col items-center w-full mx-auto max-sm:h-full">
-      <SlideEyebrow>the regulars</SlideEyebrow>
-      <SlideTitle variant="marquee">Who Jerry watched with</SlideTitle>
+      <SlideEyebrow>{t("regulars.eyebrow")}</SlideEyebrow>
+      <SlideTitle variant="marquee">{t("regulars.title")}</SlideTitle>
       <p className="text-sm text-mist text-center mb-4 max-w-[46ch]">
-        {stats.uniquePeopleCount} different people got tagged this year.
+        {t("regulars.subtitle", { count: stats.uniquePeopleCount })}
       </p>
 
-      <ScrollableFade className="flex flex-col gap-1 w-full max-h-[62vh]">
+      <ScrollableFade className="flex flex-col gap-1 w-full max-h-[62vh] max-sm:max-h-none max-sm:flex-1 max-sm:min-h-0">
         {stats.people.map((person, i) => (
           <div
             key={person.name}

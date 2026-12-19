@@ -2,6 +2,7 @@ import Slide, { SlideTitle, SlideEyebrow } from "../Slide";
 import MoviePoster from "../MoviePoster/MoviePoster";
 import ScrollableFade from "../ScrollableFade/ScrollableFade";
 import { longDateWithYear, nameList, posterOf } from "./format";
+import { t } from "../../i18n";
 import type { Stats2026 } from "../../types";
 
 const BiggestHangoutSlide = ({ stats }: { stats: Stats2026 }) => {
@@ -9,11 +10,11 @@ const BiggestHangoutSlide = ({ stats }: { stats: Stats2026 }) => {
 
   return (
     <Slide className="flex flex-col items-center w-full mx-auto max-sm:h-full">
-      <SlideEyebrow>biggest hangout</SlideEyebrow>
+      <SlideEyebrow>{t("biggestHangout.eyebrow")}</SlideEyebrow>
       <SlideTitle variant="marquee">
         {watch
-          ? `One screening pulled in ${watch.people.length} people`
-          : "The biggest group watch"}
+          ? t("biggestHangout.title", { count: watch.people.length })
+          : t("biggestHangout.titleFallback")}
       </SlideTitle>
 
       {watch && (
@@ -31,7 +32,9 @@ const BiggestHangoutSlide = ({ stats }: { stats: Stats2026 }) => {
                   {watch.title}
                 </p>
                 <p className="text-sm text-mist mt-0.5">
-                  {watch.liked ? "Jerry liked it" : "Jerry didn't like it"}
+                  {watch.liked
+                    ? t("biggestHangout.liked")
+                    : t("biggestHangout.disliked")}
                 </p>
                 <p className="text-sm text-white/80 mt-3 leading-relaxed">
                   {nameList(watch.people)}
@@ -43,7 +46,7 @@ const BiggestHangoutSlide = ({ stats }: { stats: Stats2026 }) => {
                 {watch.people.length}
               </p>
               <p className="font-marquee uppercase tracking-[0.08em] text-[0.62rem] text-mist mt-2">
-                people in the room
+                {t("biggestHangout.peopleInRoom")}
               </p>
             </div>
           </div>

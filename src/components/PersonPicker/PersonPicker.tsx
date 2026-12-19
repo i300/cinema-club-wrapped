@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { ChangeEvent, PointerEvent as ReactPointerEvent } from "react";
 import clsx from "clsx";
 import ProfileImage from "../ProfileImage/ProfileImage";
+import { t } from "../../i18n";
 
 /** Horizontal distance between avatar centers, in px. */
 const SLOT = 136;
@@ -253,10 +254,10 @@ const PersonPicker = ({ people, onSelect }: PersonPickerProps) => {
     <div className="w-full h-full flex flex-col items-center justify-center gap-6 md:gap-8 px-4 pb-8 select-none">
       <div className="flex flex-col items-center text-center gap-2">
         <p className="font-marquee uppercase tracking-[0.16em] text-xs md:text-sm text-projector">
-          Movies with Jerry Wrapped &middot; 2026
+          {t("picker.eyebrow")}
         </p>
         <h1 className="font-marquee font-semibold uppercase tracking-tight text-4xl md:text-5xl text-white">
-          Who are you?
+          {t("picker.title")}
         </h1>
       </div>
 
@@ -286,7 +287,7 @@ const PersonPicker = ({ people, onSelect }: PersonPickerProps) => {
             WebkitMaskImage: EDGE_FADE,
           }}
           role="listbox"
-          aria-label="Choose your name"
+          aria-label={t("picker.carouselLabel")}
           aria-activedescendant={`person-${current}`}
         >
           {people.map((name, i) => (
@@ -329,7 +330,7 @@ const PersonPicker = ({ people, onSelect }: PersonPickerProps) => {
 
       <div className="w-full max-w-[280px] flex flex-col gap-3">
         <label className="relative">
-          <span className="sr-only">Your name</span>
+          <span className="sr-only">{t("picker.selectLabel")}</span>
           <select
             value={current}
             onChange={handleSelectChange}
@@ -362,7 +363,7 @@ const PersonPicker = ({ people, onSelect }: PersonPickerProps) => {
           onClick={() => onSelect(current)}
           className="w-full rounded-2xl bg-projector px-5 py-3 font-marquee text-lg font-semibold uppercase tracking-[0.12em] text-black cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98]"
         >
-          That&rsquo;s me &rarr;
+          {t("picker.confirm")}
         </button>
       </div>
     </div>
@@ -379,7 +380,7 @@ const ArrowButton = ({ direction, hidden, onClick }: ArrowButtonProps) => (
   <button
     type="button"
     onClick={onClick}
-    aria-label={direction === "left" ? "Previous person" : "Next person"}
+    aria-label={t(direction === "left" ? "picker.previous" : "picker.next")}
     tabIndex={hidden ? -1 : 0}
     className={clsx(
       "absolute top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full border border-white/15 bg-white/10 backdrop-blur-md text-white/80 cursor-pointer transition-opacity duration-300 hover:bg-white/20 hover:text-white",

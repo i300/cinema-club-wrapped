@@ -9,7 +9,7 @@ import csv from "./letterboxd_2026_diary.csv?raw";
  * letterboxd-diary-csv export puts Location before Favorite Rank):
  *   required: Date Watched, Movie, Release Year, Director, Liked,
  *             People Watched With
- *   optional: Favorite Rank, Location
+ *   optional: Favorite Rank, Location, Rating (0.5-5 stars)
  */
 
 const REQUIRED_COLUMNS = [
@@ -21,7 +21,7 @@ const REQUIRED_COLUMNS = [
   "People Watched With",
 ] as const;
 
-const OPTIONAL_COLUMNS = ["Favorite Rank", "Location"] as const;
+const OPTIONAL_COLUMNS = ["Favorite Rank", "Location", "Rating"] as const;
 
 type Column =
   | (typeof REQUIRED_COLUMNS)[number]
@@ -57,6 +57,12 @@ const splitRow = (line: string): string[] => {
 
 /** Placeholder written into the Location column until real venues are filled in. */
 const LOCATION_PLACEHOLDER = "TBD";
+
+/** Letterboxd stars, 0.5-5 in half steps; blank or unparseable means unrated. */
+const parseRating = (raw: string): number | null => {
+  const stars = Number(raw);
+  return raw && Number.isFinite(stars) && stars > 0 ? stars : null;
+};
 
 /** A blank or placeholder location is unknown, not a venue called "TBD". */
 const parseLocation = (raw: string): string | null =>
@@ -95,6 +101,7 @@ const parseDiary = (raw: string): DiaryEntry[] => {
     const people = get("People Watched With");
     const favoriteRank = get("Favorite Rank");
     const location = get("Location");
+    const rating = get("Rating");
 
     return {
       date,
@@ -110,6 +117,7 @@ const parseDiary = (raw: string): DiaryEntry[] => {
         : [],
       favoriteRank: favoriteRank ? Number(favoriteRank) : null,
       location: parseLocation(location),
+      rating: parseRating(rating),
     };
   });
 };

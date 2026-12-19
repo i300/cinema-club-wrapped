@@ -1,6 +1,8 @@
 import clsx from "clsx";
 import Slide, { SlideTitle, SlideEyebrow } from "../Slide";
 import ScrollableFade from "../ScrollableFade/ScrollableFade";
+import { t } from "../../i18n";
+import { dotList } from "./format";
 import type { DiaryDirector, Stats2026 } from "../../types";
 
 /** Distinct films for a director, each liked only if every watch of it was. */
@@ -17,8 +19,8 @@ const DirectorStreakSlide = ({ stats }: { stats: Stats2026 }) => {
   if (!lead) {
     return (
       <Slide className="flex flex-col items-center justify-center w-full mx-auto max-sm:h-full">
-        <SlideEyebrow>director loyalty</SlideEyebrow>
-        <SlideTitle variant="marquee">No director came up twice</SlideTitle>
+        <SlideEyebrow>{t("director.eyebrow")}</SlideEyebrow>
+        <SlideTitle variant="marquee">{t("director.titleNone")}</SlideTitle>
       </Slide>
     );
   }
@@ -30,18 +32,24 @@ const DirectorStreakSlide = ({ stats }: { stats: Stats2026 }) => {
 
   return (
     <Slide className="flex flex-col items-center w-full mx-auto max-sm:h-full">
-      <SlideEyebrow>director loyalty</SlideEyebrow>
+      <SlideEyebrow>{t("director.eyebrow")}</SlideEyebrow>
       <SlideTitle variant="marquee">
         {perfect
-          ? `A perfect ${lead.name} run`
-          : `${likedFilms} of ${films.length} ${lead.name} films landed`}
+          ? t("director.titlePerfect", { name: lead.name })
+          : t("director.titleMixed", {
+              liked: likedFilms,
+              total: films.length,
+              name: lead.name,
+            })}
       </SlideTitle>
 
       <ScrollableFade className="flex flex-col items-center gap-4 w-full">
         <p className="text-sm text-mist text-center max-w-[48ch]">
-          {films.length} {lead.name} {films.length === 1 ? "film" : "films"} this
-          year
-          {perfect ? " — every one a hit." : `, ${likedFilms} liked.`}
+          {t(perfect ? "director.summaryPerfect" : "director.summaryMixed", {
+            count: films.length,
+            name: lead.name,
+            liked: likedFilms,
+          })}
         </p>
 
         <div className="flex flex-wrap justify-center gap-2">
@@ -63,10 +71,13 @@ const DirectorStreakSlide = ({ stats }: { stats: Stats2026 }) => {
 
         {runnersUp.length > 0 && (
           <p className="text-xs text-mist mt-1">
-            Also on rotation:{" "}
-            {runnersUp
-              .map((d) => `${d.name} (${d.count})`)
-              .join(" · ")}
+            {t("director.alsoOnRotation", {
+              directors: dotList(
+                runnersUp.map((d) =>
+                  t("director.runnerUp", { name: d.name, count: d.count })
+                )
+              ),
+            })}
           </p>
         )}
       </ScrollableFade>

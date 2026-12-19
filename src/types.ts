@@ -192,6 +192,8 @@ export interface DiaryEntry {
   favoriteRank: number | null;
   /** Where the film was watched, e.g. "Metrograph"; null until logged (CSV "TBD"). */
   location: string | null;
+  /** Jerry's Letterboxd stars, 0.5-5; null when unrated. */
+  rating: number | null;
 }
 
 /** TMDB metadata for one film, cached in `data/2026/tmdb.json`, keyed by CSV title. */
@@ -220,6 +222,9 @@ export interface DiaryPerson {
   name: string;
   count: number;
   likedCount: number;
+  /** Summed TMDB runtime per viewing; only covers `runtimeKnownFor` watches. */
+  minutes: number;
+  runtimeKnownFor: number;
 }
 
 /** A director Jerry watched, aggregated by the full credit string. */
@@ -283,6 +288,11 @@ export interface Stats2026 {
   totalHours: number;
   totalMinutes: number;
   runtimeKnownFor: number;
+  /** Mean stars over rated watches; null when nothing is rated. */
+  averageRating: number | null;
+  /** Summed stars over every rated watch. */
+  totalStars: number;
+  ratedCount: number;
   people: DiaryPerson[];
   uniquePeopleCount: number;
   solo: LikedSplit;
@@ -303,9 +313,65 @@ export interface Stats2026 {
   oldestWatch: DiaryWatch | null;
   /** Films whose release year is the diary's year. */
   releasedThisYear: number;
+  /** The diary's calendar year; null for an empty diary. */
+  diaryYear: number | null;
+  /** Watches released this year or last (see `isNewRelease`). */
+  newReleaseCount: number;
+  /** Mean release year over every watch; null when there are none. */
+  averageReleaseYear: number | null;
   /** Directors with more than one watch, most-watched first. */
   topDirectors: DiaryDirector[];
   rewatches: Rewatch[];
   /** Every diary row, chronological, joined with TMDB. */
   watches: DiaryWatch[];
+}
+
+/** A venue with how many of a person's watches with Jerry happened there. */
+export interface VenueCount {
+  location: string;
+  count: number;
+}
+
+/**
+ * One viewer's slice of the year — everything the per-person slides render,
+ * derived from `Stats2026.watches` by `calculatePersonStats2026`.
+ */
+export interface PersonStats2026 {
+  /** The person's tag as it appears in the diary, e.g. "zoe". */
+  name: string;
+  /** Watches this person was tagged on, chronological. */
+  watches: DiaryWatch[];
+  count: number;
+  /** count / stats.totalWatches, 0-100, rounded. */
+  sharePercent: number;
+  /** 1-based competition rank among `stats.people` (ties share a rank). */
+  rank: number;
+  /** Other people with exactly the same count. */
+  tiedWith: string[];
+  /** Summed TMDB runtime per viewing; only covers `runtimeKnownFor` watches. */
+  hours: number;
+  minutes: number;
+  runtimeKnownFor: number;
+  /** Watches where this person was the only one tagged. */
+  justUsCount: number;
+  /** Every venue tied for the most watches (null locations ignored). */
+  topVenues: VenueCount[];
+  /** This person's count per month, over the same range as `stats.months`. */
+  months: MonthBucket[];
+  /** Every month tied for the most watches; empty if they have none. */
+  peakMonths: MonthBucket[];
+  /** Ranked favorites they were there for, deduped by title, best rank first. */
+  sharedFavorites: DiaryWatch[];
+  /** Watches together released this year or last (see `isNewRelease`). */
+  newReleaseCount: number;
+  /** Mean release year of watches together; null when there are none. */
+  averageReleaseYear: number | null;
+  /** Oldest release together (earliest watch wins a tie). */
+  oldestWatch: DiaryWatch | null;
+  /** Mean stars for new releases and for everything older; null if none rated. */
+  newAverageRating: number | null;
+  olderAverageRating: number | null;
+
+  firstWatch: DiaryWatch | null;
+  lastWatch: DiaryWatch | null;
 }

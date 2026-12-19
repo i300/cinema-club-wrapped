@@ -1,3 +1,4 @@
+import { monthName, t } from "../i18n";
 import type {
   DecadeBucket,
   DiaryDirector,
@@ -20,25 +21,29 @@ import type {
  * and slides must not assume any of them is populated.
  */
 
-const MONTH_LABELS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Parse an ISO date string as UTC midnight, avoiding timezone drift. */
 const parseDate = (iso: string): Date => new Date(`${iso}T00:00:00Z`);
+
+/**
+ * A "new release" came out in the diary's year or the year before, so a film
+ * from late last year that's still in theaters counts.
+ */
+export const NEW_RELEASE_YEARS = 2;
+
+export const isNewRelease = (watch: DiaryEntry, diaryYear: number): boolean =>
+  watch.releaseYear > diaryYear - NEW_RELEASE_YEARS;
+
+/** Mean release year, rounded; null when there are no valid years. */
+export const averageReleaseYear = (watches: DiaryEntry[]): number | null => {
+  const years = watches
+    .map((w) => w.releaseYear)
+    .filter((y) => Number.isFinite(y) && y > 0);
+  return years.length > 0
+    ? Math.round(years.reduce((a, b) => a + b, 0) / years.length)
+    : null;
+};
 
 export const calculateStats2026 = (
   diary: DiaryEntry[],
@@ -62,6 +67,10 @@ export const calculateStats2026 = (
     0
   );
 
+  // Ratings — only the watches Jerry rated.
+  const ratedWatches = watches.filter((w) => w.rating !== null);
+  const totalStars = ratedWatches.reduce((sum, w) => sum + (w.rating ?? 0), 0);
+
   // People.
   const personMap = new Map<string, DiaryPerson>();
   for (const watch of watches) {
@@ -70,9 +79,16 @@ export const calculateStats2026 = (
         name,
         count: 0,
         likedCount: 0,
+        minutes: 0,
+        runtimeKnownFor: 0,
       };
       person.count += 1;
       if (watch.liked) person.likedCount += 1;
+      const runtime = watch.tmdb?.runtime ?? 0;
+      if (runtime > 0) {
+        person.minutes += runtime;
+        person.runtimeKnownFor += 1;
+      }
       personMap.set(name, person);
     }
   }
@@ -109,7 +125,7 @@ export const calculateStats2026 = (
       months.push({
         key,
         month: cursor.getUTCMonth(),
-        label: MONTH_LABELS[cursor.getUTCMonth()],
+        label: monthName(cursor.getUTCMonth(), "short"),
         count: 0,
       });
       cursor.setUTCMonth(cursor.getUTCMonth() + 1);
@@ -171,7 +187,7 @@ export const calculateStats2026 = (
     const minDecade = Math.floor(Math.min(...validYears) / 10) * 10;
     const maxDecade = Math.floor(Math.max(...validYears) / 10) * 10;
     for (let d = minDecade; d <= maxDecade; d += 10) {
-      decades.push({ decade: d, label: `${d}s`, count: 0 });
+      decades.push({ decade: d, label: t("format.decade", { decade: d }), count: 0 });
     }
     for (const year of validYears) {
       const d = Math.floor(year / 10) * 10;
@@ -195,6 +211,10 @@ export const calculateStats2026 = (
     diaryYear === null
       ? 0
       : watches.filter((w) => w.releaseYear === diaryYear).length;
+  const newReleaseCount =
+    diaryYear === null
+      ? 0
+      : watches.filter((w) => isNewRelease(w, diaryYear)).length;
 
   // Directors — grouped by the full credit string ("Joel Coen, Ethan Coen" is one).
   const directorMap = new Map<string, DiaryDirector>();
@@ -233,6 +253,9 @@ export const calculateStats2026 = (
     uniqueFilms,
     likedCount,
     likedPercent,
+    averageRating: ratedWatches.length > 0 ? totalStars / ratedWatches.length : null,
+    totalStars,
+    ratedCount: ratedWatches.length,
     totalHours: Math.floor(totalRuntime / 60),
     totalMinutes: totalRuntime % 60,
     runtimeKnownFor: runtimeWatches.length,
@@ -251,6 +274,9 @@ export const calculateStats2026 = (
     decades,
     oldestWatch,
     releasedThisYear,
+    diaryYear,
+    newReleaseCount,
+    averageReleaseYear: averageReleaseYear(watches),
     topDirectors,
     rewatches,
     watches,

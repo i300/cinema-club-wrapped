@@ -6,4 +6,10 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   base: "https://i300.github.io/cinema-club-wrapped/",
   plugins: [react(), tailwindcss()],
+  server: {
+    // Listen on all interfaces so the dev server is reachable over Tailscale,
+    // and accept requests addressed to MagicDNS (*.ts.net) hostnames.
+    host: true,
+    allowedHosts: [".ts.net"],
+  },
 });

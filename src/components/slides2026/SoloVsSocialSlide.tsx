@@ -1,5 +1,7 @@
 import Slide, { SlideTitle, SlideEyebrow } from "../Slide";
 import StatCard from "../StatCard/StatCard";
+import { t } from "../../i18n";
+import { percent } from "./format";
 import type { LikedSplit, Stats2026 } from "../../types";
 
 const pct = (s: LikedSplit) =>
@@ -12,30 +14,34 @@ const SoloVsSocialSlide = ({ stats }: { stats: Stats2026 }) => {
 
   return (
     <Slide className="flex flex-col items-center w-full mx-auto max-sm:h-full">
-      <SlideEyebrow>taste check</SlideEyebrow>
+      <SlideEyebrow>{t("soloVsSocial.eyebrow")}</SlideEyebrow>
       <SlideTitle variant="marquee">
         {companyHelps
-          ? "Company makes the movie better"
-          : "Solo watches held up better"}
+          ? t("soloVsSocial.titleCompany")
+          : t("soloVsSocial.titleSolo")}
       </SlideTitle>
 
       <div className="flex flex-col sm:flex-row gap-2 w-full">
         <StatCard className="gap-1">
           <p className="font-marquee text-5xl md:text-6xl font-semibold text-white">
-            {soloPct}%
+            {percent(soloPct)}
           </p>
           <p className="text-sm text-mist">
-            liked watching solo &mdash; {stats.solo.likedCount} of{" "}
-            {stats.solo.count}
+            {t("soloVsSocial.solo", {
+              liked: stats.solo.likedCount,
+              total: stats.solo.count,
+            })}
           </p>
         </StatCard>
         <StatCard secondary className="gap-1">
           <p className="font-marquee text-5xl md:text-6xl font-semibold text-projector">
-            {socialPct}%
+            {percent(socialPct)}
           </p>
           <p className="text-sm text-mist">
-            liked watching with others &mdash; {stats.social.likedCount} of{" "}
-            {stats.social.count}
+            {t("soloVsSocial.social", {
+              liked: stats.social.likedCount,
+              total: stats.social.count,
+            })}
           </p>
         </StatCard>
       </div>

@@ -1,54 +1,25 @@
-import clsx from "clsx";
 import Slide, { SlideTitle, SlideEyebrow } from "../Slide";
 import ScrollableFade from "../ScrollableFade/ScrollableFade";
-import { shortDate, longDate } from "./format";
+import MonthBars from "./MonthBars";
+import { t } from "../../i18n";
+import { commaList, shortDate, longDate } from "./format";
 import type { Stats2026 } from "../../types";
 
 const PaceSlide = ({ stats }: { stats: Stats2026 }) => {
-  const maxCount = Math.max(1, ...stats.months.map((m) => m.count));
-
   return (
     <Slide className="flex flex-col items-center w-full mx-auto max-sm:h-full">
-      <SlideEyebrow>pace</SlideEyebrow>
+      <SlideEyebrow>{t("pace.eyebrow")}</SlideEyebrow>
       <SlideTitle variant="marquee">
         {stats.peakMonth
-          ? `${stats.peakMonth.label} was the busiest month`
-          : "How the year was paced"}
+          ? t("pace.titlePeak", { month: stats.peakMonth.label })
+          : t("pace.titleFallback")}
       </SlideTitle>
 
       <ScrollableFade className="flex flex-col items-center gap-6 w-full">
-        <div className="flex items-end gap-1.5 w-full h-40 px-1">
-          {stats.months.map((m) => {
-            const isPeak = stats.peakMonth?.key === m.key;
-            return (
-              <div
-                key={m.key}
-                className="flex-1 flex flex-col items-center justify-end h-full gap-1.5"
-              >
-                <span
-                  className={clsx(
-                    "font-marquee text-sm",
-                    isPeak ? "text-marquee" : "text-white/80"
-                  )}
-                >
-                  {m.count}
-                </span>
-                <div
-                  className={clsx(
-                    "w-full max-w-[44px] rounded-t-sm",
-                    isPeak ? "bg-marquee" : "bg-projector/80"
-                  )}
-                  style={{
-                    height: `${Math.max(4, (m.count / maxCount) * 100)}%`,
-                  }}
-                />
-                <span className="font-marquee text-[0.7rem] text-mist uppercase">
-                  {m.label}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+        <MonthBars
+          months={stats.months}
+          highlight={stats.peakMonth ? [stats.peakMonth.key] : []}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
           {stats.longestGap && (
@@ -57,8 +28,10 @@ const PaceSlide = ({ stats }: { stats: Stats2026 }) => {
                 {stats.longestGap.days}
               </p>
               <p className="text-xs text-mist mt-1">
-                day gap &mdash; {shortDate(stats.longestGap.from)} to{" "}
-                {shortDate(stats.longestGap.to)}
+                {t("pace.longestGap", {
+                  from: shortDate(stats.longestGap.from),
+                  to: shortDate(stats.longestGap.to),
+                })}
               </p>
             </div>
           )}
@@ -68,11 +41,12 @@ const PaceSlide = ({ stats }: { stats: Stats2026 }) => {
                 {stats.doubleFeatures.length}
               </p>
               <p className="text-xs text-mist mt-1">
-                two-movie{" "}
-                {stats.doubleFeatures.length === 1 ? "day" : "days"} &mdash;{" "}
-                {stats.doubleFeatures
-                  .map((day) => shortDate(day[0].date))
-                  .join(", ")}
+                {t("pace.doubleFeatures", {
+                  count: stats.doubleFeatures.length,
+                  dates: commaList(
+                    stats.doubleFeatures.map((day) => shortDate(day[0].date))
+                  ),
+                })}
               </p>
             </div>
           )}
@@ -82,8 +56,10 @@ const PaceSlide = ({ stats }: { stats: Stats2026 }) => {
                 {stats.rewatches.length}
               </p>
               <p className="text-xs text-mist mt-1">
-                {stats.rewatches.length === 1 ? "film" : "films"} watched twice
-                &mdash; {stats.rewatches.map((r) => r.title).join(", ")}
+                {t("pace.rewatches", {
+                  count: stats.rewatches.length,
+                  titles: commaList(stats.rewatches.map((r) => r.title)),
+                })}
               </p>
             </div>
           )}
@@ -91,7 +67,7 @@ const PaceSlide = ({ stats }: { stats: Stats2026 }) => {
 
         {stats.lastWatch && (
           <p className="text-xs text-mist italic self-start">
-            Diary runs through {longDate(stats.lastWatch.date)}.
+            {t("pace.diaryThrough", { date: longDate(stats.lastWatch.date) })}
           </p>
         )}
       </ScrollableFade>

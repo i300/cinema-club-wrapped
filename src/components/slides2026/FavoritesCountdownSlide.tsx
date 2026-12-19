@@ -3,20 +3,23 @@ import Slide, { SlideTitle, SlideEyebrow } from "../Slide";
 import MoviePoster from "../MoviePoster/MoviePoster";
 import ScrollableFade from "../ScrollableFade/ScrollableFade";
 import { companions, posterOf } from "./format";
+import { t } from "../../i18n";
 import type { Stats2026 } from "../../types";
 
 const FavoritesCountdownSlide = ({ stats }: { stats: Stats2026 }) => {
   const rewatchTitles = new Set(stats.rewatches.map((r) => r.title));
 
   const caption = (title: string, people: string[]) =>
-    rewatchTitles.has(title) ? "watched twice" : companions(people);
+    rewatchTitles.has(title) ? t("favorites.watchedTwice") : companions(people);
 
   return (
     <Slide className="flex flex-col items-center w-full mx-auto max-sm:h-full">
-      <SlideEyebrow>the favorites, ranked</SlideEyebrow>
-      <SlideTitle variant="marquee">Jerry&rsquo;s top {stats.favorites.length}</SlideTitle>
+      <SlideEyebrow>{t("favorites.eyebrow")}</SlideEyebrow>
+      <SlideTitle variant="marquee">
+        {t("favorites.title", { count: stats.favorites.length })}
+      </SlideTitle>
 
-      <ScrollableFade className="flex flex-col w-full max-h-[64vh]">
+      <ScrollableFade className="flex flex-col w-full max-h-[64vh] max-sm:max-h-none max-sm:flex-1 max-sm:min-h-0">
         {stats.favorites.map((watch, i) => {
           const isTop = i === 0;
           return (
