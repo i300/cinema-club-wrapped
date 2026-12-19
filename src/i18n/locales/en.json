@@ -155,7 +155,8 @@
     "sharedFavorites": {
       "eyebrow": "jerry's favorites",
       "title": "You were there for {{shared}} of Jerry’s top {{total}}",
-      "numberOne": "Jerry’s #1 movie watched this year"
+      "numberOne": "Jerry’s #1 movie watched this year",
+      "together": "together · {{date}}"
     },
     "openingNight": {
       "eyebrow": {
