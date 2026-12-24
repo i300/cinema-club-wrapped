@@ -121,14 +121,16 @@ const TogetherNumbers = ({ person }: { person: PersonStats2026 }) => (
 /**
  * The slide plays itself once, the first time it's on screen:
  * - all: "Jerry watched N movies this year", over every poster
- * - shared: "and you were there for Y", and the other posters leave
+ * - fading: "and you were there for Y", as the other posters go one at a time
+ * - shared: the posters that are left close ranks
  * - together: the sentence gives way to the numbers for those Y movies
  * - settled: nothing moves any more
  */
-const STAGES = ["all", "shared", "together", "settled"] as const;
+const STAGES = ["all", "fading", "shared", "together", "settled"] as const;
 
-/** How long each stage lasts before the next, in ms. */
-const STAGE_MS = [2200, 3600, 1200];
+/** Seconds between posters fading: brisk enough that a long list takes ~4s. */
+const fadeStepFor = (leaving: number): number =>
+  Math.min(0.15, 4 / Math.max(1, leaving));
 
 const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -138,11 +140,19 @@ const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
   const reached = (name: (typeof STAGES)[number]) =>
     stage >= STAGES.indexOf(name);
 
+  const movies = uniquePosters(stats.watches);
+  const kept = new Set(person.watches.map((w) => w.title));
+  const leaving = movies.filter((m) => !kept.has(m.title ?? "")).length;
+  const fadeStep = fadeStepFor(leaving);
+  const fadingMs = Math.round(leaving * fadeStep * 1000) + 600;
+
   useEffect(() => {
-    if (!inView || stage >= STAGE_MS.length) return;
-    const timer = setTimeout(() => setStage(stage + 1), STAGE_MS[stage]);
+    // How long each stage lasts before the next, in ms.
+    const duration = [1800, fadingMs, 2400, 1200][stage];
+    if (!inView || duration === undefined) return;
+    const timer = setTimeout(() => setStage(stage + 1), duration);
     return () => clearTimeout(timer);
-  }, [inView, stage]);
+  }, [inView, stage, fadingMs]);
 
   const highlight = { hl: <span className="text-leaf text-[1.35em]" /> };
   const swap = {
@@ -173,7 +183,7 @@ const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
                   <motion.span
                     className="block"
                     initial={false}
-                    animate={{ opacity: reached("shared") ? 1 : 0 }}
+                    animate={{ opacity: reached("fading") ? 1 : 0 }}
                     transition={{ duration: 0.6 }}
                   >
                     <Trans
@@ -203,8 +213,10 @@ const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
 
           {/* The numbers stay put; only the posters scroll when there are many. */}
           <PosterWall
-            movies={uniquePosters(stats.watches)}
-            kept={new Set(person.watches.map((w) => w.title))}
+            movies={movies}
+            kept={kept}
+            fading={reached("fading")}
+            fadeStep={fadeStep}
             narrowed={reached("shared")}
             fit={!reached("together")}
             animated={!reached("settled")}

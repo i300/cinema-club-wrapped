@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import GalaPoster from "../gala/GalaPoster";
 import ScrollableFade from "../ScrollableFade/ScrollableFade";
 import useScreenSize from "../../hooks/useScreenSize";
@@ -10,7 +10,11 @@ interface PosterWallProps {
   movies: PosterLike[];
   /** Titles that stay when the wall narrows. */
   kept: Set<string>;
-  /** Show only the kept posters. */
+  /** Fade the other posters out one at a time, leaving gaps. */
+  fading: boolean;
+  /** Seconds between one poster starting to fade and the next. */
+  fadeStep: number;
+  /** Show only the kept posters, with the gaps closed. */
   narrowed: boolean;
   /** Shrink the posters until they all fit, instead of letting them scroll. */
   fit: boolean;
@@ -37,13 +41,22 @@ const fitColumns = (
   return Math.max(min, count);
 };
 
+/** A fixed but scattered order, so posters don't vanish row by row. */
+const scatter = (title: string): number => {
+  let hash = 7;
+  for (const char of title) hash = (hash * 31 + char.charCodeAt(0)) % 9973;
+  return hash;
+};
+
 /**
- * A grid of posters that can drop down to a chosen few: the others fade out,
- * then the kept ones close ranks and grow into the space.
+ * A grid of posters that can drop down to a chosen few: the others fade out
+ * one by one, then the kept ones close ranks and grow into the space.
  */
 const PosterWall = ({
   movies,
   kept,
+  fading,
+  fadeStep,
   narrowed,
   fit,
   animated,
@@ -65,6 +78,10 @@ const PosterWall = ({
 
   const isKept = (movie: PosterLike) => kept.has(movie.title ?? "");
   const shown = narrowed ? movies.filter(isKept) : movies;
+  const fadeOrder = movies
+    .filter((movie) => !isKept(movie))
+    .map((movie) => movie.title ?? "")
+    .sort((a, b) => scatter(a) - scatter(b));
   const base = mobile ? BASE_COLUMNS.mobile : BASE_COLUMNS.desktop;
   const columns = fit ? fitColumns(shown.length, box, base) : base;
 
@@ -78,29 +95,26 @@ const PosterWall = ({
             gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
           }}
         >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {shown.map((movie) => (
-              <motion.div
-                key={movie.title}
-                layout={animated}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{
-                  duration: 0.5,
-                  // The full wall snaps into its fitted columns; only the
-                  // narrowed one glides.
-                  layout: {
-                    duration: narrowed ? 0.9 : 0,
-                    ease: "easeInOut",
-                    // Let the others fade before closing ranks.
-                    delay: narrowed && fit ? 0.4 : 0,
-                  },
-                }}
-              >
-                {/* Posters that never grow load at thumbnail size. */}
-                <GalaPoster movie={movie} small={!isKept(movie)} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
+          {shown.map((movie) => (
+            <motion.div
+              key={movie.title}
+              layout={animated}
+              initial={false}
+              animate={{ opacity: fading && !isKept(movie) ? 0 : 1 }}
+              transition={{
+                opacity: {
+                  duration: 0.35,
+                  delay: fadeOrder.indexOf(movie.title ?? "") * fadeStep,
+                },
+                // The full wall snaps into its fitted columns; only the
+                // narrowed one glides.
+                layout: { duration: narrowed ? 0.9 : 0, ease: "easeInOut" },
+              }}
+            >
+              {/* Posters that never grow load at thumbnail size. */}
+              <GalaPoster movie={movie} small={!isKept(movie)} />
+            </motion.div>
+          ))}
         </div>
       </ScrollableFade>
     </div>
