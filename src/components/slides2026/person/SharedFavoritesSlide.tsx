@@ -17,13 +17,14 @@ const MAX_COUNTDOWN = 1.9;
 const DIM = 0.45;
 
 /**
- * All of Jerry's ranked favorites, in order, with #1 announced as the winner.
+ * All of Jerry's ranked favorites, in order. #1 is announced but not named, its
+ * poster blurred: the awards slide that follows reveals it.
  * The ones this person was there for are lit up with the date they saw it
  * together; the rest are dimmed.
  *
  * Plays once as a countdown: ranks appear from last to second, the shared ones
- * lighting up as they land, then the winner is announced and revealed. If the
- * list is too tall for the screen, it scrolls up from the bottom alongside.
+ * lighting up as they land, then the winner is announced. If the list is too
+ * tall for the screen, it scrolls up from the bottom alongside.
  */
 const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
   const { ref, run } = useReveal();
@@ -104,7 +105,12 @@ const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
               }
               transition={{ duration: 0.5, delay: winnerAt, ease: "easeOut" }}
             >
-              <GalaPoster movie={posterOf(winner)} small className="w-[46px]" />
+              {/* No title either, since it would end up in the alt text. */}
+              <GalaPoster
+                movie={{ ...posterOf(winner), title: "" }}
+                small
+                className="w-[46px] [&_img]:blur-[9px] [&_img]:scale-125"
+              />
             </motion.div>
             <div className="min-w-0">
               <GalaLabel className="tracking-[0.14em]!">
@@ -112,7 +118,7 @@ const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
               </GalaLabel>
               <motion.div {...fadeIn(winnerAt)}>
                 <p className="mt-0.5 font-limelight text-lg leading-tight">
-                  {winner.title}
+                  {t("person.sharedFavorites.winnerHidden")}
                 </p>
                 {winnerDate && (
                   <p className="mt-0.5 text-xs text-sand">

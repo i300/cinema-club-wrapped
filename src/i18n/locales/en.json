@@ -152,6 +152,7 @@
     "sharedFavorites": {
       "title": "You were there for {{shared}} of Jerry’s top {{total}}",
       "winner": "And the winner is",
+      "winnerHidden": "Jerry’s #1 movie",
       "together": "together · {{date}}"
     },
     "openingNight": {

@@ -14,8 +14,8 @@ interface GalaSlideProps {
   /** Classes placing the sunburst behind the title (e.g. "-top-[300px]"). */
   sunburst?: string;
   /**
-   * Pin the column to the screen's height so a `flex-1 min-h-0` child can
-   * scroll on its own, instead of everything below the header scrolling.
+   * Pin the column to the screen's height so a `flex-1 min-h-0` child can fit
+   * itself to the space left. Taller content still scrolls below the header.
    */
   fill?: boolean;
   /** The scrolling element below the header. */
@@ -62,7 +62,7 @@ const GalaSlide = ({
         <div
           className={clsx(
             "mx-auto w-full flex flex-col items-center px-4 pb-3 md:pb-8",
-            fill ? "h-full min-h-[500px]" : "min-h-full",
+            fill ? "h-full min-h-[320px]" : "min-h-full",
             className
           )}
         >
