@@ -8,6 +8,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import GalaSlide, { GalaStat, GalaTitle } from "../../gala/GalaSlide";
+import CountUp from "../CountUp";
 import PosterWall from "../PosterWall";
 import clapperboard from "../../../assets/clapperboard.webp";
 import laurelWreath from "../../../assets/laurel-wreath.webp";
@@ -15,7 +16,7 @@ import { t } from "../../../i18n";
 import Trans from "../../../i18n/Trans";
 import {
   displayName,
-  hoursMinutes,
+  hm,
   nameList,
   percent,
   uniquePosters,
@@ -55,7 +56,7 @@ const Emblem = ({
   value,
   label,
 }: EmblemProps) => (
-  <div className="flex flex-col items-center gap-2 flex-1 max-w-[180px]">
+  <div className="flex flex-col items-center gap-2">
     <div className="relative w-full h-[180px] flex items-center justify-center">
       <img
         src={image}
@@ -75,62 +76,114 @@ const Emblem = ({
   </div>
 );
 
+/** Seconds before the first stat appears, then between one and the next. */
+const STAT_DELAY = 0.4;
+const STAT_STAGGER = 0.2;
+
+interface TogetherNumbersProps {
+  person: PersonStats2026;
+  /** Fades the stats in one after another, each counting up. */
+  run: boolean;
+}
+
 /** The movies we saw together: a clapperboard, a laurel wreath and two stats. */
-const TogetherNumbers = ({ person }: { person: PersonStats2026 }) => (
-  <div className="flex flex-col items-center gap-3.5 md:gap-6 pb-3.5 md:pb-6">
-    <GalaTitle>{t("person.together.title", { count: person.count })}</GalaTitle>
+const TogetherNumbers = ({ person, run }: TogetherNumbersProps) => {
+  const delayOf = (order: number) => STAT_DELAY + order * STAT_STAGGER;
+  const fadeIn = (order: number) => ({
+    initial: false,
+    animate: { opacity: run ? 1 : 0 },
+    transition: { duration: 0.5, delay: run ? delayOf(order) : 0 },
+  });
 
-    <div className="w-full flex flex-col md:flex-row items-center md:justify-center gap-3.5 md:gap-14">
-      <div className="flex justify-center gap-6 w-full md:w-[380px]">
-        <Emblem
-          image={clapperboard}
-          imageClassName="w-[172px] h-[172px]"
-          valueClassName="top-[63%] text-[42px]"
-          value={person.count}
-          label={t("person.moviesTogether", { count: person.count })}
-        />
-        {person.rank <= RANK_LINE_MAX && (
-          <Emblem
-            image={laurelWreath}
-            imageClassName="w-[166px] h-[166px]"
-            valueClassName="top-[48.5%] text-[42px]"
-            value={t("person.together.rankNumber", { rank: person.rank })}
-            label={rankLabel(person)}
-          />
-        )}
-      </div>
+  return (
+    <div className="flex flex-col items-center gap-3.5 md:gap-6 pb-3.5 md:pb-6">
+      <GalaTitle>{t("person.together.title", { count: person.count })}</GalaTitle>
 
-      <div className="flex md:flex-col w-full md:w-[240px] border-y border-leaf/45 max-md:divide-x md:divide-y divide-leaf/25">
-        <GalaStat
-          className="flex-1"
-          value={percent(person.sharePercent)}
-          label={t("person.together.shareOfYear")}
-        />
-        {person.runtimeKnownFor > 0 && (
-          <GalaStat
-            className="flex-1"
-            value={hoursMinutes(person.hours, person.minutes)}
-            label={t("person.together.timeWatched")}
-          />
-        )}
+      <div className="w-full flex flex-col md:flex-row items-center md:justify-center gap-3.5 md:gap-14">
+        <div className="flex justify-center gap-6 w-full md:w-[380px]">
+          <motion.div className="flex-1 max-w-[180px]" {...fadeIn(0)}>
+            <Emblem
+              image={clapperboard}
+              imageClassName="w-[172px] h-[172px]"
+              valueClassName="top-[63%] text-[42px]"
+              value={<CountUp to={person.count} run={run} delay={delayOf(0)} />}
+              label={t("person.moviesTogether", { count: person.count })}
+            />
+          </motion.div>
+          {person.rank <= RANK_LINE_MAX && (
+            <motion.div className="flex-1 max-w-[180px]" {...fadeIn(1)}>
+              <Emblem
+                image={laurelWreath}
+                imageClassName="w-[166px] h-[166px]"
+                valueClassName="top-[48.5%] text-[42px]"
+                value={
+                  <CountUp
+                    to={person.rank}
+                    run={run}
+                    delay={delayOf(1)}
+                    // There's no "#0".
+                    format={(rank) =>
+                      t("person.together.rankNumber", {
+                        rank: Math.max(1, rank),
+                      })
+                    }
+                  />
+                }
+                label={rankLabel(person)}
+              />
+            </motion.div>
+          )}
+        </div>
+
+        <div className="flex md:flex-col w-full md:w-[240px] border-y border-leaf/45 max-md:divide-x md:divide-y divide-leaf/25">
+          <motion.div className="flex-1" {...fadeIn(2)}>
+            <GalaStat
+              value={
+                <CountUp
+                  to={person.sharePercent}
+                  run={run}
+                  delay={delayOf(2)}
+                  format={percent}
+                />
+              }
+              label={t("person.together.shareOfYear")}
+            />
+          </motion.div>
+          {person.runtimeKnownFor > 0 && (
+            <motion.div className="flex-1" {...fadeIn(3)}>
+              <GalaStat
+                value={
+                  <CountUp
+                    to={person.hours * 60 + person.minutes}
+                    run={run}
+                    delay={delayOf(3)}
+                    format={hm}
+                  />
+                }
+                label={t("person.together.timeWatched")}
+              />
+            </motion.div>
+          )}
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 /**
  * The slide plays itself once, the first time it's on screen:
  * - all: "Jerry watched N movies this year", over every poster
  * - fading: "and you were there for Y", as the other posters go one at a time
  * - shared: the posters that are left close ranks
- * - together: the sentence gives way to the numbers for those Y movies
+ * - together: the sentence gives way to the numbers for those Y movies, which
+ *   count up
  * - settled: nothing moves any more
  */
 const STAGES = ["all", "fading", "shared", "together", "settled"] as const;
 
-/** Seconds between posters fading: brisk enough that a long list takes ~4s. */
+/** Seconds between posters fading: brisk enough that a long list takes ~3s. */
 const fadeStepFor = (leaving: number): number =>
-  Math.min(0.15, 4 / Math.max(1, leaving));
+  Math.min(0.12, 2.8 / Math.max(1, leaving));
 
 const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -144,11 +197,11 @@ const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
   const kept = new Set(person.watches.map((w) => w.title));
   const leaving = movies.filter((m) => !kept.has(m.title ?? "")).length;
   const fadeStep = fadeStepFor(leaving);
-  const fadingMs = Math.round(leaving * fadeStep * 1000) + 600;
+  const fadingMs = Math.round(leaving * fadeStep * 1000) + 400;
 
   useEffect(() => {
     // How long each stage lasts before the next, in ms.
-    const duration = [1800, fadingMs, 2400, 1200][stage];
+    const duration = [1500, fadingMs, 1900, 1200][stage];
     if (!inView || duration === undefined) return;
     const timer = setTimeout(() => setStage(stage + 1), duration);
     return () => clearTimeout(timer);
@@ -208,7 +261,7 @@ const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
             }
             transition={{ ...swap, opacity: { duration: 0.5, delay: 0.4 } }}
           >
-            <TogetherNumbers person={person} />
+            <TogetherNumbers person={person} run={reached("together")} />
           </motion.div>
 
           {/* The numbers stay put; only the posters scroll when there are many. */}
