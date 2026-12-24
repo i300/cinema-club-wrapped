@@ -1,11 +1,13 @@
-import { useRef, useState, useEffect } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import type { ReactNode, RefObject } from "react";
 import clsx from "clsx";
 
 interface ScrollableFadeProps {
   children: ReactNode;
   className?: string;
   fadeDistance?: number;
+  /** Gives the parent the scrolling element, e.g. to scroll it itself. */
+  scrollRef?: RefObject<HTMLDivElement | null>;
 }
 
 interface ScrollState {
@@ -22,8 +24,10 @@ const ScrollableFade = ({
   children,
   className = "",
   fadeDistance = 8,
+  scrollRef: parentRef,
 }: ScrollableFadeProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(parentRef, () => scrollRef.current!);
   const [scrollState, setScrollState] = useState<ScrollState>({
     isAtTop: true,
     isAtBottom: true,

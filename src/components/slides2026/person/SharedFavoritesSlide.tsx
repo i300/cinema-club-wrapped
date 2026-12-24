@@ -1,5 +1,6 @@
+import { useEffect, useRef } from "react";
 import clsx from "clsx";
-import { motion } from "framer-motion";
+import { animate, motion, useReducedMotion } from "framer-motion";
 import GalaSlide, { GalaLabel, GalaTitle } from "../../gala/GalaSlide";
 import GalaPoster from "../../gala/GalaPoster";
 import { t } from "../../../i18n";
@@ -21,10 +22,13 @@ const DIM = 0.45;
  * together; the rest are dimmed.
  *
  * Plays once as a countdown: ranks appear from last to second, the shared ones
- * lighting up as they land, then the winner is announced and revealed.
+ * lighting up as they land, then the winner is announced and revealed. If the
+ * list is too tall for the screen, it scrolls up from the bottom alongside.
  */
 const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
   const { ref, run } = useReveal();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   // A rewatch may have been seen together more than once; this is the first.
   const dateTogether = (title: string): string | null => {
@@ -45,10 +49,37 @@ const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
   });
   const winnerAt = announceAt + 0.7;
 
+  // Follow the countdown up the list, unless the viewer takes over.
+  useEffect(() => {
+    const element = scrollRef.current;
+    if (!run || reducedMotion || !element) return;
+    const overflow = element.scrollHeight - element.clientHeight;
+    if (overflow <= 0) return;
+
+    element.scrollTop = overflow;
+    const controls = animate(overflow, 0, {
+      delay: START,
+      duration: announceAt - START,
+      ease: "easeInOut",
+      onUpdate: (top) => {
+        element.scrollTop = top;
+      },
+    });
+    const stop = () => controls.stop();
+    element.addEventListener("pointerdown", stop);
+    element.addEventListener("wheel", stop, { passive: true });
+    return () => {
+      stop();
+      element.removeEventListener("pointerdown", stop);
+      element.removeEventListener("wheel", stop);
+    };
+  }, [run, reducedMotion, announceAt]);
+
   return (
     <div ref={ref} className="w-full h-full">
       <GalaSlide
         className="max-w-[680px] gap-3.5"
+        scrollRef={scrollRef}
         header={
           <GalaTitle className="text-[27px] md:text-[32px] md:whitespace-nowrap">
             {t("person.sharedFavorites.title", {

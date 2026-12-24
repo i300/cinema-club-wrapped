@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import ScrollableFade from "../ScrollableFade/ScrollableFade";
 
 interface GalaSlideProps {
@@ -18,6 +18,8 @@ interface GalaSlideProps {
    * scroll on its own, instead of everything below the header scrolling.
    */
   fill?: boolean;
+  /** The scrolling element below the header. */
+  scrollRef?: RefObject<HTMLDivElement | null>;
 }
 
 /** Fade where scrolling content meets the header and the frame, in px (x2). */
@@ -33,6 +35,7 @@ const GalaSlide = ({
   className,
   sunburst,
   fill = false,
+  scrollRef,
 }: GalaSlideProps) => (
   <div className="relative w-full h-full overflow-hidden text-cream font-josefin">
     {sunburst && (
@@ -54,6 +57,7 @@ const GalaSlide = ({
       <ScrollableFade
         className={clsx("w-full min-h-0", fill ? "flex-1" : "max-md:flex-1")}
         fadeDistance={FADE}
+        scrollRef={scrollRef}
       >
         <div
           className={clsx(
