@@ -56,13 +56,13 @@ const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
         </GalaTitle>
 
         {winner && (
-          <div className="self-stretch m-1 px-3.5 py-3 flex items-center gap-3.5 border border-leaf outline-1 outline-offset-3 outline-leaf/30 bg-panel">
-            <motion.span
-              className="w-[34px] gala-numeral text-[44px] leading-none text-leaf text-center"
-              {...fadeIn(announceAt)}
-            >
+          <motion.div
+            {...fadeIn(announceAt)}
+            className="self-stretch m-1 px-3.5 py-3 flex items-center gap-3.5 border border-leaf outline-1 outline-offset-3 outline-leaf/30 bg-panel"
+          >
+            <span className="w-[34px] gala-numeral text-[44px] leading-none text-leaf text-center">
               1
-            </motion.span>
+            </span>
             <motion.div
               initial={false}
               animate={
@@ -73,11 +73,9 @@ const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
               <GalaPoster movie={posterOf(winner)} small className="w-[46px]" />
             </motion.div>
             <div className="min-w-0">
-              <motion.div {...fadeIn(announceAt)}>
-                <GalaLabel className="tracking-[0.14em]!">
-                  {t("person.sharedFavorites.winner")}
-                </GalaLabel>
-              </motion.div>
+              <GalaLabel className="tracking-[0.14em]!">
+                {t("person.sharedFavorites.winner")}
+              </GalaLabel>
               <motion.div {...fadeIn(winnerAt)}>
                 <p className="mt-0.5 font-limelight text-lg leading-tight">
                   {winner.title}
@@ -89,7 +87,7 @@ const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
                 )}
               </motion.div>
             </div>
-          </div>
+          </motion.div>
         )}
 
         <ol className="w-full flex flex-col">
