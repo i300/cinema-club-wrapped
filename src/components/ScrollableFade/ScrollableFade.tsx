@@ -56,7 +56,13 @@ const ScrollableFade = ({
   useEffect(() => {
     checkScroll();
     window.addEventListener("resize", checkScroll);
-    return () => window.removeEventListener("resize", checkScroll);
+    // Also catch the box changing size on its own, e.g. next to an animation.
+    const observer = new ResizeObserver(checkScroll);
+    if (scrollRef.current) observer.observe(scrollRef.current);
+    return () => {
+      window.removeEventListener("resize", checkScroll);
+      observer.disconnect();
+    };
   }, [children]);
 
   const getMaskImage = () => {

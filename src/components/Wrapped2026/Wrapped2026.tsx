@@ -9,7 +9,6 @@ import { calculatePersonStats2026 } from "../../utils/personStats2026";
 import SlideDeck from "../SlideDeck/SlideDeck";
 import PersonPicker from "../PersonPicker/PersonPicker";
 import WelcomeSlide2026 from "../slides2026/WelcomeSlide2026";
-import TotalFilmsSlide from "../slides2026/TotalFilmsSlide";
 // import PaceSlide from "../slides2026/PaceSlide";
 // import RegularsSlide from "../slides2026/RegularsSlide";
 // import BiggestHangoutSlide from "../slides2026/BiggestHangoutSlide";
@@ -123,7 +122,6 @@ const Wrapped2026 = () => {
 
   const slides = [
     ...personSlides,
-    <TotalFilmsSlide key="total" stats={stats} />,
     // stats.runtimeKnownFor > 0 && (
     //   <TimeRankingSlide
     //     key="time-ranking"
