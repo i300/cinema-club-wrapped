@@ -105,7 +105,6 @@ const Wrapped2026 = () => {
             key="person-favorites"
             person={personStats}
             stats={stats}
-            revealNext={showAwards(ballots, personStats.name)}
           />
         ),
         showAwards(ballots, personStats.name) && (

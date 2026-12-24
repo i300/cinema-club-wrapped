@@ -16,13 +16,11 @@ const MAX_COUNTDOWN = 1.9;
 /** Opacity of a favorite this person wasn't there for. */
 const DIM = 0.45;
 
-interface SharedFavoritesSlideProps extends PersonSlideProps {
-  /** The awards slide comes next, so point to it for the name of #1. */
-  revealNext: boolean;
-}
+/** Widths of the bars over the hidden title, in px. Not its real word lengths. */
+const TITLE_BARS = [46, 62, 104];
 
 /**
- * All of Jerry's ranked favorites, in order. #1 is announced but not named, its
+ * All of Jerry's ranked favorites, in order. #1 keeps its title blacked out and its
  * poster blurred: the awards slide that follows reveals it.
  * The ones this person was there for are lit up with the date they saw it
  * together; the rest are dimmed.
@@ -31,11 +29,7 @@ interface SharedFavoritesSlideProps extends PersonSlideProps {
  * lighting up as they land, then the winner is announced. If the list is too
  * tall for the screen, it scrolls up from the bottom alongside.
  */
-const SharedFavoritesSlide = ({
-  person,
-  stats,
-  revealNext,
-}: SharedFavoritesSlideProps) => {
+const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
   const { ref, run } = useReveal();
   const scrollRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -102,55 +96,51 @@ const SharedFavoritesSlide = ({
         {winner && (
           <motion.div
             {...fadeIn(announceAt)}
-            className="self-stretch m-1 border border-leaf outline-1 outline-offset-3 outline-leaf/30 bg-panel"
+            className="self-stretch m-1 px-3.5 py-3 flex items-center gap-3.5 border border-leaf outline-1 outline-offset-3 outline-leaf/30 bg-panel"
           >
-            <div className="px-3.5 py-3 flex items-center gap-3.5">
-              <span className="w-[34px] gala-numeral text-[44px] leading-none text-leaf text-center">
-                1
+            <span className="w-[34px] gala-numeral text-[44px] leading-none text-leaf text-center">
+              1
+            </span>
+            <motion.div
+              className="relative shrink-0"
+              initial={false}
+              animate={
+                run ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.7 }
+              }
+              transition={{ duration: 0.5, delay: winnerAt, ease: "easeOut" }}
+            >
+              {/* No title either, since it would end up in the alt text. */}
+              <GalaPoster
+                movie={{ ...posterOf(winner), title: "" }}
+                small
+                className="w-[66px] [&_img]:blur-[12px] [&_img]:scale-125 [&_img]:brightness-55"
+              />
+              <span
+                className="absolute inset-0 flex items-center justify-center font-limelight text-[50px] leading-none text-champagne"
+                aria-hidden="true"
+              >
+                ?
               </span>
-              <motion.div
-                className="relative shrink-0"
-                initial={false}
-                animate={
-                  run ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.7 }
-                }
-                transition={{ duration: 0.5, delay: winnerAt, ease: "easeOut" }}
+            </motion.div>
+            <motion.div className="flex-1 min-w-0" {...fadeIn(winnerAt)}>
+              <GalaLabel className="tracking-[0.14em]!">
+                {t("person.sharedFavorites.winner")}
+              </GalaLabel>
+              <div
+                className="my-1.5 flex flex-wrap gap-1.5"
+                role="img"
+                aria-label={t("person.sharedFavorites.hiddenTitle")}
               >
-                {/* No title either, since it would end up in the alt text. */}
-                <GalaPoster
-                  movie={{ ...posterOf(winner), title: "" }}
-                  small
-                  className="w-[54px] [&_img]:blur-[10px] [&_img]:scale-125 [&_img]:brightness-60"
-                />
-                <span
-                  className="absolute inset-0 flex items-center justify-center font-limelight text-[40px] leading-none text-champagne"
-                  aria-hidden="true"
-                >
-                  ?
-                </span>
-              </motion.div>
-              <motion.div className="min-w-0" {...fadeIn(winnerAt)}>
-                <GalaLabel className="tracking-[0.14em]!">
-                  {t("person.sharedFavorites.mystery")}
-                </GalaLabel>
-                <p className="mt-0.5 font-limelight text-lg leading-tight">
-                  {t("person.sharedFavorites.winnerHidden")}
+                {TITLE_BARS.map((width) => (
+                  <span key={width} className="h-[18px] bg-leaf" style={{ width }} />
+                ))}
+              </div>
+              {winnerDate && (
+                <p className="text-xs text-sand">
+                  {t("person.sharedFavorites.together", { date: winnerDate })}
                 </p>
-                {winnerDate && (
-                  <p className="mt-0.5 text-xs text-sand">
-                    {t("person.sharedFavorites.together", { date: winnerDate })}
-                  </p>
-                )}
-              </motion.div>
-            </div>
-            {revealNext && (
-              <motion.p
-                {...fadeIn(winnerAt + 0.6)}
-                className="bg-leaf px-3 pt-2 pb-1.5 text-center text-xs leading-tight font-bold uppercase tracking-[0.12em] whitespace-nowrap text-ink"
-              >
-                {t("person.sharedFavorites.revealNext")}
-              </motion.p>
-            )}
+              )}
+            </motion.div>
           </motion.div>
         )}
 
