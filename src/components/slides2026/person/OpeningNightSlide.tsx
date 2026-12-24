@@ -1,9 +1,13 @@
+import type { ReactNode } from "react";
 import clsx from "clsx";
+import { motion } from "framer-motion";
 import GalaSlide, { GalaLabel, GalaTitle } from "../../gala/GalaSlide";
 import GalaPoster from "../../gala/GalaPoster";
 import { t } from "../../../i18n";
 import Trans from "../../../i18n/Trans";
+import CountUp from "../CountUp";
 import { posterOf, ratingLabel } from "../format";
+import useReveal from "../useReveal";
 import type {
   DecadeBucket,
   DiaryWatch,
@@ -16,6 +20,10 @@ import type { PersonSlideProps } from "./types";
 const VERDICT_POINTS = 5;
 /** Star gap between old and new worth a line. */
 const RATING_GAP_STARS = 0.3;
+
+/** Seconds before the oldest decade's bar fills, then between decades. */
+const START = 0.4;
+const STEP = 0.18;
 
 type Verdict = "premieres" | "classics" | "mix";
 
@@ -33,7 +41,7 @@ const verdictOf = (person: PersonStats2026, stats: Stats2026): Verdict => {
   return "mix";
 };
 
-const Tile = ({ value, label }: { value: string; label: string }) => (
+const Tile = ({ value, label }: { value: ReactNode; label: string }) => (
   <div className="flex-1 border border-leaf/50 bg-panel px-1 py-3 text-center">
     <p className="gala-numeral text-[28px] leading-none text-champagne whitespace-nowrap">
       {value}
@@ -42,13 +50,16 @@ const Tile = ({ value, label }: { value: string; label: string }) => (
   </div>
 );
 
-/** This person's watches per release decade, with the diary year's decade lit. */
+/** This person's watches per release decade, with the diary year's decade lit.
+ * The bars fill one after another, oldest first. */
 const DecadeBars = ({
   decades,
   diaryYear,
+  run,
 }: {
   decades: DecadeBucket[];
   diaryYear: number | null;
+  run: boolean;
 }) => {
   const maxCount = Math.max(1, ...decades.map((d) => d.count));
   const currentDecade =
@@ -56,12 +67,10 @@ const DecadeBars = ({
 
   return (
     <div className="flex flex-col gap-[7px] w-full">
-      {decades.map((d) => {
+      {decades.map((d, i) => {
+        const delay = START + i * STEP;
         const current = d.decade === currentDecade;
-        const textColor = clsx(
-          current ? "text-champagne" : "text-sand",
-          d.count === 0 && "opacity-45"
-        );
+        const textColor = current ? "text-champagne" : "text-sand";
         return (
           <div
             key={d.decade}
@@ -70,27 +79,37 @@ const DecadeBars = ({
             <span
               className={clsx(
                 "text-[13px] leading-tight font-semibold tracking-[0.06em]",
-                textColor
+                textColor,
+                d.count === 0 && "opacity-45"
               )}
             >
               {d.label}
             </span>
             <div className="h-3 p-0.5 border border-leaf/25">
               {d.count > 0 && (
-                <div
+                <motion.div
                   className={clsx("h-full", current ? "bg-leaf" : "bg-leaf/40")}
-                  style={{ width: `${Math.max(4, (d.count / maxCount) * 100)}%` }}
+                  initial={false}
+                  animate={{
+                    width: run
+                      ? `${Math.max(4, (d.count / maxCount) * 100)}%`
+                      : "0%",
+                  }}
+                  transition={{ duration: 0.7, delay, ease: "easeOut" }}
                 />
               )}
             </div>
-            <span
+            <motion.span
+              initial={false}
+              animate={{ opacity: run ? (d.count === 0 ? 0.45 : 1) : 0 }}
+              transition={{ duration: 0.4, delay: delay + 0.3 }}
               className={clsx(
                 "font-bodoni font-bold text-sm leading-tight text-right",
                 textColor
               )}
             >
               {d.count}
-            </span>
+            </motion.span>
           </div>
         );
       })}
@@ -135,63 +154,80 @@ const RatingLine = ({ person }: { person: PersonStats2026 }) => {
 /**
  * New releases vs. older films: what era did this person watch with Jerry?
  * Their new-release split, average year and decade chart, bookended by the
- * oldest and newest film together.
+ * oldest and newest film together. The new-release count and the decade bars
+ * play once, the first time the slide is on screen.
  */
 const OpeningNightSlide = ({ person, stats }: PersonSlideProps) => {
   const { oldestWatch, newestWatch } = person;
+  const { ref, run } = useReveal();
 
   return (
-    <GalaSlide className="max-w-[560px] gap-[18px] md:gap-6">
-      <GalaTitle className="text-[clamp(25px,7.2vw,28px)]">
-        {t(`person.openingNight.title.${verdictOf(person, stats)}`)}
-      </GalaTitle>
+    <div ref={ref} className="w-full h-full">
+      <GalaSlide className="max-w-[560px] gap-[18px] md:gap-6">
+        <GalaTitle className="text-[clamp(25px,7.2vw,28px)]">
+          {t(`person.openingNight.title.${verdictOf(person, stats)}`)}
+        </GalaTitle>
 
-      <div className="flex gap-2 w-full">
-        <Tile
-          value={t("person.openingNight.newReleasesValue", {
-            count: person.newReleaseCount,
-            total: person.count,
-          })}
-          label={t("person.openingNight.newReleasesLabel")}
-        />
-        {person.averageReleaseYear !== null && (
+        <div className="flex gap-2 w-full">
           <Tile
-            value={String(person.averageReleaseYear)}
-            label={t("person.openingNight.averageYearLabel")}
+            value={
+              <CountUp
+                to={person.newReleaseCount}
+                run={run}
+                delay={START}
+                format={(count) =>
+                  t("person.openingNight.newReleasesValue", {
+                    count,
+                    total: person.count,
+                  })
+                }
+              />
+            }
+            label={t("person.openingNight.newReleasesLabel")}
+          />
+          {person.averageReleaseYear !== null && (
+            <Tile
+              value={String(person.averageReleaseYear)}
+              label={t("person.openingNight.averageYearLabel")}
+            />
+          )}
+        </div>
+
+        {person.decades.length > 0 && (
+          <DecadeBars
+            decades={person.decades}
+            diaryYear={stats.diaryYear}
+            run={run}
           />
         )}
-      </div>
 
-      {person.decades.length > 0 && (
-        <DecadeBars decades={person.decades} diaryYear={stats.diaryYear} />
-      )}
+        {oldestWatch && (
+          <div className="flex gap-3.5 w-full border-t border-leaf/35 pt-3.5">
+            <Bookend
+              label={t("person.openingNight.oldestTogether")}
+              watch={oldestWatch}
+            />
+            {newestWatch &&
+              newestWatch.releaseYear !== oldestWatch.releaseYear && (
+                <Bookend
+                  label={t("person.openingNight.newestTogether")}
+                  watch={newestWatch}
+                />
+              )}
+          </div>
+        )}
 
-      {oldestWatch && (
-        <div className="flex gap-3.5 w-full border-t border-leaf/35 pt-3.5">
-          <Bookend
-            label={t("person.openingNight.oldestTogether")}
-            watch={oldestWatch}
-          />
-          {newestWatch &&
-            newestWatch.releaseYear !== oldestWatch.releaseYear && (
-              <Bookend
-                label={t("person.openingNight.newestTogether")}
-                watch={newestWatch}
-              />
-            )}
+        <div className="flex flex-col gap-2">
+          <RatingLine person={person} />
+          <p className="font-bodoni italic text-[13px] leading-normal text-sand text-center">
+            {t("person.openingNight.wholeYear", {
+              percent: percent(stats.newReleaseCount, stats.totalWatches),
+              year: stats.averageReleaseYear ?? "",
+            })}
+          </p>
         </div>
-      )}
-
-      <div className="flex flex-col gap-2">
-        <RatingLine person={person} />
-        <p className="font-bodoni italic text-[13px] leading-normal text-sand text-center">
-          {t("person.openingNight.wholeYear", {
-            percent: percent(stats.newReleaseCount, stats.totalWatches),
-            year: stats.averageReleaseYear ?? "",
-          })}
-        </p>
-      </div>
-    </GalaSlide>
+      </GalaSlide>
+    </div>
   );
 };
 

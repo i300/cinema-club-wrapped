@@ -1,16 +1,31 @@
 import clsx from "clsx";
+import { motion } from "framer-motion";
 import GalaSlide, { GalaLabel, GalaTitle } from "../../gala/GalaSlide";
 import GalaPoster from "../../gala/GalaPoster";
 import { t } from "../../../i18n";
 import { posterOf, shortDate } from "../format";
+import useReveal from "../useReveal";
 import type { PersonSlideProps } from "./types";
+
+/** Seconds before the countdown starts. */
+const START = 0.4;
+/** Seconds between ranks, capped so a longer list doesn't take longer. */
+const STEP = 0.14;
+const MAX_COUNTDOWN = 1.9;
+/** Opacity of a favorite this person wasn't there for. */
+const DIM = 0.45;
 
 /**
  * All of Jerry's ranked favorites, in order, with #1 announced as the winner.
  * The ones this person was there for are lit up with the date they saw it
  * together; the rest are dimmed.
+ *
+ * Plays once as a countdown: ranks appear from last to second, the shared ones
+ * lighting up as they land, then the winner is announced and revealed.
  */
 const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
+  const { ref, run } = useReveal();
+
   // A rewatch may have been seen together more than once; this is the first.
   const dateTogether = (title: string): string | null => {
     const watch = person.watches.find((w) => w.title === title);
@@ -20,50 +35,84 @@ const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
   const winner = stats.favorites.find((w) => w.favoriteRank === 1);
   const winnerDate = winner ? dateTogether(winner.title) : null;
 
+  const others = stats.favorites.filter((watch) => watch !== winner);
+  const step = Math.min(STEP, MAX_COUNTDOWN / Math.max(1, others.length));
+  const announceAt = START + others.length * step + 0.5;
+  const fadeIn = (delay: number) => ({
+    initial: false,
+    animate: { opacity: run ? 1 : 0 },
+    transition: { duration: 0.4, delay },
+  });
+  const winnerAt = announceAt + 0.7;
+
   return (
-    <GalaSlide className="max-w-[680px] gap-3.5">
-      <GalaTitle className="text-[27px] md:text-[32px] md:whitespace-nowrap">
-        {t("person.sharedFavorites.title", {
-          shared: person.sharedFavorites.length,
-          total: stats.favorites.length,
-        })}
-      </GalaTitle>
+    <div ref={ref} className="w-full h-full">
+      <GalaSlide className="max-w-[680px] gap-3.5">
+        <GalaTitle className="text-[27px] md:text-[32px] md:whitespace-nowrap">
+          {t("person.sharedFavorites.title", {
+            shared: person.sharedFavorites.length,
+            total: stats.favorites.length,
+          })}
+        </GalaTitle>
 
-      {winner && (
-        <div className="self-stretch m-1 px-3.5 py-3 flex items-center gap-3.5 border border-leaf outline-1 outline-offset-3 outline-leaf/30 bg-panel">
-          <span className="w-[34px] gala-numeral text-[44px] leading-none text-leaf text-center">
-            1
-          </span>
-          <GalaPoster movie={posterOf(winner)} small className="w-[46px]" />
-          <div className="min-w-0">
-            <GalaLabel className="tracking-[0.14em]!">
-              {t("person.sharedFavorites.winner")}
-            </GalaLabel>
-            <p className="mt-0.5 font-limelight text-lg leading-tight">
-              {winner.title}
-            </p>
-            {winnerDate && (
-              <p className="mt-0.5 text-xs text-sand">
-                {t("person.sharedFavorites.together", { date: winnerDate })}
-              </p>
-            )}
-          </div>
-        </div>
-      )}
-
-      <ol className="w-full flex flex-col">
-        {stats.favorites
-          .filter((watch) => watch !== winner)
-          .map((watch) => {
-            const date = dateTogether(watch.title);
-            return (
-              <li
-                key={watch.title}
-                className={clsx(
-                  "grid grid-cols-[28px_1fr_auto] items-center gap-3 px-1 py-[7px] border-b border-leaf/15",
-                  !date && "opacity-45"
+        {winner && (
+          <motion.div
+            {...fadeIn(announceAt)}
+            className="self-stretch m-1 px-3.5 py-3 flex items-center gap-3.5 border border-leaf outline-1 outline-offset-3 outline-leaf/30 bg-panel"
+          >
+            <span className="w-[34px] gala-numeral text-[44px] leading-none text-leaf text-center">
+              1
+            </span>
+            <motion.div
+              initial={false}
+              animate={
+                run ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.7 }
+              }
+              transition={{ duration: 0.5, delay: winnerAt, ease: "easeOut" }}
+            >
+              <GalaPoster movie={posterOf(winner)} small className="w-[46px]" />
+            </motion.div>
+            <div className="min-w-0">
+              <GalaLabel className="tracking-[0.14em]!">
+                {t("person.sharedFavorites.winner")}
+              </GalaLabel>
+              <motion.div {...fadeIn(winnerAt)}>
+                <p className="mt-0.5 font-limelight text-lg leading-tight">
+                  {winner.title}
+                </p>
+                {winnerDate && (
+                  <p className="mt-0.5 text-xs text-sand">
+                    {t("person.sharedFavorites.together", { date: winnerDate })}
+                  </p>
                 )}
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+
+        <ol className="w-full flex flex-col">
+          {others.map((watch, i) => {
+            const date = dateTogether(watch.title);
+            // The last rank lands first.
+            const delay = START + (others.length - 1 - i) * step;
+            const litOpacity = date ? [0, DIM, DIM, 1] : DIM;
+            return (
+              <motion.li
+                key={watch.title}
+                className="relative grid grid-cols-[28px_1fr_auto] items-center gap-3 px-1 py-[7px] border-b border-leaf/15"
+                initial={false}
+                animate={{ opacity: run ? litOpacity : 0 }}
+                transition={{ duration: date ? 0.6 : 0.25, delay }}
               >
+                {date && (
+                  <motion.span
+                    className="absolute inset-0 bg-leaf pointer-events-none"
+                    aria-hidden="true"
+                    initial={false}
+                    animate={{ opacity: run ? [0, 0.4, 0] : 0 }}
+                    transition={{ duration: 0.8, delay: delay + 0.3 }}
+                  />
+                )}
                 <span
                   className={clsx(
                     "gala-numeral text-[17px] leading-tight text-center",
@@ -76,15 +125,19 @@ const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
                   {watch.title}
                 </span>
                 {date && (
-                  <span className="text-xs tracking-[0.04em] text-leaf">
+                  <motion.span
+                    className="text-xs tracking-[0.04em] text-leaf"
+                    {...fadeIn(delay + 0.3)}
+                  >
                     {date}
-                  </span>
+                  </motion.span>
                 )}
-              </li>
+              </motion.li>
             );
           })}
-      </ol>
-    </GalaSlide>
+        </ol>
+      </GalaSlide>
+    </div>
   );
 };
 
