@@ -82,12 +82,18 @@ const STAT_STAGGER = 0.2;
 
 interface TogetherNumbersProps {
   person: PersonStats2026;
-  /** Fades the stats in one after another, each counting up. */
+  /** How many people Jerry watched with, so the last place on the list. */
+  peopleCount: number;
+  /** Fades the stats in one after another, each counting to its value. */
   run: boolean;
 }
 
 /** The movies we saw together: a clapperboard, a laurel wreath and two stats. */
-const TogetherNumbers = ({ person, run }: TogetherNumbersProps) => {
+const TogetherNumbers = ({
+  person,
+  peopleCount,
+  run,
+}: TogetherNumbersProps) => {
   const delayOf = (order: number) => STAT_DELAY + order * STAT_STAGGER;
   const fadeIn = (order: number) => ({
     initial: false,
@@ -118,14 +124,13 @@ const TogetherNumbers = ({ person, run }: TogetherNumbersProps) => {
                 valueClassName="top-[48.5%] text-[42px]"
                 value={
                   <CountUp
+                    // Down from last place, since a lower rank is better.
+                    from={peopleCount}
                     to={person.rank}
                     run={run}
                     delay={delayOf(1)}
-                    // There's no "#0".
                     format={(rank) =>
-                      t("person.together.rankNumber", {
-                        rank: Math.max(1, rank),
-                      })
+                      t("person.together.rankNumber", { rank })
                     }
                   />
                 }
@@ -176,7 +181,7 @@ const TogetherNumbers = ({ person, run }: TogetherNumbersProps) => {
  * - fading: "and you were there for Y", as the other posters go one at a time
  * - shared: the posters that are left close ranks
  * - together: the sentence gives way to the numbers for those Y movies, which
- *   count up
+ *   count to their values
  * - settled: nothing moves any more
  */
 const STAGES = ["all", "fading", "shared", "together", "settled"] as const;
@@ -261,7 +266,11 @@ const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
             }
             transition={{ ...swap, opacity: { duration: 0.5, delay: 0.4 } }}
           >
-            <TogetherNumbers person={person} run={reached("together")} />
+            <TogetherNumbers
+              person={person}
+              peopleCount={stats.people.length}
+              run={reached("together")}
+            />
           </motion.div>
 
           {/* The numbers stay put; only the posters scroll when there are many. */}
