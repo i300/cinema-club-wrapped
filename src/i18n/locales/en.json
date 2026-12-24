@@ -151,8 +151,9 @@
     },
     "sharedFavorites": {
       "title": "You were there for {{shared}} of Jerry’s top {{total}}",
-      "winner": "And the winner is",
+      "mystery": "Mystery movie",
       "winnerHidden": "Jerry’s #1 movie",
+      "revealNext": "Next slide: the reveal →",
       "together": "together · {{date}}"
     },
     "openingNight": {
