@@ -1,0 +1,211 @@
+{
+  "format": {
+    "dayOrdinal_ordinal_one": "{{count}}st",
+    "dayOrdinal_ordinal_two": "{{count}}nd",
+    "dayOrdinal_ordinal_few": "{{count}}rd",
+    "dayOrdinal_ordinal_other": "{{count}}th",
+    "longDate": "{{month}} {{day}}",
+    "shortDate": "{{month}} {{day}}",
+    "longDateWithYear": "{{date}}, {{year}}",
+    "decade": "{{decade}}s",
+    "hoursMinutes": "{{hours}}h {{minutes}}m",
+    "percent": "{{value}}%",
+    "titleWithYear": "{{title}} ({{year}})",
+    "listSeparator": ", ",
+    "dotSeparator": " · ",
+    "andList": "{{rest}} and {{last}}",
+    "ampersandList": "{{rest}} & {{last}}",
+    "soloWatch": "solo watch",
+    "withPeople": "with {{names}}",
+    "withOthers_one": "with {{names}} & {{count}} other",
+    "withOthers_other": "with {{names}} & {{count}} others",
+    "yourPlace": "your place",
+    "someonesPlace": "{{owner}}'s place",
+    "everyDay": "every day",
+    "everyNDays": "every {{days}} days",
+    "half": "½"
+  },
+  "venues": {
+    "amc": "AMC",
+    "alamo": "Alamo Drafthouse",
+    "coolidge": "the Coolidge",
+    "brattle": "the Brattle",
+    "home": "Jerry's place",
+    "peach trees": "Peach Trees",
+    "bergen st": "Bergen St",
+    "jordans": "Jordan's IMAX Reading",
+    "mofa": "the Museum of Fine Arts",
+    "somerville": "the Somerville Theater",
+    "plane": "30,000 feet"
+  },
+  "picker": {
+    "eyebrow": "Movies with Jerry Wrapped · 2026",
+    "title": "Who are you?",
+    "tagline": "Kindly take your seat.",
+    "carouselLabel": "Choose your name",
+    "admitOne": "Admit one",
+    "confirm": "That’s me",
+    "previous": "Previous person",
+    "next": "Next person"
+  },
+  "welcome": {
+    "eyebrow": "Your personalized review",
+    "title": "Movies\nwith Jerry",
+    "wrapped": "Wrapped",
+    "tagline": "Dazzling lights on a huge silver screen",
+    "openingNight": "Opening night",
+    "finalReel": "Final reel",
+    "countTogether_one": "{{count}} movie together",
+    "countTogether_other": "{{count}} movies together",
+    "credits": "Data from Letterboxd · Made with <3 by Jerry"
+  },
+  "totalFilms": {
+    "eyebrow": "the year in numbers",
+    "title": "Films watched",
+    "entries": "diary entries · {{unique}} different films",
+    "liked": "liked — {{liked}} of {{total}}",
+    "runtime": "of runtime"
+  },
+  "pace": {
+    "eyebrow": "pace",
+    "titlePeak": "{{month}} was the busiest month",
+    "titleFallback": "How the year was paced",
+    "longestGap": "day gap — {{from}} to {{to}}",
+    "doubleFeatures_one": "two-movie day — {{dates}}",
+    "doubleFeatures_other": "two-movie days — {{dates}}",
+    "rewatches_one": "film watched twice — {{titles}}",
+    "rewatches_other": "films watched twice — {{titles}}",
+    "diaryThrough": "Diary runs through {{date}}."
+  },
+  "regulars": {
+    "eyebrow": "the regulars",
+    "title": "Who Jerry watched with",
+    "subtitle_one": "{{count}} person got tagged this year.",
+    "subtitle_other": "{{count}} different people got tagged this year."
+  },
+  "timeRanking": {
+    "eyebrow": "screen time",
+    "title": "Ranked by hours watched",
+    "edgedOut_one": "{{leader}} edged out {{runnerUp}} by {{count}} minute.",
+    "edgedOut_other": "{{leader}} edged out {{runnerUp}} by {{count}} minutes.",
+    "spent": "{{name}} spent {{time}} with Jerry."
+  },
+  "frequency": {
+    "eyebrow": "frequent flyer",
+    "title": "{{name}} saw a movie with Jerry {{every}}",
+    "subtitle": "The typical gap between movies together, for everyone with at least {{min}}."
+  },
+  "biggestHangout": {
+    "eyebrow": "biggest hangout",
+    "title_one": "One screening pulled in {{count}} person",
+    "title_other": "One screening pulled in {{count}} people",
+    "titleFallback": "The biggest group watch",
+    "liked": "Jerry liked it",
+    "disliked": "Jerry didn't like it",
+    "peopleInRoom": "people in the room"
+  },
+  "soloVsSocial": {
+    "titleCompany": "Company makes the movie better",
+    "titleSolo": "Solo watches held up better",
+    "subtitle": "Share of watches Jerry liked",
+    "winner": "Winner",
+    "solo": "Solo",
+    "social": "With others",
+    "liked": "liked {{liked}} of {{total}}"
+  },
+  "director": {
+    "eyebrow": "director loyalty",
+    "titleNone": "No director came up twice",
+    "titlePerfect": "A perfect {{name}} run",
+    "titleMixed": "{{liked}} of {{total}} {{name}} films landed",
+    "summaryPerfect_one": "{{count}} {{name}} film this year — every one a hit.",
+    "summaryPerfect_other": "{{count}} {{name}} films this year — every one a hit.",
+    "summaryMixed_one": "{{count}} {{name}} film this year, {{liked}} liked.",
+    "summaryMixed_other": "{{count}} {{name}} films this year, {{liked}} liked.",
+    "alsoOnRotation": "Also on rotation: {{directors}}",
+    "runnerUp": "{{name}} ({{count}})"
+  },
+  "favorites": {
+    "eyebrow": "the favorites, ranked",
+    "title": "Jerry’s top {{count}}",
+    "watchedTwice": "watched twice"
+  },
+  "person": {
+    "moviesTogether_one": "movie together",
+    "moviesTogether_other": "movies together",
+    "together": {
+      "title_one": "We saw {{count}} movie together",
+      "title_other": "We saw {{count}} movies together",
+      "rankNumber": "#{{rank}}",
+      "rankTied": "tied with {{names}}",
+      "rankFirst": "Jerry’s movie buddy",
+      "rank": "on Jerry’s list",
+      "shareOfYear": "of Jerry’s year",
+      "timeWatched": "watched together"
+    },
+    "spot": {
+      "title": "Most of our movies shown at…",
+      "count": "<hl>{{count}}</hl> of our {{total}} movies"
+    },
+    "month": {
+      "title_one": "{{months}} was our top month",
+      "title_other": "{{months}} were our top months",
+      "heading_one": "{{month}} · {{count}} movie",
+      "heading_other": "{{month}} · {{count}} movies"
+    },
+    "sharedFavorites": {
+      "title": "You were there for {{shared}} of Jerry’s top {{total}}",
+      "winner": "And the winner is",
+      "together": "together · {{date}}"
+    },
+    "openingNight": {
+      "title": {
+        "premieres": "You were Jerry’s opening-night crew",
+        "classics": "You were Jerry’s classics buddy",
+        "mix": "A little old, a little new"
+      },
+      "newReleasesValue": "{{count}} of {{total}}",
+      "newReleasesLabel": "were new releases",
+      "averageYearLabel": "average release year",
+      "wholeYear": "Across Jerry’s year: {{percent}}% new releases, averaging {{year}}.",
+      "oldestTogether": "oldest together",
+      "newestTogether": "newest together",
+      "ratingOlderWon": "<hl>Old Good New Bad:</hl> Jerry gave older films {{older}}★ and newer ones {{fresh}}★ on average.",
+      "ratingNewerWon": "<hl>We’re so back:</hl> Jerry gave newer films {{fresh}}★ and older ones {{older}}★ on average."
+    },
+    "card": {
+      "brand": "Movies with Jerry Wrapped {{year}}",
+      "hours": "{{hours}}h",
+      "minutes": "{{minutes}}m",
+      "watched": "watched",
+      "ourSpot": "our spot",
+      "ourMonth": "our month",
+      "sharedFavorites": "Jerry’s favorites",
+      "sharedFavoritesValue": "{{shared}} of Jerry’s top {{total}}",
+      "jerrysRank": "Jerry’s #{{rank}}",
+      "first": "first",
+      "latest": "last"
+    }
+  },
+  "poll": {
+    "bestPicture": "Best Picture",
+    "bestPerformance": "Best Performance",
+    "bestOlderFilm": "Best Rewatch or Older Film",
+    "noAnswer": "No answer",
+    "awards": {
+      "title": "And the award goes to…",
+      "subtitle": "Your winners vs. Jerry’s"
+    },
+    "bestPictureRace": {
+      "title": "The Best Picture race",
+      "subtitle": "Everyone’s favorite of 2026",
+      "yourPick": "Your pick"
+    },
+    "recommendations": {
+      "title": "Coming attractions",
+      "subtitle": "What Jerry should watch next",
+      "byYou": "Recommended by you",
+      "from": "from {{name}}"
+    }
+  }
+}

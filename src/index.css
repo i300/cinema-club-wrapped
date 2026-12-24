@@ -18,6 +18,13 @@
   --gradient-summary: linear-gradient(135deg, #868f96 0%, #596164 100%);
 
   --gradient-app: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  --gradient-landing: linear-gradient(
+    160deg,
+    #2b1245 0%,
+    #45205e 45%,
+    #150f26 100%
+  );
+  --gradient-2026: linear-gradient(#0c0b09, #0c0b09);
   --gradient-card: linear-gradient(
     147.68deg,
     rgb(142, 45, 226) 17.394%,
@@ -28,6 +35,10 @@
     rgba(142, 45, 226, 0.1) 17.394%,
     rgba(74, 0, 224, 0.1) 82.606%
   );
+
+  /* 2026 — "Gilded Gala": StatCard fills for the parked slides */
+  --gradient-card-2026: linear-gradient(#14110c, #14110c);
+  --gradient-card-2026-secondary: linear-gradient(#14110c, #14110c);
 
   --gradient-avatar: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --gradient-overlay: linear-gradient(
@@ -42,6 +53,27 @@
   --color-gold: #ffd700;
   --color-bust: #ff6b6b;
   --color-purple-primary: #8e2de2;
+
+  /* 2026 "Gilded Gala" palette: gold leaf on black */
+  --color-ink: #0c0b09;
+  --color-panel: #14110c;
+  --color-leaf: #d9b66a;
+  --color-champagne: #f0dda8;
+  --color-cream: #f5efe1;
+  --color-sand: #b8ae98;
+  --color-bronze: #8c7647;
+
+  /* Older 2026 accent names, still used by the parked slides */
+  --color-projector: var(--color-leaf);
+  --color-marquee: var(--color-champagne);
+  --color-mist: var(--color-sand);
+
+  /* 2026 faces: Limelight for titles, Bodoni for numerals and asides,
+     Josefin Sans for labels. Oswald is only used by the parked slides. */
+  --font-limelight: "Limelight", "Bodoni 72", Didot, serif;
+  --font-bodoni: "Bodoni Moda", "Bodoni 72", Didot, serif;
+  --font-josefin: "Josefin Sans", "Futura", "Century Gothic", sans-serif;
+  --font-marquee: "Oswald", "Helvetica Neue", Arial, sans-serif;
 
   /* Custom shadows */
   --shadow-slide: 0 20px 60px rgba(0, 0, 0, 0.4);
@@ -135,6 +167,259 @@
   background: var(--gradient-decade-bar);
 }
 
+/*
+ * Background themes, cross-faded by AppBackground when switching years.
+ *
+ * Each theme has one flat page color (`--page-*`). AppBackground sets it as the
+ * page background, which mobile Safari uses to tint its status bar and
+ * toolbar. The diagonal gradients don't end in a single flat color, so each
+ * theme fades its top and bottom edges into its page color; otherwise there's
+ * a visible seam where the page meets the browser's bars.
+ */
+:root {
+  --page-landing: #150f26;
+  --page-2025: hsl(240, 28%, 7%);
+  --page-2026: #0c0b09;
+  /* How far the edge fade reaches into the page. */
+  --page-edge: 96px;
+}
+
+.theme-landing,
+.theme-2025,
+.theme-2026 {
+  background: linear-gradient(
+      to bottom,
+      var(--edge-color) 0,
+      transparent var(--page-edge),
+      transparent calc(100% - var(--page-edge)),
+      var(--edge-color) 100%
+    ),
+    var(--theme-gradient);
+}
+
+.theme-landing {
+  --edge-color: var(--page-landing);
+  --theme-gradient: var(--gradient-landing);
+}
+
+.theme-2025 {
+  --edge-color: var(--page-2025);
+  --theme-gradient: var(--gradient-app);
+}
+
+.theme-2026 {
+  --edge-color: var(--page-2026);
+  --theme-gradient: var(--gradient-2026);
+}
+
+@media (max-width: 768px) {
+  .theme-2025 {
+    --theme-gradient: var(--page-2025);
+  }
+}
+
+/*
+ * Retint every StatCard in the 2026 deck by overriding the tokens the shared
+ * `bg-gradient-card*` / `border-purple-primary` utilities resolve at use time.
+ * No component change needed — scope this class onto the deck wrapper.
+ */
+.cards-2026 {
+  --gradient-card: var(--gradient-card-2026);
+  --gradient-card-secondary: var(--gradient-card-2026-secondary);
+  --color-purple-primary: var(--color-bronze);
+}
+
+/*
+ * On phones, step the 2026 deck's small text up one size so it reads like the
+ * 2025 slides do there. Only the small sizes are bumped; headings and big
+ * numbers keep their size. Matches Tailwind's `max-sm` breakpoint (< 640px).
+ */
+@media (width < 40rem) {
+  .cards-2026 :is(
+      .text-\[0\.6rem\],
+      .text-\[0\.62rem\],
+      .text-\[0\.65rem\],
+      .text-\[0\.68rem\],
+      .text-\[0\.7rem\]
+    ) {
+    font-size: 0.8rem;
+  }
+  .cards-2026 .text-xs {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .cards-2026 .text-sm {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+  .cards-2026 .text-base {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+  }
+  .cards-2026 .text-lg {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+  }
+}
+
+/*
+ * 2026 "Gilded Gala" pieces that need more than utility classes.
+ */
+
+/* Faint gold rays behind a title. Position with top-*. */
+@utility gala-sunburst {
+  position: absolute;
+  left: 50%;
+  width: 1100px;
+  height: 1100px;
+  margin-left: -550px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgb(217 182 106 / 0.1) 0deg 1.5deg,
+    transparent 1.5deg 7.5deg
+  );
+  mask: radial-gradient(circle, #000 0, #000 16%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Bold Bodoni numerals drawn at a small optical size, which thickens the
+   hairlines. At its automatic size, "#4" loses most of both characters. */
+@utility gala-numeral {
+  font-family: var(--font-bodoni);
+  font-weight: 700;
+  font-variation-settings: "opsz" 18;
+}
+
+/* Small hexagonal name tag ("Winner", "Your pick"). */
+@utility gala-tag {
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 50%,
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 50%
+  );
+}
+
+/* Stepped deco top for the solo vs. social bars. */
+@utility gala-steps {
+  clip-path: polygon(
+    0 18px,
+    14% 18px,
+    14% 9px,
+    28% 9px,
+    28% 0,
+    72% 0,
+    72% 9px,
+    86% 9px,
+    86% 18px,
+    100% 18px,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* A row of film-strip sprocket holes. */
+@utility gala-sprockets {
+  height: 8px;
+  background: linear-gradient(
+      90deg,
+      transparent 5px,
+      var(--color-leaf) 5px 13px,
+      transparent 13px
+    )
+    0 0 / 18px 8px round;
+  opacity: 0.75;
+}
+
+/* The big ticket on the summary card: clipped corners. */
+@utility gala-ticket {
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+/* The picker's confirm ticket, whose stub tears off along the perforation.
+   Keep the duration in step with TEAR_MS in PersonPicker. */
+.ticket-main {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+.ticket-stub {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+  transform-origin: 0 100%;
+}
+
+.ticket-torn .ticket-main {
+  animation: ticket-jolt 0.35s ease-out;
+}
+
+.ticket-torn .ticket-stub {
+  transform: translate(20px, 28px) rotate(26deg);
+  animation: ticket-rip 0.75s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes ticket-rip {
+  from {
+    transform: none;
+  }
+  25% {
+    transform: translate(3px, -3px) rotate(-5deg);
+  }
+  to {
+    transform: translate(20px, 28px) rotate(26deg);
+  }
+}
+
+@keyframes ticket-jolt {
+  from {
+    transform: none;
+  }
+  35% {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-torn .ticket-main,
+  .ticket-torn .ticket-stub {
+    animation: none;
+  }
+}
+
+/* Scrollable without a visible scrollbar (e.g. the person carousel) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Global scrollbar styling */
 .scrollbar-custom {
   scrollbar-width: thin;
@@ -163,7 +448,11 @@
 
   color-scheme: dark;
   color: #ffffff;
-  background: var(--gradient-app);
+  /* Flat base behind the animated theme layers; AppBackground updates it per
+     theme so mobile browser bars match the page. */
+  --page-bg: var(--page-landing);
+  background-color: var(--page-bg);
+  transition: background-color 0.8s ease-in-out;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -171,14 +460,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (max-width: 768px) {
-  :root {
-    background: hsl(240, 28%, 7%);
-  }
-}
-
 body {
   margin: 0;
+  background-color: var(--page-bg);
+  transition: background-color 0.8s ease-in-out;
   display: flex;
   place-items: center;
   min-width: 320px;
