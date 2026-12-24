@@ -59,13 +59,6 @@
     "countTogether_other": "{{count}} movies together",
     "credits": "Data from Letterboxd · Made with <3 by Jerry"
   },
-  "totalFilms": {
-    "eyebrow": "the year in numbers",
-    "title": "Films watched",
-    "entries": "diary entries · {{unique}} different films",
-    "liked": "liked — {{liked}} of {{total}}",
-    "runtime": "of runtime"
-  },
   "pace": {
     "eyebrow": "pace",
     "titlePeak": "{{month}} was the busiest month",
@@ -134,6 +127,9 @@
     "moviesTogether_one": "movie together",
     "moviesTogether_other": "movies together",
     "together": {
+      "introAll_one": "Jerry watched <hl>{{count}}</hl> movie this year,",
+      "introAll_other": "Jerry watched <hl>{{count}}</hl> movies this year,",
+      "introShared": "and you were there for <hl>{{count}}</hl>",
       "title_one": "We saw {{count}} movie together",
       "title_other": "We saw {{count}} movies together",
       "rankNumber": "#{{rank}}",

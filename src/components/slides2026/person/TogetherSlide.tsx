@@ -1,10 +1,18 @@
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import {
+  AnimatePresence,
+  motion,
+  MotionConfig,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
 import GalaSlide, { GalaStat, GalaTitle } from "../../gala/GalaSlide";
-import GalaPoster from "../../gala/GalaPoster";
-import ScrollableFade from "../../ScrollableFade/ScrollableFade";
+import PosterWall from "../PosterWall";
 import clapperboard from "../../../assets/clapperboard.webp";
 import laurelWreath from "../../../assets/laurel-wreath.webp";
 import { t } from "../../../i18n";
+import Trans from "../../../i18n/Trans";
 import {
   displayName,
   hoursMinutes,
@@ -67,12 +75,9 @@ const Emblem = ({
   </div>
 );
 
-/**
- * How many movies we saw together on a clapperboard, the viewer's rank in a
- * laurel wreath, then every film.
- */
-const TogetherSlide = ({ person }: PersonSlideProps) => (
-  <GalaSlide fill className="max-w-[860px] gap-3.5 md:gap-6">
+/** The movies we saw together: a clapperboard, a laurel wreath and two stats. */
+const TogetherNumbers = ({ person }: { person: PersonStats2026 }) => (
+  <div className="flex flex-col items-center gap-3.5 md:gap-6 pb-3.5 md:pb-6">
     <GalaTitle>{t("person.together.title", { count: person.count })}</GalaTitle>
 
     <div className="w-full flex flex-col md:flex-row items-center md:justify-center gap-3.5 md:gap-14">
@@ -110,16 +115,104 @@ const TogetherSlide = ({ person }: PersonSlideProps) => (
         )}
       </div>
     </div>
-
-    {/* The numbers stay put; only the posters scroll when there are many. */}
-    <ScrollableFade className="w-full flex-1 min-h-0" fadeDistance={28}>
-      <div className="grid grid-cols-3 md:grid-cols-7 gap-2.5">
-        {uniquePosters(person.watches).map((movie) => (
-          <GalaPoster key={movie.title} movie={movie} />
-        ))}
-      </div>
-    </ScrollableFade>
-  </GalaSlide>
+  </div>
 );
+
+/**
+ * The slide plays itself once, the first time it's on screen:
+ * - all: "Jerry watched N movies this year", over every poster
+ * - shared: "and you were there for Y", and the other posters leave
+ * - together: the sentence gives way to the numbers for those Y movies
+ * - settled: nothing moves any more
+ */
+const STAGES = ["all", "shared", "together", "settled"] as const;
+
+/** How long each stage lasts before the next, in ms. */
+const STAGE_MS = [2200, 3600, 1200];
+
+const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const reducedMotion = useReducedMotion();
+  const [stage, setStage] = useState(0);
+  const reached = (name: (typeof STAGES)[number]) =>
+    stage >= STAGES.indexOf(name);
+
+  useEffect(() => {
+    if (!inView || stage >= STAGE_MS.length) return;
+    const timer = setTimeout(() => setStage(stage + 1), STAGE_MS[stage]);
+    return () => clearTimeout(timer);
+  }, [inView, stage]);
+
+  const highlight = { hl: <span className="text-leaf text-[1.35em]" /> };
+  const swap = {
+    height: { duration: reducedMotion ? 0 : 0.9, ease: "easeInOut" },
+    opacity: { duration: 0.4 },
+  } as const;
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div ref={ref} className="w-full h-full">
+        <GalaSlide fill className="max-w-[860px]">
+          <AnimatePresence initial={false}>
+            {!reached("together") && (
+              <motion.div
+                key="sentence"
+                className="w-full shrink-0 overflow-hidden"
+                exit={{ height: 0, opacity: 0 }}
+                transition={swap}
+              >
+                <GalaTitle className="pb-5 md:pb-8">
+                  <span className="block">
+                    <Trans
+                      k="person.together.introAll"
+                      vars={{ count: stats.totalWatches }}
+                      components={highlight}
+                    />
+                  </span>
+                  <motion.span
+                    className="block"
+                    initial={false}
+                    animate={{ opacity: reached("shared") ? 1 : 0 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <Trans
+                      k="person.together.introShared"
+                      vars={{ count: person.count }}
+                      components={highlight}
+                    />
+                  </motion.span>
+                </GalaTitle>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <motion.div
+            className="w-full shrink-0 overflow-hidden"
+            aria-hidden={!reached("together")}
+            initial={false}
+            animate={
+              reached("together")
+                ? { height: "auto", opacity: 1 }
+                : { height: 0, opacity: 0 }
+            }
+            transition={{ ...swap, opacity: { duration: 0.5, delay: 0.4 } }}
+          >
+            <TogetherNumbers person={person} />
+          </motion.div>
+
+          {/* The numbers stay put; only the posters scroll when there are many. */}
+          <PosterWall
+            movies={uniquePosters(stats.watches)}
+            kept={new Set(person.watches.map((w) => w.title))}
+            narrowed={reached("shared")}
+            fit={!reached("together")}
+            animated={!reached("settled")}
+          />
+        </GalaSlide>
+      </div>
+    </MotionConfig>
+  );
+};
 
 export default TogetherSlide;
