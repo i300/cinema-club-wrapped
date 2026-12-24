@@ -102,9 +102,7 @@ const TogetherNumbers = ({
   });
 
   return (
-    <div className="flex flex-col items-center gap-3.5 md:gap-6 pb-3.5 md:pb-6">
-      <GalaTitle>{t("person.together.title", { count: person.count })}</GalaTitle>
-
+    <div className="pb-3.5 md:pb-6">
       <div className="w-full flex flex-col md:flex-row items-center md:justify-center gap-3.5 md:gap-14">
         <div className="flex justify-center gap-6 w-full md:w-[380px]">
           <motion.div className="flex-1 max-w-[180px]" {...fadeIn(0)}>
@@ -217,55 +215,66 @@ const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
     height: { duration: reducedMotion ? 0 : 0.9, ease: "easeInOut" },
     opacity: { duration: 0.4 },
   } as const;
+  /** Opens up once the numbers take over from the sentence. */
+  const expand = {
+    className: "w-full shrink-0 overflow-hidden",
+    "aria-hidden": !reached("together"),
+    initial: false,
+    animate: reached("together")
+      ? { height: "auto", opacity: 1 }
+      : { height: 0, opacity: 0 },
+    transition: { ...swap, opacity: { duration: 0.5, delay: 0.4 } },
+  };
 
   return (
     <MotionConfig reducedMotion="user">
       <div ref={ref} className="w-full h-full">
-        <GalaSlide fill className="max-w-[860px]">
-          <AnimatePresence initial={false}>
-            {!reached("together") && (
-              <motion.div
-                key="sentence"
-                className="w-full shrink-0 overflow-hidden"
-                exit={{ height: 0, opacity: 0 }}
-                transition={swap}
-              >
-                <GalaTitle className="pb-5 md:pb-8">
-                  <span className="block">
-                    <Trans
-                      k="person.together.introAll"
-                      vars={{ count: stats.totalWatches }}
-                      components={highlight}
-                    />
-                  </span>
-                  <motion.span
-                    className="block"
-                    initial={false}
-                    animate={{ opacity: reached("fading") ? 1 : 0 }}
-                    transition={{ duration: 0.6 }}
+        <GalaSlide
+          fill
+          className="max-w-[860px]"
+          header={
+            <>
+              <AnimatePresence initial={false}>
+                {!reached("together") && (
+                  <motion.div
+                    key="sentence"
+                    className="w-full shrink-0 overflow-hidden"
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={swap}
                   >
-                    <Trans
-                      k="person.together.introShared"
-                      vars={{ count: person.count }}
-                      components={highlight}
-                    />
-                  </motion.span>
+                    <GalaTitle className="pb-5 md:pb-8">
+                      <span className="block">
+                        <Trans
+                          k="person.together.introAll"
+                          vars={{ count: stats.totalWatches }}
+                          components={highlight}
+                        />
+                      </span>
+                      <motion.span
+                        className="block"
+                        initial={false}
+                        animate={{ opacity: reached("fading") ? 1 : 0 }}
+                        transition={{ duration: 0.6 }}
+                      >
+                        <Trans
+                          k="person.together.introShared"
+                          vars={{ count: person.count }}
+                          components={highlight}
+                        />
+                      </motion.span>
+                    </GalaTitle>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <motion.div {...expand}>
+                <GalaTitle className="pb-3.5 md:pb-6">
+                  {t("person.together.title", { count: person.count })}
                 </GalaTitle>
               </motion.div>
-            )}
-          </AnimatePresence>
-
-          <motion.div
-            className="w-full shrink-0 overflow-hidden"
-            aria-hidden={!reached("together")}
-            initial={false}
-            animate={
-              reached("together")
-                ? { height: "auto", opacity: 1 }
-                : { height: 0, opacity: 0 }
-            }
-            transition={{ ...swap, opacity: { duration: 0.5, delay: 0.4 } }}
-          >
+            </>
+          }
+        >
+          <motion.div {...expand}>
             <TogetherNumbers
               person={person}
               peopleCount={stats.people.length}
@@ -273,7 +282,7 @@ const TogetherSlide = ({ person, stats }: PersonSlideProps) => {
             />
           </motion.div>
 
-          {/* The numbers stay put; only the posters scroll when there are many. */}
+          {/* Fitted to the screen at first; then it scrolls with the numbers. */}
           <PosterWall
             movies={movies}
             kept={kept}

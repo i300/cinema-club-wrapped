@@ -48,15 +48,16 @@ const RisingPoster = ({
   </motion.div>
 );
 
-/** A closed gold envelope that opens to let two Best Picture posters out. */
+/** A closed gold envelope that opens to let the Best Picture posters out. */
 const Envelope = ({
-  left,
-  right,
+  theirs,
+  jerrys,
   tmdb,
   run,
 }: {
-  left: string;
-  right: string;
+  /** The viewer's pick; without one, Jerry's rises alone in the middle. */
+  theirs?: string;
+  jerrys: string;
   tmdb: TmdbLookup;
   run: boolean;
 }) => (
@@ -83,19 +84,21 @@ const Envelope = ({
     </svg>
     {/* Clipped at the envelope's bottom edge, so posters can hide inside it. */}
     <div className="absolute inset-0 overflow-hidden">
+      {theirs && (
+        <RisingPoster
+          title={theirs}
+          tmdb={tmdb}
+          run={run}
+          delay={THEIRS_AT}
+          className="left-[3%]"
+        />
+      )}
       <RisingPoster
-        title={left}
+        title={jerrys}
         tmdb={tmdb}
         run={run}
-        delay={THEIRS_AT}
-        className="left-[3%]"
-      />
-      <RisingPoster
-        title={right}
-        tmdb={tmdb}
-        run={run}
-        delay={JERRYS_AT}
-        className="right-[3%]"
+        delay={theirs ? JERRYS_AT : THEIRS_AT}
+        className={theirs ? "right-[3%]" : "left-[29.5%]"}
       />
     </div>
     <svg
@@ -154,7 +157,9 @@ const Category = ({
     }}
   >
     <GalaLabel className="text-center">{label}</GalaLabel>
-    <div className="mt-2.5 grid grid-cols-2 gap-[18px]">{children}</div>
+    <div className="mt-2.5 grid grid-flow-col auto-cols-fr gap-[18px]">
+      {children}
+    </div>
   </motion.div>
 );
 
@@ -224,47 +229,60 @@ const FilmPick = ({ title, tmdb }: { title?: string; tmdb: TmdbLookup }) =>
   );
 
 /**
- * The viewer's winners next to Jerry's, category by category. Plays once: the
- * envelope opens, their Best Picture rises out, then Jerry's, then the rest.
+ * The viewer's winners next to Jerry's, category by category, or only Jerry's
+ * if the viewer didn't vote. Plays once: the envelope opens, their Best Picture
+ * rises out, then Jerry's, then the rest.
  */
 const AwardsSlide = ({ ballots, viewer, tmdb }: PollSlideProps) => {
   const { ref, run } = useReveal();
-  const theirs = ballotOf(ballots, viewer);
+  const ballot = ballotOf(ballots, viewer);
+  const theirs = ballot?.bestPicture ? ballot : undefined;
   const jerrys = ballotOf(ballots, JERRY);
-  if (!theirs?.bestPicture || !jerrys?.bestPicture) return null;
+  if (!jerrys?.bestPicture) return null;
 
   return (
     <div ref={ref} className="w-full h-full">
-      <GalaSlide className="max-w-[420px] md:max-w-[860px]">
-        <GalaTitle className="text-[32px] md:text-[40px]">
-          {t("poll.awards.title")}
-        </GalaTitle>
-        <GalaAside className="mt-2">{t("poll.awards.subtitle")}</GalaAside>
-
+      <GalaSlide
+        className="max-w-[420px] md:max-w-[860px]"
+        header={
+          <>
+            <GalaTitle className="text-[32px] md:text-[40px]">
+              {t("poll.awards.title")}
+            </GalaTitle>
+            <GalaAside className="mt-2">
+              {t(theirs ? "poll.awards.subtitle" : "poll.awards.subtitleSolo")}
+            </GalaAside>
+          </>
+        }
+      >
         <div className="w-full mt-4 md:mt-10 flex flex-col md:flex-row md:items-center gap-5 md:gap-14">
           <div className="w-full flex-1">
-            <div className="grid grid-cols-2 gap-[18px] mb-3 font-limelight text-[22px] leading-none text-champagne text-center">
-              <p>{displayName(viewer)}</p>
-              <p>{displayName(JERRY)}</p>
-            </div>
+            {theirs && (
+              <div className="grid grid-cols-2 gap-[18px] mb-3 font-limelight text-[22px] leading-none text-champagne text-center">
+                <p>{displayName(viewer)}</p>
+                <p>{displayName(JERRY)}</p>
+              </div>
+            )}
             <Envelope
-              left={theirs.bestPicture}
-              right={jerrys.bestPicture}
+              theirs={theirs?.bestPicture}
+              jerrys={jerrys.bestPicture}
               tmdb={tmdb}
               run={run}
             />
           </div>
 
           <div className="w-full flex-1">
-            {(theirs.bestPerformance || jerrys.bestPerformance) && (
+            {(theirs?.bestPerformance || jerrys.bestPerformance) && (
               <Category label={t("poll.bestPerformance")} run={run} order={0}>
-                <PerformancePick ballot={theirs} />
+                {theirs && <PerformancePick ballot={theirs} />}
                 <PerformancePick ballot={jerrys} />
               </Category>
             )}
-            {(theirs.bestOlderFilm || jerrys.bestOlderFilm) && (
+            {(theirs?.bestOlderFilm || jerrys.bestOlderFilm) && (
               <Category label={t("poll.bestOlderFilm")} run={run} order={1}>
-                <FilmPick title={theirs.bestOlderFilm} tmdb={tmdb} />
+                {theirs && (
+                  <FilmPick title={theirs.bestOlderFilm} tmdb={tmdb} />
+                )}
                 <FilmPick title={jerrys.bestOlderFilm} tmdb={tmdb} />
               </Category>
             )}

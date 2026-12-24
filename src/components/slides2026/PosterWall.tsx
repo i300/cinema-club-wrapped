@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
 import { motion } from "framer-motion";
 import GalaPoster from "../gala/GalaPoster";
-import ScrollableFade from "../ScrollableFade/ScrollableFade";
 import useScreenSize from "../../hooks/useScreenSize";
 import type { PosterLike } from "../../types";
 
@@ -16,7 +16,7 @@ interface PosterWallProps {
   fadeStep: number;
   /** Show only the kept posters, with the gaps closed. */
   narrowed: boolean;
-  /** Shrink the posters until they all fit, instead of letting them scroll. */
+  /** Shrink the posters to fit the space left, instead of taking what they need. */
   fit: boolean;
   /** Glide posters to their new places when the layout changes. */
   animated: boolean;
@@ -24,7 +24,7 @@ interface PosterWallProps {
 
 const GAP = 8;
 
-/** Columns of the scrolling grid, and the fewest a fitted wall uses. */
+/** Columns of the full-height grid, and the fewest a fitted wall uses. */
 const BASE_COLUMNS = { mobile: 3, desktop: 7 };
 
 /** The fewest columns (so the largest posters) that fit `count` in the box. */
@@ -86,37 +86,38 @@ const PosterWall = ({
   const columns = fit ? fitColumns(shown.length, box, base) : base;
 
   return (
-    <div ref={boxRef} className="w-full flex-1 min-h-0">
-      <ScrollableFade className="w-full h-full" fadeDistance={28}>
-        <div
-          className="relative grid"
-          style={{
-            gap: GAP,
-            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-          }}
-        >
-          {shown.map((movie) => (
-            <motion.div
-              key={movie.title}
-              layout={animated}
-              initial={false}
-              animate={{ opacity: fading && !isKept(movie) ? 0 : 1 }}
-              transition={{
-                opacity: {
-                  duration: 0.35,
-                  delay: fadeOrder.indexOf(movie.title ?? "") * fadeStep,
-                },
-                // The full wall snaps into its fitted columns; only the
-                // narrowed one glides.
-                layout: { duration: narrowed ? 0.9 : 0, ease: "easeInOut" },
-              }}
-            >
-              {/* Posters that never grow load at thumbnail size. */}
-              <GalaPoster movie={movie} small={!isKept(movie)} />
-            </motion.div>
-          ))}
-        </div>
-      </ScrollableFade>
+    <div
+      ref={boxRef}
+      className={clsx("w-full", fit ? "flex-1 min-h-0" : "shrink-0 pb-3 md:pb-8")}
+    >
+      <div
+        className="relative grid"
+        style={{
+          gap: GAP,
+          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+        }}
+      >
+        {shown.map((movie) => (
+          <motion.div
+            key={movie.title}
+            layout={animated}
+            initial={false}
+            animate={{ opacity: fading && !isKept(movie) ? 0 : 1 }}
+            transition={{
+              opacity: {
+                duration: 0.35,
+                delay: fadeOrder.indexOf(movie.title ?? "") * fadeStep,
+              },
+              // The full wall snaps into its fitted columns; only the
+              // narrowed one glides.
+              layout: { duration: narrowed ? 0.9 : 0, ease: "easeInOut" },
+            }}
+          >
+            {/* Posters that never grow load at thumbnail size. */}
+            <GalaPoster movie={movie} small={!isKept(movie)} />
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 };

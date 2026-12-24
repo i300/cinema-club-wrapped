@@ -120,18 +120,21 @@ const SoloVsSocialSlide = ({ stats }: { stats: Stats2026 }) => {
 
   return (
     <div ref={ref} className="w-full h-full">
-      <GalaSlide className="max-w-[640px] gap-7 md:gap-10">
-        <div className="flex flex-col items-center gap-2.5">
-          <motion.div {...revealed(done)}>
-            <GalaTitle>
-              {socialPct > soloPct
-                ? t("soloVsSocial.titleCompany")
-                : t("soloVsSocial.titleSolo")}
-            </GalaTitle>
-          </motion.div>
-          <GalaAside>{t("soloVsSocial.subtitle")}</GalaAside>
-        </div>
-
+      <GalaSlide
+        className="max-w-[640px] gap-7 md:gap-10"
+        header={
+          <div className="flex flex-col items-center gap-2.5">
+            <motion.div {...revealed(done)}>
+              <GalaTitle>
+                {socialPct > soloPct
+                  ? t("soloVsSocial.titleCompany")
+                  : t("soloVsSocial.titleSolo")}
+              </GalaTitle>
+            </motion.div>
+            <GalaAside>{t("soloVsSocial.subtitle")}</GalaAside>
+          </div>
+        }
+      >
         <div className="grid grid-cols-2 gap-5 w-full max-w-[400px]">
           <Pillar
             label={t("soloVsSocial.solo")}

@@ -1,11 +1,13 @@
-import { useRef, useState, useEffect } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import type { ReactNode, RefObject } from "react";
 import clsx from "clsx";
 
 interface ScrollableFadeProps {
   children: ReactNode;
   className?: string;
   fadeDistance?: number;
+  /** Gives the parent the scrolling element, e.g. to scroll it itself. */
+  scrollRef?: RefObject<HTMLDivElement | null>;
 }
 
 interface ScrollState {
@@ -22,8 +24,10 @@ const ScrollableFade = ({
   children,
   className = "",
   fadeDistance = 8,
+  scrollRef: parentRef,
 }: ScrollableFadeProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(parentRef, () => scrollRef.current!);
   const [scrollState, setScrollState] = useState<ScrollState>({
     isAtTop: true,
     isAtBottom: true,
@@ -56,9 +60,13 @@ const ScrollableFade = ({
   useEffect(() => {
     checkScroll();
     window.addEventListener("resize", checkScroll);
-    // Also catch the box changing size on its own, e.g. next to an animation.
+    // Also catch the box changing size on its own, e.g. next to an animation,
+    // and its content growing, e.g. once fonts or posters load.
     const observer = new ResizeObserver(checkScroll);
-    if (scrollRef.current) observer.observe(scrollRef.current);
+    if (scrollRef.current) {
+      observer.observe(scrollRef.current);
+      for (const child of scrollRef.current.children) observer.observe(child);
+    }
     return () => {
       window.removeEventListener("resize", checkScroll);
       observer.disconnect();
@@ -79,7 +87,8 @@ const ScrollableFade = ({
       return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
     };
 
-    // Calculate dynamic fade distances with exponential easing
+    // Calculate dynamic fade distances with exponential easing, never deeper
+    // than what's hidden, so a tiny overflow doesn't dim a whole row.
     // hasOverflow being true means checkScroll() has run, so these are set.
     const topScrollRatio = scrollState.scrollFromTop! / scrollState.maxScroll!;
     const bottomScrollRatio =
@@ -88,14 +97,14 @@ const ScrollableFade = ({
     const topFadeDistance = scrollState.isAtTop
       ? 0
       : Math.min(
-          maxFadeDistance,
+          scrollState.scrollFromTop!,
           easeOutExpo(topScrollRatio) * maxFadeDistance
         );
 
     const bottomFadeDistance = scrollState.isAtBottom
       ? 0
       : Math.min(
-          maxFadeDistance,
+          scrollState.scrollFromBottom!,
           easeOutExpo(bottomScrollRatio) * maxFadeDistance
         );
 

@@ -16,19 +16,22 @@ const RecommendationsSlide = ({ ballots, viewer, tmdb }: PollSlideProps) => {
   const others = picks.filter((pick) => pick !== yours);
 
   return (
-    <GalaSlide className="max-w-[480px] gap-6">
-      <div className="relative w-full px-5 pt-6 pb-5 bg-panel border border-leaf text-center">
-        {/* Marquee bulbs. */}
-        <div
-          className="absolute inset-0 border-[7px] border-dotted border-champagne pointer-events-none"
-          aria-hidden="true"
-        />
-        <GalaTitle className="text-[35px] leading-[1.02]!">
-          {t("poll.recommendations.title")}
-        </GalaTitle>
-        <GalaAside className="mt-2">{t("poll.recommendations.subtitle")}</GalaAside>
-      </div>
-
+    <GalaSlide
+      className="max-w-[480px] gap-6"
+      header={
+        <div className="relative w-full px-5 pt-6 pb-5 bg-panel border border-leaf text-center">
+          {/* Marquee bulbs. */}
+          <div
+            className="absolute inset-0 border-[7px] border-dotted border-champagne pointer-events-none"
+            aria-hidden="true"
+          />
+          <GalaTitle className="text-[35px] leading-[1.02]!">
+            {t("poll.recommendations.title")}
+          </GalaTitle>
+          <GalaAside className="mt-2">{t("poll.recommendations.subtitle")}</GalaAside>
+        </div>
+      }
+    >
       {yours && (
         <div className="flex flex-col items-center gap-4">
           <GalaPoster movie={posterFor(yours.title, tmdb)} className="w-[172px]" />

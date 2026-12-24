@@ -3,24 +3,27 @@ import GalaSlide, { GalaAside, GalaTitle } from "../../gala/GalaSlide";
 import GalaPoster from "../../gala/GalaPoster";
 import { t } from "../../../i18n";
 import { displayName } from "../format";
-import { friendBallots, posterFor, type PollSlideProps } from "./types";
+import { bestPictureEntries, posterFor, type PollSlideProps } from "./types";
 
 /** Posters this many or fewer get the big two-per-row layout on phones. */
 const TWO_PER_ROW_MAX = 4;
 
-/** Everyone's Best Picture side by side, with the viewer's tagged. */
+/** Everyone's Best Picture side by side, Jerry's too, with the viewer's tagged. */
 const BestPictureSlide = ({ ballots, viewer, tmdb }: PollSlideProps) => {
-  const entries = friendBallots(ballots).flatMap(({ voter, bestPicture }) =>
-    bestPicture ? [{ voter, title: bestPicture }] : []
-  );
+  const entries = bestPictureEntries(ballots);
 
   return (
-    <GalaSlide className="max-w-[860px]">
-      <GalaTitle className="text-[32px] max-w-[260px] md:max-w-none">
-        {t("poll.bestPictureRace.title")}
-      </GalaTitle>
-      <GalaAside className="mt-2">{t("poll.bestPictureRace.subtitle")}</GalaAside>
-
+    <GalaSlide
+      className="max-w-[860px]"
+      header={
+        <>
+          <GalaTitle className="text-[32px] max-w-[260px] md:max-w-none">
+            {t("poll.bestPictureRace.title")}
+          </GalaTitle>
+          <GalaAside className="mt-2">{t("poll.bestPictureRace.subtitle")}</GalaAside>
+        </>
+      }
+    >
       {/* Wrapping rather than a grid, so a short last row stays centered. */}
       <div className="w-full flex flex-wrap justify-center gap-x-[18px] gap-y-5 mt-6 md:mt-10">
         {entries.map(({ voter, title }) => {
