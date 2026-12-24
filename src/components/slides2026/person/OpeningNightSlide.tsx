@@ -163,11 +163,14 @@ const OpeningNightSlide = ({ person, stats }: PersonSlideProps) => {
 
   return (
     <div ref={ref} className="w-full h-full">
-      <GalaSlide className="max-w-[560px] gap-[18px] md:gap-6">
-        <GalaTitle className="text-[clamp(25px,7.2vw,28px)]">
-          {t(`person.openingNight.title.${verdictOf(person, stats)}`)}
-        </GalaTitle>
-
+      <GalaSlide
+        className="max-w-[560px] gap-[18px] md:gap-6"
+        header={
+          <GalaTitle className="text-[clamp(25px,7.2vw,28px)]">
+            {t(`person.openingNight.title.${verdictOf(person, stats)}`)}
+          </GalaTitle>
+        }
+      >
         <div className="flex gap-2 w-full">
           <Tile
             value={

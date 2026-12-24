@@ -111,16 +111,19 @@ const OurMonthSlide = ({ person }: PersonSlideProps) => {
 
   return (
     <div ref={ref} className="w-full h-full">
-      <GalaSlide className="max-w-[680px] gap-7 md:gap-10">
-        <motion.div {...fadeIn(revealAt)}>
-          <GalaTitle>
-            {t("person.month.title", {
-              count: peaks.length,
-              months: andList(peaks.map((m) => monthName(m.month))),
-            })}
-          </GalaTitle>
-        </motion.div>
-
+      <GalaSlide
+        className="max-w-[680px] gap-7 md:gap-10"
+        header={
+          <motion.div {...fadeIn(revealAt)}>
+            <GalaTitle>
+              {t("person.month.title", {
+                count: peaks.length,
+                months: andList(peaks.map((m) => monthName(m.month))),
+              })}
+            </GalaTitle>
+          </motion.div>
+        }
+      >
         <MonthChart
           months={person.months}
           peaks={peaks.map((m) => m.key)}

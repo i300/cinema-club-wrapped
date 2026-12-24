@@ -47,14 +47,17 @@ const SharedFavoritesSlide = ({ person, stats }: PersonSlideProps) => {
 
   return (
     <div ref={ref} className="w-full h-full">
-      <GalaSlide className="max-w-[680px] gap-3.5">
-        <GalaTitle className="text-[27px] md:text-[32px] md:whitespace-nowrap">
-          {t("person.sharedFavorites.title", {
-            shared: person.sharedFavorites.length,
-            total: stats.favorites.length,
-          })}
-        </GalaTitle>
-
+      <GalaSlide
+        className="max-w-[680px] gap-3.5"
+        header={
+          <GalaTitle className="text-[27px] md:text-[32px] md:whitespace-nowrap">
+            {t("person.sharedFavorites.title", {
+              shared: person.sharedFavorites.length,
+              total: stats.favorites.length,
+            })}
+          </GalaTitle>
+        }
+      >
         {winner && (
           <motion.div
             {...fadeIn(announceAt)}

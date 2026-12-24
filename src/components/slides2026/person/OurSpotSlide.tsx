@@ -47,9 +47,10 @@ const OurSpotSlide = ({ person }: PersonSlideProps) => {
   const paired = venues.length > 1;
 
   return (
-    <GalaSlide className="max-w-[760px] gap-6 md:gap-8">
-      <GalaTitle>{t("person.spot.title")}</GalaTitle>
-
+    <GalaSlide
+      className="max-w-[760px] gap-6 md:gap-8"
+      header={<GalaTitle>{t("person.spot.title")}</GalaTitle>}
+    >
       <div className="flex justify-center gap-5 md:gap-12 w-full">
         {venues.map((venue) => (
           <div

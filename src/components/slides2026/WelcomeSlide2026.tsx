@@ -42,25 +42,29 @@ const WelcomeSlide2026 = ({ person, stats }: PersonSlideProps) => {
     .filter((name) => PICKER_PEOPLE.includes(name));
 
   return (
-    <GalaSlide sunburst="-top-[298px] md:-top-[240px]" className="max-w-[560px]">
-      <div className="flex flex-col items-center gap-3.5 text-center">
-        <p className="font-bodoni font-bold text-[46px] leading-none tracking-[0.04em] text-leaf">
-          {stats.diaryYear}
-        </p>
-        <GalaLabel className="tracking-[0.3em]!">{t("welcome.eyebrow")}</GalaLabel>
-        <h1 className="font-limelight text-[52px] md:text-[68px] leading-[0.98] text-champagne whitespace-pre-line">
-          {t("welcome.title")}
-        </h1>
-        <div className="flex items-center gap-3">
-          <span className="w-10 h-px bg-leaf" />
-          <span className="pl-[0.5em] text-[15px] font-bold uppercase tracking-[0.5em] text-leaf">
-            {t("welcome.wrapped")}
-          </span>
-          <span className="w-10 h-px bg-leaf" />
+    <GalaSlide
+      sunburst="-top-[298px] md:-top-[240px]"
+      className="max-w-[560px]"
+      header={
+        <div className="flex flex-col items-center gap-3.5 text-center">
+          <p className="font-bodoni font-bold text-[46px] leading-none tracking-[0.04em] text-leaf">
+            {stats.diaryYear}
+          </p>
+          <GalaLabel className="tracking-[0.3em]!">{t("welcome.eyebrow")}</GalaLabel>
+          <h1 className="font-limelight text-[52px] md:text-[68px] leading-[0.98] text-champagne whitespace-pre-line">
+            {t("welcome.title")}
+          </h1>
+          <div className="flex items-center gap-3">
+            <span className="w-10 h-px bg-leaf" />
+            <span className="pl-[0.5em] text-[15px] font-bold uppercase tracking-[0.5em] text-leaf">
+              {t("welcome.wrapped")}
+            </span>
+            <span className="w-10 h-px bg-leaf" />
+          </div>
+          <GalaAside className="mt-1">{t("welcome.tagline")}</GalaAside>
         </div>
-        <GalaAside className="mt-1">{t("welcome.tagline")}</GalaAside>
-      </div>
-
+      }
+    >
       {firstWatch && lastWatch && (
         <div className="w-full flex flex-col items-center gap-2.5 mt-8 mb-8">
           <Stub

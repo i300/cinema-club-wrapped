@@ -15,12 +15,17 @@ const BestPictureSlide = ({ ballots, viewer, tmdb }: PollSlideProps) => {
   );
 
   return (
-    <GalaSlide className="max-w-[860px]">
-      <GalaTitle className="text-[32px] max-w-[260px] md:max-w-none">
-        {t("poll.bestPictureRace.title")}
-      </GalaTitle>
-      <GalaAside className="mt-2">{t("poll.bestPictureRace.subtitle")}</GalaAside>
-
+    <GalaSlide
+      className="max-w-[860px]"
+      header={
+        <>
+          <GalaTitle className="text-[32px] max-w-[260px] md:max-w-none">
+            {t("poll.bestPictureRace.title")}
+          </GalaTitle>
+          <GalaAside className="mt-2">{t("poll.bestPictureRace.subtitle")}</GalaAside>
+        </>
+      }
+    >
       {/* Wrapping rather than a grid, so a short last row stays centered. */}
       <div className="w-full flex flex-wrap justify-center gap-x-[18px] gap-y-5 mt-6 md:mt-10">
         {entries.map(({ voter, title }) => {

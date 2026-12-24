@@ -235,12 +235,17 @@ const AwardsSlide = ({ ballots, viewer, tmdb }: PollSlideProps) => {
 
   return (
     <div ref={ref} className="w-full h-full">
-      <GalaSlide className="max-w-[420px] md:max-w-[860px]">
-        <GalaTitle className="text-[32px] md:text-[40px]">
-          {t("poll.awards.title")}
-        </GalaTitle>
-        <GalaAside className="mt-2">{t("poll.awards.subtitle")}</GalaAside>
-
+      <GalaSlide
+        className="max-w-[420px] md:max-w-[860px]"
+        header={
+          <>
+            <GalaTitle className="text-[32px] md:text-[40px]">
+              {t("poll.awards.title")}
+            </GalaTitle>
+            <GalaAside className="mt-2">{t("poll.awards.subtitle")}</GalaAside>
+          </>
+        }
+      >
         <div className="w-full mt-4 md:mt-10 flex flex-col md:flex-row md:items-center gap-5 md:gap-14">
           <div className="w-full flex-1">
             <div className="grid grid-cols-2 gap-[18px] mb-3 font-limelight text-[22px] leading-none text-champagne text-center">

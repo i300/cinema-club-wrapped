@@ -4,16 +4,24 @@ import ScrollableFade from "../ScrollableFade/ScrollableFade";
 
 interface GalaSlideProps {
   children: ReactNode;
-  /** Extra classes for the content column (gaps, max width). */
+  /** The slide's title. Stays put under the progress bar while the rest scrolls. */
+  header?: ReactNode;
+  /**
+   * Extra classes for the content column (gaps, max width). With a header, the
+   * gap also separates it from the scrolling content.
+   */
   className?: string;
   /** Classes placing the sunburst behind the title (e.g. "-top-[300px]"). */
   sunburst?: string;
   /**
    * Pin the column to the screen's height so a `flex-1 min-h-0` child can
-   * scroll on its own. Otherwise the whole column scrolls when it's too tall.
+   * scroll on its own, instead of everything below the header scrolling.
    */
   fill?: boolean;
 }
+
+/** Fade where scrolling content meets the header and the frame, in px (x2). */
+const FADE = 14;
 
 /**
  * Layout for one 2026 slide: a centered column inside the gold frame. Content
@@ -21,6 +29,7 @@ interface GalaSlideProps {
  */
 const GalaSlide = ({
   children,
+  header,
   className,
   sunburst,
   fill = false,
@@ -29,17 +38,34 @@ const GalaSlide = ({
     {sunburst && (
       <div className={clsx("gala-sunburst", sunburst)} aria-hidden="true" />
     )}
-    <ScrollableFade className="relative w-full h-full">
-      <div
-        className={clsx(
-          "mx-auto w-full flex flex-col items-center px-4 pt-[50px] pb-3 md:pt-16 md:pb-8",
-          fill ? "h-full min-h-[600px]" : "min-h-full md:justify-center",
-          className
-        )}
+    {/* The top padding clears the progress bar, so nothing scrolls under it. */}
+    <div
+      className={clsx(
+        "relative mx-auto w-full h-full flex flex-col items-center pt-[50px] md:pt-16",
+        !fill && "md:justify-center",
+        className
+      )}
+    >
+      {header && (
+        <div className="shrink-0 w-full px-4 flex flex-col items-center">
+          {header}
+        </div>
+      )}
+      <ScrollableFade
+        className={clsx("w-full min-h-0", fill ? "flex-1" : "max-md:flex-1")}
+        fadeDistance={FADE}
       >
-        {children}
-      </div>
-    </ScrollableFade>
+        <div
+          className={clsx(
+            "mx-auto w-full flex flex-col items-center px-4 pb-3 md:pb-8",
+            fill ? "h-full min-h-[500px]" : "min-h-full",
+            className
+          )}
+        >
+          {children}
+        </div>
+      </ScrollableFade>
+    </div>
   </div>
 );
 

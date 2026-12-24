@@ -79,19 +79,22 @@ const YourCardSlide = ({ person, stats }: PersonSlideProps) => {
   );
 
   return (
-    <GalaSlide className="max-w-[420px] gap-5">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <div className="flex items-center justify-center gap-4">
-          <Medallion name={person.name} className="w-[68px] h-[68px] p-[3px]" />
-          <h2 className="font-limelight text-[48px] leading-none text-champagne">
-            {displayName(person.name)}
-          </h2>
+    <GalaSlide
+      className="max-w-[420px] gap-5"
+      header={
+        <div className="flex flex-col items-center gap-3 text-center">
+          <div className="flex items-center justify-center gap-4">
+            <Medallion name={person.name} className="w-[68px] h-[68px] p-[3px]" />
+            <h2 className="font-limelight text-[48px] leading-none text-champagne">
+              {displayName(person.name)}
+            </h2>
+          </div>
+          <GalaLabel className="whitespace-nowrap">
+            {t("person.card.brand", { year: stats.diaryYear ?? "" })}
+          </GalaLabel>
         </div>
-        <GalaLabel className="whitespace-nowrap">
-          {t("person.card.brand", { year: stats.diaryYear ?? "" })}
-        </GalaLabel>
-      </div>
-
+      }
+    >
       <Ticket person={person} />
 
       <div className="w-full border-t border-leaf/45">
