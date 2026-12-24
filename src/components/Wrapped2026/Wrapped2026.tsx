@@ -107,7 +107,7 @@ const Wrapped2026 = () => {
             stats={stats}
           />
         ),
-        showAwards(ballots, personStats.name) && (
+        showAwards(ballots) && (
           <AwardsSlide key="poll-awards" {...poll} />
         ),
         showBestPictureRace(ballots) && (

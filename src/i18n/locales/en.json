@@ -191,7 +191,8 @@
     "noAnswer": "No answer",
     "awards": {
       "title": "And the award goes to…",
-      "subtitle": "Your winners vs. Jerry’s"
+      "subtitle": "Your winners vs. Jerry’s",
+      "subtitleSolo": "Jerry’s winners"
     },
     "bestPictureRace": {
       "title": "The Best Picture race",

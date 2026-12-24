@@ -25,11 +25,9 @@ export const friendBallots = (ballots: Ballot[]): Ballot[] =>
     .filter((b) => b.voter !== JERRY)
     .sort((a, b) => a.voter.localeCompare(b.voter));
 
-/** The head-to-head needs a Best Picture from both the viewer and Jerry. */
-export const showAwards = (ballots: Ballot[], viewer: string): boolean =>
-  Boolean(
-    ballotOf(ballots, viewer)?.bestPicture && ballotOf(ballots, JERRY)?.bestPicture
-  );
+/** Jerry's winners are enough; the viewer's are shown next to them if they voted. */
+export const showAwards = (ballots: Ballot[]): boolean =>
+  Boolean(ballotOf(ballots, JERRY)?.bestPicture);
 
 /** It's only a race with two or more entries. */
 export const showBestPictureRace = (ballots: Ballot[]): boolean =>

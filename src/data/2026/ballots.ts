@@ -4,7 +4,8 @@ import type { Ballot } from "../../types";
  * Answers to the year-end poll, one entry per person, Jerry included. The
  * three poll slides stay out of the deck until there are answers to show:
  *
- * - "And the award goes to…" needs a `bestPicture` from the viewer and Jerry.
+ * - "And the award goes to…" needs a `bestPicture` from Jerry. A viewer who
+ *   hasn't answered sees only Jerry's winners.
  * - "The Best Picture race" needs a `bestPicture` from two or more friends.
  * - "Coming attractions" needs a `recommendation` from any friend.
  *
@@ -33,6 +34,13 @@ export const ballots: Ballot[] = [
     bestPerformance: { actor: "Tom Cruise", film: "Digger" },
     bestOlderFilm: "Interstellar",
     recommendation: "The Mask",
+  },
+  {
+    voter: "brenna",
+    bestPicture: "You Can See Everything",
+    bestPerformance: { actor: "Zendaya", film: "The Drama" },
+    bestOlderFilm: "A Bride for Rip Van Winkle",
+    recommendation: "A Bride for Rip Van Winkle",
   },
   {
     voter: "nir",
