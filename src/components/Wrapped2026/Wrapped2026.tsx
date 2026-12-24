@@ -2,8 +2,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { diary } from "../../data/2026/diary";
 import { PICKER_PEOPLE } from "../../data/2026/pickerPeople";
-import { ballots as realBallots } from "../../data/2026/ballots";
-import { sampleBallots } from "../../data/2026/ballots.sample";
+import { ballots } from "../../data/2026/ballots";
 import tmdbData from "../../data/2026/tmdb.json";
 import { calculateStats2026 } from "../../utils/stats2026";
 import { calculatePersonStats2026 } from "../../utils/personStats2026";
@@ -43,13 +42,6 @@ import {
 import type { TmdbLookup } from "../../types";
 
 const tmdb = tmdbData as TmdbLookup;
-
-/** `?sample-ballots` previews the poll slides with made-up answers (dev only). */
-const ballots =
-  import.meta.env.DEV &&
-  new URLSearchParams(window.location.search).has("sample-ballots")
-    ? sampleBallots
-    : realBallots;
 
 const fade = {
   initial: { opacity: 0 },

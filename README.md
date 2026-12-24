@@ -83,9 +83,6 @@ each slide needs.
 2. Run `npm run fetch-tmdb-2026` to get posters for films outside the diary and
    photos of the performers (saved to `src/data/2026/tmdb-people.json`).
 
-To preview the slides with made-up answers, add `?sample-ballots` to the dev
-server's URL. Production builds ignore it.
-
 ### Adding venue art
 
 "Most of our movies shown at…" uses a logo per venue, listed in
