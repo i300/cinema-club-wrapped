@@ -18,6 +18,16 @@ The app works out of the box with pre-fetched TMDB data. No API key needed for n
 npm run dev
 ```
 
+### Linking to a year
+
+Each year has its own URL, so a link can skip the year picker:
+
+- https://i300.github.io/cinema-club-wrapped/2026
+- https://i300.github.io/cinema-club-wrapped/2025
+
+To add a year, list it in both `src/hooks/useYearRoute.ts` and the `yearPages`
+call in `vite.config.ts`.
+
 ## Managing Movie Data
 
 ### Adding New Movies
