@@ -1,51 +1,102 @@
-import Slide, { SlideTitle, SlideEyebrow } from "../../Slide";
-import CenteredPosters from "../CenteredPosters";
-import ScrollableFade from "../../ScrollableFade/ScrollableFade";
+import clsx from "clsx";
+import GalaSlide, { GalaTitle } from "../../gala/GalaSlide";
+import GalaPoster from "../../gala/GalaPoster";
 import { t } from "../../../i18n";
 import Trans from "../../../i18n/Trans";
-import { andList, uniquePosters, venueLabel } from "../format";
+import { uniquePosters, venueLabel } from "../format";
+import { venueLogos } from "../venueLogos";
 import type { PersonSlideProps } from "./types";
+
+/** The venue's logo, or its name between two rules when there's no art. */
+const VenueSign = ({
+  location,
+  label,
+  paired,
+}: {
+  location: string;
+  label: string;
+  paired: boolean;
+}) => {
+  const logo = venueLogos[location];
+  if (!logo) {
+    return (
+      <p
+        className={clsx(
+          "border-y border-leaf px-4 py-3 font-limelight leading-tight text-champagne text-center",
+          paired ? "text-xl" : "text-4xl"
+        )}
+      >
+        {label}
+      </p>
+    );
+  }
+  return (
+    <img
+      src={logo.src}
+      alt={label}
+      draggable={false}
+      className={clsx(paired && "max-w-full max-h-full object-contain")}
+      style={paired ? undefined : { width: logo.width }}
+    />
+  );
+};
 
 const OurSpotSlide = ({ person }: PersonSlideProps) => {
   const venues = person.topVenues;
-  const labels = venues.map((v) => venueLabel(v.location, person.name));
-  const each = venues[0]?.count ?? 0;
+  // A tie shows both venues side by side, each over its own posters.
+  const paired = venues.length > 1;
 
   return (
-    <Slide className="flex flex-col items-center w-full mx-auto max-sm:h-full">
-      <SlideEyebrow>{t("person.spot.eyebrow")}</SlideEyebrow>
-      <SlideTitle variant="marquee">
-        {t("person.spot.title", { venues: andList(labels) })}
-      </SlideTitle>
+    <GalaSlide className="max-w-[760px] gap-6 md:gap-8">
+      <GalaTitle>{t("person.spot.title")}</GalaTitle>
 
-      <ScrollableFade className="flex flex-col gap-5 w-full max-h-[64vh] max-sm:max-h-none max-sm:flex-1 max-sm:min-h-0">
-        {venues.map((venue, i) => {
-          const there = person.watches.filter(
-            (w) => w.location === venue.location
-          );
-          return (
-            <div key={venue.location} className="flex flex-col gap-2 w-full">
-              <p className="text-sm text-mist text-center">
-                <Trans
-                  k={venues.length > 1 ? "person.spot.countAtVenue" : "person.spot.count"}
-                  vars={{ venue: labels[i], count: each, total: person.count }}
-                  components={{
-                    venue: (
-                      <span className="font-marquee uppercase tracking-[0.1em] text-projector" />
-                    ),
-                    hl: <span className="text-white" />,
-                  }}
-                />
-              </p>
-              <CenteredPosters
-                movies={uniquePosters(there)}
-                itemClassName="w-[calc((100%_-_1.5rem)/4)] sm:w-[calc((100%_-_3.5rem)/8)]"
+      <div className="flex justify-center gap-5 md:gap-12 w-full">
+        {venues.map((venue) => (
+          <div
+            key={venue.location}
+            className="flex-1 min-w-0 flex flex-col items-center gap-5"
+          >
+            <div
+              className={clsx(
+                "flex items-center justify-center",
+                paired && "h-[120px] md:h-[150px]"
+              )}
+            >
+              <VenueSign
+                location={venue.location}
+                label={venueLabel(venue.location, person.name)}
+                paired={paired}
               />
             </div>
-          );
-        })}
-      </ScrollableFade>
-    </Slide>
+            <p
+              className={clsx(
+                "font-bodoni italic text-sand text-center",
+                paired ? "text-base" : "text-xl"
+              )}
+            >
+              <Trans
+                k="person.spot.count"
+                vars={{ count: venue.count, total: person.count }}
+                components={{
+                  hl: <span className="not-italic font-bold text-cream" />,
+                }}
+              />
+            </p>
+            <div className="flex flex-wrap justify-center gap-2 w-full">
+              {uniquePosters(
+                person.watches.filter((w) => w.location === venue.location)
+              ).map((movie) => (
+                <GalaPoster
+                  key={movie.title}
+                  movie={movie}
+                  className={paired ? "w-16" : "w-[72px] md:w-24"}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </GalaSlide>
   );
 };
 

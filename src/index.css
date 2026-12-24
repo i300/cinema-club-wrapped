@@ -24,12 +24,7 @@
     #45205e 45%,
     #150f26 100%
   );
-  --gradient-2026: linear-gradient(
-    160deg,
-    #06202a 0%,
-    #0d3f45 45%,
-    #08131e 100%
-  );
+  --gradient-2026: linear-gradient(#0c0b09, #0c0b09);
   --gradient-card: linear-gradient(
     147.68deg,
     rgb(142, 45, 226) 17.394%,
@@ -41,17 +36,9 @@
     rgba(74, 0, 224, 0.1) 82.606%
   );
 
-  /* 2026 — "Projector Amber": warm accents on the existing deep-teal base */
-  --gradient-card-2026: linear-gradient(
-    147.68deg,
-    #0e4c52 17.394%,
-    #0a2f38 82.606%
-  );
-  --gradient-card-2026-secondary: linear-gradient(
-    147.68deg,
-    rgba(14, 76, 82, 0.35) 17.394%,
-    rgba(10, 47, 56, 0.35) 82.606%
-  );
+  /* 2026 — "Gilded Gala": StatCard fills for the parked slides */
+  --gradient-card-2026: linear-gradient(#14110c, #14110c);
+  --gradient-card-2026-secondary: linear-gradient(#14110c, #14110c);
 
   --gradient-avatar: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --gradient-overlay: linear-gradient(
@@ -67,12 +54,25 @@
   --color-bust: #ff6b6b;
   --color-purple-primary: #8e2de2;
 
-  /* 2026 accents */
-  --color-projector: #f2b44a;
-  --color-marquee: #ff7a5c;
-  --color-mist: #8fb3b0;
+  /* 2026 "Gilded Gala" palette: gold leaf on black */
+  --color-ink: #0c0b09;
+  --color-panel: #14110c;
+  --color-leaf: #d9b66a;
+  --color-champagne: #f0dda8;
+  --color-cream: #f5efe1;
+  --color-sand: #b8ae98;
+  --color-bronze: #8c7647;
 
-  /* 2026 display face */
+  /* Older 2026 accent names, still used by the parked slides */
+  --color-projector: var(--color-leaf);
+  --color-marquee: var(--color-champagne);
+  --color-mist: var(--color-sand);
+
+  /* 2026 faces: Limelight for titles, Bodoni for numerals and asides,
+     Josefin Sans for labels. Oswald is only used by the parked slides. */
+  --font-limelight: "Limelight", "Bodoni 72", Didot, serif;
+  --font-bodoni: "Bodoni Moda", "Bodoni 72", Didot, serif;
+  --font-josefin: "Josefin Sans", "Futura", "Century Gothic", sans-serif;
   --font-marquee: "Oswald", "Helvetica Neue", Arial, sans-serif;
 
   /* Custom shadows */
@@ -179,7 +179,7 @@
 :root {
   --page-landing: #150f26;
   --page-2025: hsl(240, 28%, 7%);
-  --page-2026: #07192a;
+  --page-2026: #0c0b09;
   /* How far the edge fade reaches into the page. */
   --page-edge: 96px;
 }
@@ -226,7 +226,7 @@
 .cards-2026 {
   --gradient-card: var(--gradient-card-2026);
   --gradient-card-secondary: var(--gradient-card-2026-secondary);
-  --color-purple-primary: #176f74;
+  --color-purple-primary: var(--color-bronze);
 }
 
 /*
@@ -259,6 +259,156 @@
   .cards-2026 .text-lg {
     font-size: var(--text-xl);
     line-height: var(--text-xl--line-height);
+  }
+}
+
+/*
+ * 2026 "Gilded Gala" pieces that need more than utility classes.
+ */
+
+/* Faint gold rays behind a title. Position with top-*. */
+@utility gala-sunburst {
+  position: absolute;
+  left: 50%;
+  width: 1100px;
+  height: 1100px;
+  margin-left: -550px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgb(217 182 106 / 0.1) 0deg 1.5deg,
+    transparent 1.5deg 7.5deg
+  );
+  mask: radial-gradient(circle, #000 0, #000 16%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Bold Bodoni numerals drawn at a small optical size, which thickens the
+   hairlines. At its automatic size, "#4" loses most of both characters. */
+@utility gala-numeral {
+  font-family: var(--font-bodoni);
+  font-weight: 700;
+  font-variation-settings: "opsz" 18;
+}
+
+/* Small hexagonal name tag ("Winner", "Your pick"). */
+@utility gala-tag {
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 50%,
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 50%
+  );
+}
+
+/* Stepped deco top for the solo vs. social bars. */
+@utility gala-steps {
+  clip-path: polygon(
+    0 18px,
+    14% 18px,
+    14% 9px,
+    28% 9px,
+    28% 0,
+    72% 0,
+    72% 9px,
+    86% 9px,
+    86% 18px,
+    100% 18px,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* A row of film-strip sprocket holes. */
+@utility gala-sprockets {
+  height: 8px;
+  background: linear-gradient(
+      90deg,
+      transparent 5px,
+      var(--color-leaf) 5px 13px,
+      transparent 13px
+    )
+    0 0 / 18px 8px round;
+  opacity: 0.75;
+}
+
+/* The big ticket on the summary card: clipped corners. */
+@utility gala-ticket {
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+/* The picker's confirm ticket, whose stub tears off along the perforation.
+   Keep the duration in step with TEAR_MS in PersonPicker. */
+.ticket-main {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+.ticket-stub {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+  transform-origin: 0 100%;
+}
+
+.ticket-torn .ticket-main {
+  animation: ticket-jolt 0.35s ease-out;
+}
+
+.ticket-torn .ticket-stub {
+  transform: translate(20px, 28px) rotate(26deg);
+  animation: ticket-rip 0.75s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes ticket-rip {
+  from {
+    transform: none;
+  }
+  25% {
+    transform: translate(3px, -3px) rotate(-5deg);
+  }
+  to {
+    transform: translate(20px, 28px) rotate(26deg);
+  }
+}
+
+@keyframes ticket-jolt {
+  from {
+    transform: none;
+  }
+  35% {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-torn .ticket-main,
+  .ticket-torn .ticket-stub {
+    animation: none;
   }
 }
 

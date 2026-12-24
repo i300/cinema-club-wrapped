@@ -9,7 +9,7 @@
     ],
     "director": "Park Chan-wook",
     "runtime": 139,
-    "rating": 7.503,
+    "rating": 7.493,
     "posterPath": "/sBpxTGLzKnvPSVtL5yQYpSxvKEb.jpg",
     "backdropPath": "/1ktHy4yBupG3JzYoFsQ8DFoqZh4.jpg",
     "overview": "After being laid off and humiliated by a ruthless job market, a veteran paper mill manager descends into violence in a desperate bid to reclaim his dignity."
@@ -23,7 +23,7 @@
     ],
     "director": "Ethan Coen, Joel Coen",
     "runtime": 96,
-    "rating": 6.684,
+    "rating": 6.686,
     "posterPath": "/jdwSkQu3XirmX18MNj8CqFWsCk.jpg",
     "backdropPath": "/dGaV9hfxztBIaCs0MsMlamRw9hC.jpg",
     "overview": "When a disc containing memoirs of a former CIA analyst falls into the hands of gym employees, Linda and Chad, they see a chance to make enough money for Linda to have life-changing cosmetic surgery. Predictably, events whirl out of control for the duo, and those in their orbit."
@@ -39,7 +39,7 @@
     ],
     "director": "Lana Wachowski, Lilly Wachowski",
     "runtime": 135,
-    "rating": 6.381,
+    "rating": 6.382,
     "posterPath": "/rVNpkV6ksY1hqjkun1WCTxqyK9v.jpg",
     "backdropPath": "/4CLeg52cRU2hBZk2O6bvsAf57sD.jpg",
     "overview": "Speed Racer is a young and brilliant racing driver. When corruption in the racing leagues costs his brother his life, Speed must team up with the police and the mysterious Racer X to bring an end to the corruption and criminal activities."
@@ -83,7 +83,7 @@
     ],
     "director": "James Cameron",
     "runtime": 198,
-    "rating": 7.636,
+    "rating": 7.623,
     "posterPath": "/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
     "backdropPath": "/u8DU5fkLoM5tTRukzPC31oGPxaQ.jpg",
     "overview": "In the wake of the devastating war against the RDA and the loss of their eldest son, Jake Sully and Neytiri face a new threat on Pandora: the Ash People, a violent and power-hungry Na'vi tribe led by the ruthless Varang. Jake's family must fight for their survival and the future of Pandora in a conflict that pushes them to their emotional and physical limits."
@@ -98,7 +98,7 @@
     ],
     "director": "Joel Coen",
     "runtime": 98,
-    "rating": 7.848,
+    "rating": 7.849,
     "posterPath": "/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
     "backdropPath": "/747dgDfL5d8esobk7h4odaOFhUq.jpg",
     "overview": "Jerry Lundegaard is a small-town Minnesota car salesman deeply in debt and willing to do almost anything to get out. Police chief Marge Gunderson discovers a string of violent crimes as Jerry's schemes spiral out of control."
@@ -114,7 +114,7 @@
     ],
     "director": "Mamoru Hosoda",
     "runtime": 112,
-    "rating": 6.895,
+    "rating": 6.865,
     "posterPath": "/2O2tOyS4kvO9GtFPHpWmbXvfRQv.jpg",
     "backdropPath": "/4ZZiOP4Imzv6ULF9QczvfQ1VdEO.jpg",
     "overview": "After failing to avenge her father's murder, Princess Scarlet, wakes up in the \"Land of the Dead.\" In this world filled with madness, if she does not achieve her revenge against her nemesis and reach the \"No End Place,\" she will become \"Void\" and cease to exist. Can Scarlet find a way to live at the end of her endless journey?"
@@ -129,7 +129,7 @@
     ],
     "director": "John Woo",
     "runtime": 126,
-    "rating": 7.5,
+    "rating": 7.53,
     "posterPath": "/oMqr4CGGqVlfI8DdrSelK1e9aFM.jpg",
     "backdropPath": "/bL3rgYFs0NTAoLBMpCBIJ7aX6hp.jpg",
     "overview": "A cop who loses his partner in a shoot-out with gun smugglers goes on a mission to catch them. In order to get closer to the leaders of the ring he joins forces with an undercover cop who's working as a gangster hitman. They use all means of excessive force to find them."
@@ -138,9 +138,9 @@
     "title": "Shutter Island",
     "year": 2010,
     "genres": [
-      "Drama",
       "Thriller",
-      "Mystery"
+      "Mystery",
+      "Crime"
     ],
     "director": "Martin Scorsese",
     "runtime": 138,
@@ -158,7 +158,7 @@
     ],
     "director": "Zach Cregger",
     "runtime": 128,
-    "rating": 7.246,
+    "rating": 7.245,
     "posterPath": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
     "backdropPath": "/8VyTWJrNEyV2MTWvniDVp0MpOAe.jpg",
     "overview": "When all but one child from the same class mysteriously vanish on the same night at exactly the same time, a community is left questioning who or what is behind their disappearance."
@@ -174,8 +174,8 @@
     "director": "Christopher Nolan",
     "runtime": 150,
     "rating": 7.172,
-    "posterPath": "/rrKH3VhHssGTCfPuaEQkxvEoElv.jpg",
-    "backdropPath": "/mQOUyqDybTqxl73hO5LujCZsM1o.jpg",
+    "posterPath": "/k68nPLbIST6NP96JmTxmZijEvCA.jpg",
+    "backdropPath": "/7BYtnXUfweV6EryNYDpZFeS31Ia.jpg",
     "overview": "Armed with only one word - Tenet - and fighting for the survival of the entire world, the Protagonist journeys through a twilight world of international espionage on a mission that will unfold in something beyond real time."
   },
   "Project Hail Mary": {
@@ -183,13 +183,14 @@
     "year": 2026,
     "genres": [
       "Science Fiction",
-      "Adventure"
+      "Adventure",
+      "Comedy"
     ],
     "director": "Phil Lord, Christopher Miller",
     "runtime": 157,
-    "rating": 8.606,
-    "posterPath": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
-    "backdropPath": "/2I1OFQJ0L9T0dpU6FobKFWV2PxX.jpg",
+    "rating": 8.598,
+    "posterPath": "/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg",
+    "backdropPath": "/x8b8YeTtLk7uLgUQmxJzpwEU2Ux.jpg",
     "overview": "Science teacher Ryland Grace wakes up on a spaceship light years from home with no recollection of who he is or how he got there. As his memory returns, he begins to uncover his mission: solve the riddle of the mysterious substance causing the sun to die out. He must call on his scientific knowledge and unorthodox ideas to save everything on Earth from extinction."
   },
   "V for Vendetta": {
@@ -232,7 +233,7 @@
     ],
     "director": "Kristoffer Borgli",
     "runtime": 105,
-    "rating": 6.906,
+    "rating": 6.921,
     "posterPath": "/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg",
     "backdropPath": "/1oKLEA9JOhvaBwLpqjROisvWMy7.jpg",
     "overview": "A happily engaged couple is put to the test when an unexpected turn sends their wedding week off the rails."
@@ -246,7 +247,7 @@
     ],
     "director": "Edgar Wright",
     "runtime": 99,
-    "rating": 7.546,
+    "rating": 7.547,
     "posterPath": "/dgXPhzNJH8HFTBjXPB177yNx6RI.jpg",
     "backdropPath": "/wb34q3VgzHgL8frVMywrN3wXmqx.jpg",
     "overview": "Shaun lives a supremely uneventful life, which revolves around his girlfriend, his mother, and, above all, his local pub. This gentle routine is threatened when the dead return to life and make strenuous attempts to snack on ordinary Londoners."
@@ -261,9 +262,9 @@
       "Fantasy",
       "Animation"
     ],
-    "director": "Aaron Horvath, Michael Jelenic",
+    "director": "Michael Jelenic, Aaron Horvath",
     "runtime": 98,
-    "rating": 8.156,
+    "rating": 8.136,
     "posterPath": "/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg",
     "backdropPath": "/kxQiIJ4gVcD3K6o14MJ72p5yRcE.jpg",
     "overview": "Having thwarted Bowser's previous plot to marry Princess Peach, Mario and Luigi now face a fresh threat in Bowser Jr., who is determined to liberate his father from captivity and restore the family legacy. Alongside companions new and old, the brothers travel across the stars to stop the young heir's crusade."
@@ -280,7 +281,7 @@
     ],
     "director": "Mark Dindal",
     "runtime": 78,
-    "rating": 7.564,
+    "rating": 7.6,
     "posterPath": "/wwbgkXQBEKtnyIJapk6gUgWkVw8.jpg",
     "backdropPath": "/mZj8EUr6F1x2PWZjKPxaeYd5WRw.jpg",
     "overview": "When the self‑absorbed Emperor Kuzco is accidentally transformed into a llama, he must rely on a humble villager to survive the jungle and reclaim his throne."
@@ -325,7 +326,7 @@
     ],
     "director": "Martin Scorsese",
     "runtime": 168,
-    "rating": 7.315,
+    "rating": 7.316,
     "posterPath": "/lemqKtcCuAano5aqrzxYiKC8kkn.jpg",
     "backdropPath": "/a2Aj5ksEo2HOUH3FbGyZCtaJM4C.jpg",
     "overview": "In early 1860s New York, Irish immigrant Amsterdam Vallon is released from prison and returns to the Five Points, seeking revenge against his father's killer, William Cutting, a powerful anti-immigrant gang leader. He knows that revenge can only be attained by infiltrating Cutting's inner circle. Vallon's journey becomes a fight for personal survival and to find a place for the Irish people."
@@ -339,7 +340,7 @@
     ],
     "director": "Quentin Tarantino",
     "runtime": 165,
-    "rating": 8.194,
+    "rating": 8.195,
     "posterPath": "/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
     "backdropPath": "/2oZklIzUbvZXXzIFzv7Hi68d6xf.jpg",
     "overview": "With the help of a German bounty hunter, a freed slave sets out to rescue his wife from a brutal Mississippi plantation owner."
@@ -367,7 +368,7 @@
     ],
     "director": "Christopher Guest",
     "runtime": 90,
-    "rating": 6.888,
+    "rating": 6.886,
     "posterPath": "/qkYBCMN26SxkQww4gLxUXQm5vr4.jpg",
     "backdropPath": "/itVxHnmzMJbfHhX3rbzCuyI9mfB.jpg",
     "overview": "The tension is palpable, the excitement is mounting and the heady scent of competition is in the air as hundreds of eager contestants from across America prepare to take part in what is undoubtedly one of the greatest events of their lives -- the Mayflower Dog Show. The canine contestants and their owners are as wondrously diverse as the great country that has bred them."
@@ -376,14 +377,14 @@
     "title": "Arco",
     "year": 2025,
     "genres": [
-      "Adventure",
       "Animation",
+      "Adventure",
       "Family",
       "Science Fiction"
     ],
     "director": "Ugo Bienvenu",
     "runtime": 89,
-    "rating": 7.525,
+    "rating": 7.5,
     "posterPath": "/mWlvHFxTDhq9O5WSOHywa32QIez.jpg",
     "backdropPath": "/7qSUxLjtgU97nSGNzvw8rdNJ0FT.jpg",
     "overview": "Ten-year-old Arco lives in a far future. During his first flight in his rainbow suit, he loses control and falls into the past. Iris, a girl his age from 2075, comes to his rescue and tries by any means to help send him back to his own era."
@@ -398,7 +399,7 @@
     ],
     "director": "Kiyoshi Kurosawa",
     "runtime": 111,
-    "rating": 7.622,
+    "rating": 7.619,
     "posterPath": "/xNVJr9q6AtSbjosS6Ed9YirOkSo.jpg",
     "backdropPath": "/yFNZidMRI7dTr7dklBfo3I2yMsc.jpg",
     "overview": "A frustrated detective deals with the case of several gruesome murders committed by people who have no recollection of what they've done."
@@ -443,7 +444,7 @@
     ],
     "director": "Tarsem Singh",
     "runtime": 117,
-    "rating": 7.621,
+    "rating": 7.6,
     "posterPath": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg",
     "backdropPath": "/vNrXoT45xscHY6AN4IGf44vHxVJ.jpg",
     "overview": "In a hospital on the outskirts of 1920s Los Angeles, an injured stuntman begins to tell a fellow patient, a little girl with a broken arm, a fantastic story about 5 mythical heroes. Thanks to his fractured state of mind and her vivid imagination, the line between fiction and reality starts to blur as the tale advances."
@@ -457,7 +458,7 @@
     ],
     "director": "Joseph Kosinski",
     "runtime": 131,
-    "rating": 8.154,
+    "rating": 8.151,
     "posterPath": "/n0YuM4f5lvGAP6MAW2kBIzugXnc.jpg",
     "backdropPath": "/AaV1YIdWKnjAIAOe8UUKBFm327v.jpg",
     "overview": "After more than thirty years of service as one of the Navy’s top aviators, and dodging the advancement in rank that would ground him, Pete “Maverick” Mitchell finds himself training a detachment of TOP GUN graduates for a specialized mission the likes of which no living pilot has ever seen."
@@ -472,7 +473,7 @@
     ],
     "director": "Gary Ross",
     "runtime": 111,
-    "rating": 6.936,
+    "rating": 6.935,
     "posterPath": "/MvYpKlpFukTivnlBhizGbkAe3v.jpg",
     "backdropPath": "/scQf03Fm3jeyv4FH04qvi4fp4wh.jpg",
     "overview": "Debbie Ocean, a criminal mastermind, gathers a crew of female thieves to pull off the heist of the century at New York's annual Met Gala."
@@ -486,7 +487,7 @@
     ],
     "director": "Park Chan-wook",
     "runtime": 115,
-    "rating": 7.502,
+    "rating": 7.499,
     "posterPath": "/ifcxaKfzNQ6W8uSLpnGo7AfiSL8.jpg",
     "backdropPath": "/1N45Z1UQY3LMNJEHuyHj6NygOYq.jpg",
     "overview": "Released after being wrongfully convicted and imprisoned for 13 years, a woman begins executing her elaborate plan of retribution."
@@ -501,9 +502,9 @@
     ],
     "director": "Christopher Nolan",
     "runtime": 131,
-    "rating": 8.214,
+    "rating": 8.213,
     "posterPath": "/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
-    "backdropPath": "/yaExZh6qE2cfyK3o4kAMEq0mkgy.jpg",
+    "backdropPath": "/qc9zR02j2apoEwMdptMYBoAFYUC.jpg",
     "overview": "A mysterious story of two magicians whose intense rivalry leads them on a life-long battle for supremacy -- full of obsession, deceit and jealousy with dangerous and deadly consequences."
   },
   "Batman Begins": {
@@ -530,7 +531,7 @@
     ],
     "director": "Steven Spielberg",
     "runtime": 146,
-    "rating": 7.393,
+    "rating": 7.368,
     "posterPath": "/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
     "backdropPath": "/1e0KDRYKRPHiVNj8yQKYuU2jVyQ.jpg",
     "overview": "A cybersecurity expert becomes a whistleblower after uncovering secrets about aliens, putting him on the run from a corporation. Meanwhile, a meteorologist experiencing strange phenomena joins forces with him to prove there's life beyond our understanding."
@@ -574,7 +575,7 @@
     ],
     "director": "Armando Iannucci",
     "runtime": 107,
-    "rating": 7.029,
+    "rating": 7.03,
     "posterPath": "/AqH7q89NxGRDAyRWKqsL3OBtYfV.jpg",
     "backdropPath": "/x2FqFdUxRekbNdow3vZdtDqL96z.jpg",
     "overview": "When dictator Joseph Stalin dies, his parasitic cronies square off in a frantic power struggle to become the next Soviet leader. As they bumble, brawl and back-stab their way to the top, the question remains — just who is running the government?"
@@ -588,7 +589,7 @@
     ],
     "director": "Wes Anderson",
     "runtime": 108,
-    "rating": 7.005,
+    "rating": 7.002,
     "posterPath": "/6JXR3KJH5roiBCjWFt09xfgxHZc.jpg",
     "backdropPath": "/xS0rl1YrVt51ztzjRf6qoIPZ7TA.jpg",
     "overview": "The staff of an American magazine based in France puts out its last issue, with stories featuring an artist sentenced to life imprisonment, student riots, and a kidnapping resolved by a chef."
@@ -603,9 +604,9 @@
     ],
     "director": "Wes Anderson",
     "runtime": 119,
-    "rating": 7.071,
+    "rating": 7.07,
     "posterPath": "/qZoFLNBC78jzboWeDH6Ha0qavF2.jpg",
-    "backdropPath": "/7tWktnLQ81G8pHUkhuTebcTkcB3.jpg",
+    "backdropPath": "/5zSm9LFd566T67yhcinso7eFQSx.jpg",
     "overview": "Renowned oceanographer Steve Zissou has sworn vengeance upon the rare shark that devoured a member of his crew. In addition to his regular team, he is joined on his boat by Ned, a man who believes Zissou to be his father, and Jane, a journalist pregnant by a married man. They travel the sea, all too often running into pirates and, perhaps more traumatically, various figures from Zissou's past, including his estranged wife, Eleanor."
   },
   "Star Wars": {
@@ -618,7 +619,7 @@
     ],
     "director": "George Lucas",
     "runtime": 121,
-    "rating": 8.207,
+    "rating": 8.206,
     "posterPath": "/fai0rspsNeJCS69wHNjOdWxcI7P.jpg",
     "backdropPath": "/zqkmTXzjkAgXmEWLRsY4UpTWCeo.jpg",
     "overview": "Princess Leia is captured and held hostage by the evil Imperial forces in their effort to take over the galactic Empire. Venturesome Luke Skywalker and dashing captain Han Solo team together with the loveable robot duo R2-D2 and C-3PO to rescue the beautiful princess and restore peace and justice in the Empire."
@@ -633,7 +634,7 @@
     ],
     "director": "Andrew Davis",
     "runtime": 131,
-    "rating": 7.498,
+    "rating": 7.497,
     "posterPath": "/b3rEtLKyOnF89mcK75GXDXdmOEf.jpg",
     "backdropPath": "/tN7ZVNWLgh57iZzMyvuhunIuUVd.jpg",
     "overview": "Wrongfully convicted of murdering his wife and sentenced to death, Richard Kimble escapes from the law in an attempt to find the real killer and clear his name."
@@ -664,7 +665,7 @@
     ],
     "director": "Quentin Tarantino",
     "runtime": 153,
-    "rating": 8.217,
+    "rating": 8.218,
     "posterPath": "/aupnPtagH9JVBuMrGEanf4iqXEQ.jpg",
     "backdropPath": "/bMJxwgLyD47CDQ6BFCT2AMMlID7.jpg",
     "overview": "In Nazi-occupied France during World War II, a group of Jewish-American soldiers known as \"The Basterds\" are chosen specifically to spread fear throughout the Third Reich by scalping and brutally killing Nazis. The Basterds, lead by Lt. Aldo Raine soon cross paths with a French-Jewish teenage girl who runs a movie theater in Paris which is targeted by the soldiers."
@@ -679,9 +680,9 @@
     ],
     "director": "Christopher Nolan",
     "runtime": 173,
-    "rating": 8.045,
+    "rating": 8.046,
     "posterPath": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
-    "backdropPath": "/CB00q3rBf09v8OC0FVNPlBtwmN.jpg",
+    "backdropPath": "/iDiTY1wA35YWzTmXLTtqaxtN6tc.jpg",
     "overview": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point."
   },
   "The Lobster": {
@@ -709,7 +710,7 @@
     ],
     "director": "Jon Watts",
     "runtime": 148,
-    "rating": 7.943,
+    "rating": 7.942,
     "posterPath": "/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
     "backdropPath": "/iQFcwSGbZXMkeyKrxbPnwnRo5fl.jpg",
     "overview": "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of being a super-hero. When he asks for help from Doctor Strange the stakes become even more dangerous, forcing him to discover what it truly means to be Spider-Man."
@@ -724,9 +725,9 @@
     ],
     "director": "Destin Daniel Cretton",
     "runtime": 145,
-    "rating": 8.432,
+    "rating": 8.405,
     "posterPath": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
-    "backdropPath": "/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+    "backdropPath": "/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
     "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see."
   },
   "The Big Lebowski": {
@@ -753,7 +754,7 @@
     ],
     "director": "Steven Soderbergh",
     "runtime": 108,
-    "rating": 6.17,
+    "rating": 6.166,
     "posterPath": "/eV8u5crNe4QYWcu0zjKxFVq2Qem.jpg",
     "backdropPath": "/gDgSTQfkDG4y3SyGE2XVRBX80gy.jpg",
     "overview": "A rising star at agri-industry giant Archer Daniels Midland (ADM), Mark Whitacre suddenly turns whistleblower. Even as he exposes his company’s multi-national price-fixing conspiracy to the FBI, Whitacre envisions himself being hailed as a hero of the common man and handed a promotion."
@@ -781,10 +782,10 @@
     ],
     "director": "Jane Schoenbrun",
     "runtime": 112,
-    "rating": 6.126,
+    "rating": 6.2,
     "posterPath": "/jcGvB76v8p1sqYXXkBetWASV0uM.jpg",
     "backdropPath": "/c3N1tHx6cKmhbv7Gt8M4cwHWPUZ.jpg",
-    "overview": "An ambitious director sets out to revive a faded slasher franchise, but her meeting with the film’s reclusive original star spirals into a terrifying maze of obsession, fear, and blood-soaked delusion."
+    "overview": "After years of slapdash sequels, the Camp Miasma franchise is handed over to an enthusiastic young director for resurrection. But when she visits the original’s star, a now-reclusive actress shrouded in mystery, the two women fall into a blood-soaked world of desire, fear, and delirium."
   },
   "Coyote vs. Acme": {
     "title": "Coyote vs. Acme",
@@ -797,7 +798,7 @@
     ],
     "director": "Dave Green",
     "runtime": 103,
-    "rating": 8.124,
+    "rating": 8.073,
     "posterPath": "/kYDCl2y0VPvhT5eYWbMRInPoB03.jpg",
     "backdropPath": "/rueyXwlewVPAP5NkqCUJx4RjhqB.jpg",
     "overview": "After Acme products fail him one too many times in his dogged pursuit of the Roadrunner, Wile E. Coyote decides to hire a billboard lawyer to sue the Acme Corporation."
@@ -827,9 +828,9 @@
     ],
     "director": "Zach Cregger",
     "runtime": 94,
-    "rating": 7.523,
+    "rating": 7.499,
     "posterPath": "/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
-    "backdropPath": "/tPawm1uKbzaRaOTOVkarY2sZxsz.jpg",
+    "backdropPath": "/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
     "overview": "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos."
   },
   "No Country for Old Men": {
@@ -842,7 +843,7 @@
     ],
     "director": "Joel Coen, Ethan Coen",
     "runtime": 122,
-    "rating": 7.95,
+    "rating": 7.952,
     "posterPath": "/6d5XOczc226jECq0LIX0siKtgHR.jpg",
     "backdropPath": "/fCCvn3xsG29TGKJPvZgTRppsDgk.jpg",
     "overview": "Llewelyn Moss stumbles upon dead bodies, $2 million and a hoard of heroin in a Texas desert, but methodical killer Anton Chigurh comes looking for it, with local sheriff Ed Tom Bell hot on his trail. The roles of prey and predator blur as the violent pursuit of money and justice collide."
@@ -857,7 +858,7 @@
     ],
     "director": "Alejandro G. Iñárritu",
     "runtime": 129,
-    "rating": 7.5,
+    "rating": 7.457,
     "posterPath": "/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg",
     "backdropPath": "/rrII8v7ExyX9KzyHopW6B9mfrOD.jpg",
     "overview": "The most powerful man in the world embarks on a frantic mission to prove he is humanity's savior before the disaster he's unleashed destroys everything."
@@ -872,7 +873,7 @@
     ],
     "director": "Wes Anderson",
     "runtime": 91,
-    "rating": 6.7,
+    "rating": 6.699,
     "posterPath": "/6E7mJ5wpzTFbYFbJvTzzZ8Til9C.jpg",
     "backdropPath": "/yTDwyUEYHZTK35z7Iyp4QHxvVj9.jpg",
     "overview": "Upon his release from a mental hospital following a nervous breakdown, the directionless Anthony joins his friend Dignan, who seems far less sane than the former. Dignan has hatched a harebrained scheme for an as-yet-unspecified crime spree that somehow involves his former boss, the (supposedly) legendary Mr. Henry."
@@ -888,7 +889,7 @@
     ],
     "director": "Ben Stiller",
     "runtime": 107,
-    "rating": 6.731,
+    "rating": 6.734,
     "posterPath": "/zAurB9mNxfYRoVrVjAJJwGV3sPg.jpg",
     "backdropPath": "/4pLi4QMm0MZ9TSoF3l8qQmY9HNO.jpg",
     "overview": "A group of self-absorbed actors set out to make the most expensive war film ever. When budgets skyrocket and schedules fall far behind, the director tries to save the production by leading his cast into the jungles of Southeast Asia, where they inadvertently encounter real danger."
@@ -903,10 +904,10 @@
     ],
     "director": "Ken Russell",
     "runtime": 112,
-    "rating": 7.54,
+    "rating": 7.557,
     "posterPath": "/y1k7eiOFc6fzm8XeTa1kNGx6JIs.jpg",
     "backdropPath": "/8ApwSMdd9QehKjvW3fOmKVrnZXv.jpg",
-    "overview": "In 1634 France, charismatic Father Urbain Grandier becomes the target of sexually depraved Sister Jeanne's accusations of witchcraft, which corrupt officials of church and state are all too happy to exploit.​​​​​​​​​​​​​​​​"
+    "overview": "In 17th-century Loudun, charismatic priest Father Grandier becomes the target of a political and religious conspiracy when Sister Jeanne’s obsession sparks accusations of possession and witchcraft, unleashing mass hysteria and a shocking struggle for power."
   },
   "You Can See Everything": {
     "title": "You Can See Everything",
@@ -916,8 +917,8 @@
     ],
     "director": "Nathan Fielder, Lance Oppenheim",
     "runtime": 175,
-    "rating": 8.321,
-    "posterPath": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+    "rating": 8.264,
+    "posterPath": "/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
     "backdropPath": "/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
     "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss."
   },
@@ -926,14 +927,14 @@
     "year": 2026,
     "genres": [
       "Animation",
-      "Adventure",
-      "Fantasy"
+      "Fantasy",
+      "Adventure"
     ],
     "director": "Travis Knight",
     "runtime": 132,
-    "rating": 8.4,
+    "rating": 8.263,
     "posterPath": "/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
-    "backdropPath": "/sl5NJ1vtyhP9Vr88bB4blULsJYp.jpg",
+    "backdropPath": "/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
     "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra."
   },
   "Godzilla Minus Zero": {
@@ -946,9 +947,9 @@
     ],
     "director": "Takashi Yamazaki",
     "runtime": 135,
-    "rating": 7.61,
+    "rating": 7.656,
     "posterPath": "/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
-    "backdropPath": "/oqrYIDH4tvfEzPe1yqT4jzmAWHQ.jpg",
+    "backdropPath": "/rV6aarXKIRU5Nk5RfJdbrOLw05a.jpg",
     "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here."
   },
   "Collateral": {
@@ -961,7 +962,7 @@
     ],
     "director": "Michael Mann",
     "runtime": 120,
-    "rating": 7.252,
+    "rating": 7.3,
     "posterPath": "/nV5316WUsVij8sVXLCF1g7TFitg.jpg",
     "backdropPath": "/qVzmXKKOTtd3szkiCheCNrfa394.jpg",
     "overview": "Cab driver Max picks up a man who offers him $600 to drive him around. But the promise of easy money sours when Max realizes his fare is an assassin."
@@ -976,7 +977,7 @@
     ],
     "director": "Ben Affleck",
     "runtime": 125,
-    "rating": 7.229,
+    "rating": 7.227,
     "posterPath": "/3NIzyXkfylsjflRKSz8Fts3lXzm.jpg",
     "backdropPath": "/owAe5rRStnX7ibVAPmza3NCXjCy.jpg",
     "overview": "A proficient group of thieves rob a bank and hold the manager hostage. Things begin to get complicated when one of the crew members falls in love with her."
@@ -991,7 +992,7 @@
     ],
     "director": "Gore Verbinski",
     "runtime": 143,
-    "rating": 7.839,
+    "rating": 7.838,
     "posterPath": "/poHwCZeWzJCShH7tOjg8RIoyjcw.jpg",
     "backdropPath": "/uRNgkJSkNBFbbn9fPsEjDIy8Sh3.jpg",
     "overview": "Captain Jack Sparrow's idyllic pirate life capsizes after the cursed Captain Barbossa steals his ship, the Black Pearl, and attacks the town of Port Royal. Blacksmith Will Turner reluctantly teams with pirate Jack to rescue the governor's daughter Elizabeth Swann, only to uncover a terrifying curse that turns Barbossa’s crew into the undead."
@@ -1007,9 +1008,39 @@
     ],
     "director": "Brad Bird",
     "runtime": 120,
-    "rating": 9.1,
+    "rating": 7.9,
     "posterPath": "/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg",
     "backdropPath": "/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
     "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova."
+  },
+  "The Mask": {
+    "title": "The Mask",
+    "year": 1994,
+    "genres": [
+      "Comedy",
+      "Fantasy",
+      "Crime",
+      "Romance"
+    ],
+    "director": "Chuck Russell",
+    "runtime": 101,
+    "rating": 7.002,
+    "posterPath": "/jPC2eYub74zwf2tPGVtzSlBW6Oy.jpg",
+    "backdropPath": "/bQlw59HncOXX9alFlOYKHAvSnm.jpg",
+    "overview": "Timid bank clerk Stanley Ipkiss discovers a magical mask infused with the spirit of the Norse god Loki. Donning it transforms him into an unrestrained, green-faced, cartoon-like wild man. While the mask grants him the confidence to woo a local singer, it also makes him the target of a ruthless mobster."
+  },
+  "The Room": {
+    "title": "The Room",
+    "year": 2003,
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "director": "Tommy Wiseau",
+    "runtime": 100,
+    "rating": 4.002,
+    "posterPath": "/9QscHN4pXj6Ja1k7e1ZT4vWDGnr.jpg",
+    "backdropPath": "/fsyLxF8eIfZ2Z7DXmjD6n9vHmb8.jpg",
+    "overview": "Johnny is a successful banker with great respect for and dedication to the people in his life, especially his future wife Lisa. The happy-go-lucky guy sees his world being torn apart when his friends begin to betray him one-by-one."
   }
 }

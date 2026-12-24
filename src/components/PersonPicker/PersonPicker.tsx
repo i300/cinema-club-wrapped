@@ -1,406 +1,326 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { ChangeEvent, PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useTransform,
+} from "framer-motion";
+import type { MotionValue, PanInfo } from "framer-motion";
 import clsx from "clsx";
-import ProfileImage from "../ProfileImage/ProfileImage";
+import GalaFrame from "../gala/GalaFrame";
+import Medallion from "../gala/Medallion";
+import { GalaAside, GalaLabel } from "../gala/GalaSlide";
+import { displayName } from "../slides2026/format";
 import { t } from "../../i18n";
 
-/** Horizontal distance between avatar centers, in px. */
-const SLOT = 136;
-/** Rendered size of the centered avatar; everything else is scaled down from it. */
-const AVATAR = 140;
-/** How long after the last scroll event the carousel counts as settled. */
-const SETTLE_MS = 160;
+/** Horizontal distance between medallion centers, in px. */
+const SLOT = 125;
+/** Size of the centered medallion; its neighbors are scaled down from it. */
+const SIZE = 176;
+const NEIGHBOR_SCALE = 68 / SIZE;
+const NEIGHBOR_OPACITY = 0.45;
+/** How long the ticket takes to tear before the deck opens (see index.css). */
+const TEAR_MS = 850;
 
-/** Size of an avatar `distance` slots from the center (0 = centered). */
-const scaleFor = (distance: number) => Math.max(0.35, 1 - 0.43 * distance);
+const mod = (value: number, n: number) => ((value % n) + n) % n;
 
-/** Opacity while scrolling: neighbors fade out completely with distance. */
-const scrollingOpacityFor = (distance: number) =>
-  Math.max(0, 1 - 0.3 * distance);
+/**
+ * Signed distance from the center to person `i`, the short way around the
+ * loop, so the first and last people sit next to each other.
+ */
+const offsetOf = (i: number, position: number, n: number) => {
+  const distance = mod(i - position, n);
+  return distance > n / 2 ? distance - n : distance;
+};
 
-/** Fades avatars to fully transparent toward the carousel's edges. */
-const EDGE_FADE =
-  "linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%)";
+const scaleFor = (offset: number) =>
+  Math.max(NEIGHBOR_SCALE, 1 - (1 - NEIGHBOR_SCALE) * Math.abs(offset));
 
-const displayName = (name: string) =>
-  name.charAt(0).toUpperCase() + name.slice(1);
+/** Full in the center, dim one slot away, gone before the loop wraps. */
+const opacityFor = (offset: number) => {
+  const distance = Math.abs(offset);
+  return distance <= 1
+    ? 1 - (1 - NEIGHBOR_OPACITY) * distance
+    : Math.max(0, NEIGHBOR_OPACITY * (1 - (distance - 1) / 0.7));
+};
 
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+interface CarouselItemProps {
+  name: string;
+  index: number;
+  count: number;
+  position: MotionValue<number>;
+  onPick: (index: number) => void;
+}
+
+const CarouselItem = ({
+  name,
+  index,
+  count,
+  position,
+  onPick,
+}: CarouselItemProps) => {
+  const offset = useTransform(position, (p) => offsetOf(index, p, count));
+  const x = useTransform(offset, (o) => o * SLOT);
+  const scale = useTransform(offset, scaleFor);
+  const opacity = useTransform(offset, opacityFor);
+  const zIndex = useTransform(offset, (o) => 10 - Math.round(Math.abs(o) * 2));
+  // Faded-out medallions shouldn't catch clicks.
+  const pointerEvents = useTransform(opacity, (o) => (o > 0 ? "auto" : "none"));
+
+  return (
+    <motion.div
+      className="absolute left-1/2 top-1/2"
+      style={{
+        width: SIZE,
+        height: SIZE,
+        marginLeft: -SIZE / 2,
+        marginTop: -SIZE / 2,
+        x,
+        scale,
+        opacity,
+        zIndex,
+        pointerEvents,
+      }}
+      onClick={() => onPick(index)}
+    >
+      <Medallion name={name} className="w-full h-full p-[7px]" />
+    </motion.div>
+  );
+};
 
 interface PersonPickerProps {
   /** Lowercase first names, in carousel order. */
   people: string[];
-  /** Called with the chosen name when the viewer confirms. */
+  /** Called with the chosen name once the ticket has torn. */
   onSelect: (name: string) => void;
 }
 
 /**
- * PersonPicker - "Who are you?" screen for the 2026 deck. A horizontal,
- * scroll-snapped avatar carousel kept in sync with a native dropdown.
- *
- * At rest only the centered avatar and the arrows show. While scrolling the
- * neighbors fade in, and each avatar grows as it nears the center. The arrows
- * hide only for hand-driven scrolling (swipe, drag, wheel), not for scrolls
- * the arrows, dropdown or keys start.
- * Swipe (touch), drag (mouse), wheel, arrow buttons and arrow keys all scroll.
+ * PersonPicker - "Who are you?" screen for the 2026 deck. A looping carousel
+ * of medallions, moved by swiping, the arrows, the arrow keys or a click on a
+ * neighbor. Confirming tears the stub off the ticket, then opens the deck.
  */
 const PersonPicker = ({ people, onSelect }: PersonPickerProps) => {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const settleTimer = useRef<number | undefined>(undefined);
-  const frame = useRef<number | undefined>(undefined);
-  const touching = useRef(false);
-  const drag = useRef<{
-    startX: number;
-    startScroll: number;
-    /** True once the mouse has moved far enough to count as a drag. */
-    active: boolean;
-  } | null>(null);
-  const scrollingRef = useRef(false);
-  /** True while a scroll started by an arrow, the dropdown or a key is in flight. */
-  const programmatic = useRef(false);
+  const count = people.length;
+  const reducedMotion = useReducedMotion();
+  /** Unbounded carousel position; `mod count` gives the person. */
+  const position = useMotionValue(0);
+  const target = useRef(0);
+  const panStart = useRef(0);
+  const panned = useRef(false);
+  const tearTimer = useRef<number | undefined>(undefined);
 
   const [index, setIndex] = useState(0);
-  /** The viewer is scrolling by hand; hides the arrows. */
-  const [gesture, setGesture] = useState(false);
+  const [torn, setTorn] = useState(false);
 
-  const lastIndex = people.length - 1;
+  useMotionValueEvent(position, "change", (p) =>
+    setIndex(mod(Math.round(p), count))
+  );
 
-  /** Write each avatar's scale/opacity straight to the DOM (runs per frame). */
-  const paint = useCallback(() => {
-    frame.current = undefined;
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
+  useEffect(() => () => window.clearTimeout(tearTimer.current), []);
 
-    const position = scroller.scrollLeft / SLOT;
-    itemRefs.current.forEach((item, i) => {
-      if (!item) return;
-      const distance = Math.abs(i - position);
-      const visible = scrollingRef.current || distance < 0.5;
-      item.style.transform = `scale(${scaleFor(distance)})`;
-      item.style.opacity = String(
-        scrollingRef.current ? scrollingOpacityFor(distance) : visible ? 1 : 0
-      );
-      // Faded-out avatars shouldn't catch clicks.
-      item.style.pointerEvents = visible ? "auto" : "none";
-      item.style.zIndex = String(100 - Math.round(distance * 10));
-    });
+  const goTo = useCallback(
+    (next: number) => {
+      if (torn) return;
+      target.current = next;
+      if (reducedMotion) {
+        position.set(next);
+      } else {
+        animate(position, next, {
+          type: "spring",
+          stiffness: 260,
+          damping: 34,
+          // Otherwise a fast swipe's speed carries it past several people.
+          velocity: 0,
+        });
+      }
+    },
+    [position, reducedMotion, torn]
+  );
 
-    setIndex(Math.min(lastIndex, Math.max(0, Math.round(position))));
-  }, [lastIndex]);
+  const step = useCallback(
+    (by: number) => {
+      if (count > 1) goTo(target.current + by);
+    },
+    [count, goTo]
+  );
 
-  const schedulePaint = useCallback(() => {
-    if (frame.current === undefined) {
-      frame.current = requestAnimationFrame(paint);
+  const confirm = useCallback(() => {
+    if (torn) return;
+    // Where the carousel is heading, in case it's still moving.
+    const name = people[mod(target.current, count)];
+    if (reducedMotion) {
+      onSelect(name);
+      return;
     }
-  }, [paint]);
-
-  /** Neighbors visible (any scroll in motion) or not. */
-  const setScrollingState = useCallback(
-    (value: boolean) => {
-      scrollingRef.current = value;
-      schedulePaint();
-    },
-    [schedulePaint]
-  );
-
-  /** The viewer took over scrolling by hand: show neighbors, hide arrows. */
-  const startGesture = useCallback(() => {
-    programmatic.current = false;
-    setGesture(true);
-    if (!scrollingRef.current) setScrollingState(true);
-  }, [setScrollingState]);
-
-  /** Settle once scrolling stops — unless a finger or mouse is still down. */
-  const scheduleSettle = useCallback(() => {
-    window.clearTimeout(settleTimer.current);
-    settleTimer.current = window.setTimeout(() => {
-      if (touching.current || drag.current) return;
-      programmatic.current = false;
-      setGesture(false);
-      setScrollingState(false);
-    }, SETTLE_MS);
-  }, [setScrollingState]);
-
-  const handleScroll = () => {
-    // Native scrolling we didn't start (e.g. a trackpad swipe) is a gesture.
-    if (!programmatic.current) setGesture(true);
-    if (!scrollingRef.current) setScrollingState(true);
-    schedulePaint();
-    scheduleSettle();
-  };
-
-  const scrollToIndex = useCallback(
-    (target: number) => {
-      const scroller = scrollerRef.current;
-      if (!scroller) return;
-      const left = Math.min(lastIndex, Math.max(0, target)) * SLOT;
-      // Already there: no scroll events will fire to clear the flag.
-      if (Math.abs(scroller.scrollLeft - left) < 1) return;
-      programmatic.current = true;
-      scroller.scrollTo({
-        left,
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-      });
-    },
-    [lastIndex]
-  );
-
-  // Initial paint, and repaint on resize (centering padding changes).
-  useLayoutEffect(() => {
-    paint();
-    window.addEventListener("resize", schedulePaint);
-    return () => {
-      window.removeEventListener("resize", schedulePaint);
-      window.clearTimeout(settleTimer.current);
-      if (frame.current !== undefined) cancelAnimationFrame(frame.current);
-    };
-  }, [paint, schedulePaint]);
+    setTorn(true);
+    tearTimer.current = window.setTimeout(() => onSelect(name), TEAR_MS);
+  }, [count, onSelect, people, reducedMotion, torn]);
 
   // Arrow keys step through people; Enter confirms.
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLSelectElement) return;
       if (e.key === "ArrowRight") {
         e.preventDefault();
-        scrollToIndex(index + 1);
+        step(1);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        scrollToIndex(index - 1);
+        step(-1);
       } else if (e.key === "Enter" && e.target === document.body) {
-        onSelect(people[index]);
+        confirm();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [index, onSelect, people, scrollToIndex]);
+  }, [confirm, step]);
 
-  // A vertical mouse wheel steps one person per notch-burst. Non-passive so
-  // the page doesn't also try to scroll.
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    let accumulated = 0;
-    let locked = false;
-    const handleWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) {
-        // Horizontal trackpad swipe: let it scroll natively, as a gesture.
-        if (e.deltaX !== 0) startGesture();
-        return;
-      }
-      e.preventDefault();
-      if (locked) return;
-      accumulated += e.deltaY;
-      if (Math.abs(accumulated) < 40) return;
-      const current = Math.round(scroller.scrollLeft / SLOT);
-      scrollToIndex(current + Math.sign(accumulated));
-      setGesture(true);
-      accumulated = 0;
-      locked = true;
-      window.setTimeout(() => (locked = false), 280);
-    };
-    scroller.addEventListener("wheel", handleWheel, { passive: false });
-    return () => scroller.removeEventListener("wheel", handleWheel);
-  }, [scrollToIndex, startGesture]);
-
-  // Mouse drag (touch already scrolls natively). It only becomes a drag once
-  // the mouse moves a few px, so a plain click on an avatar still lands. Snap
-  // is suspended while dragging so the scroller follows the cursor.
-  const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || e.button !== 0 || !scrollerRef.current)
-      return;
-    drag.current = {
-      startX: e.clientX,
-      startScroll: scrollerRef.current.scrollLeft,
-      active: false,
-    };
+  // Not onPanStart: framer-motion calls that after the first onPan.
+  const handlePointerDown = () => {
+    panned.current = false;
+    panStart.current = position.get();
   };
 
-  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const scroller = scrollerRef.current;
-    if (!drag.current || !scroller) return;
-    const dx = e.clientX - drag.current.startX;
-    if (!drag.current.active) {
-      if (Math.abs(dx) < 5) return;
-      drag.current.active = true;
-      scroller.style.scrollSnapType = "none";
-      e.currentTarget.setPointerCapture(e.pointerId);
-      startGesture();
+  const handlePan = (_: PointerEvent, info: PanInfo) => {
+    if (torn || count < 2) return;
+    if (!panned.current) {
+      panned.current = true;
+      position.stop();
     }
-    scroller.scrollLeft = drag.current.startScroll - dx;
+    position.set(panStart.current - info.offset.x / SLOT);
   };
 
-  const handlePointerUp = () => {
-    const scroller = scrollerRef.current;
-    const wasDragging = drag.current?.active;
-    drag.current = null;
-    if (!wasDragging || !scroller) return;
-    scrollToIndex(Math.round(scroller.scrollLeft / SLOT));
-    // Re-enable snapping after the smooth scroll has had time to land.
-    window.setTimeout(() => (scroller.style.scrollSnapType = ""), 350);
-    scheduleSettle();
+  const handlePanEnd = (_: PointerEvent, info: PanInfo) => {
+    if (count < 2) return;
+    // A quick flick carries on to the next person, but never further.
+    const flick = Math.max(-0.5, Math.min(0.5, -info.velocity.x / 1000));
+    goTo(Math.round(position.get() + flick));
   };
 
-  const handleSelectChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    scrollToIndex(people.indexOf(e.target.value));
+  const pick = (i: number) => {
+    // The click that ends a swipe isn't a choice.
+    if (panned.current) return;
+    goTo(target.current + Math.round(offsetOf(i, target.current, count)));
   };
 
-  if (people.length === 0) return null;
-
-  const current = people[index];
+  if (count === 0) return null;
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center gap-6 md:gap-8 px-4 pb-8 select-none">
-      <div className="flex flex-col items-center text-center gap-2">
-        <p className="font-marquee uppercase tracking-[0.16em] text-xs md:text-sm text-projector">
-          {t("picker.eyebrow")}
-        </p>
-        <h1 className="font-marquee font-semibold uppercase tracking-tight text-4xl md:text-5xl text-white">
-          {t("picker.title")}
-        </h1>
-      </div>
+    <div className="relative w-full h-full overflow-hidden text-cream font-josefin select-none">
+      <div className="gala-sunburst -top-[130px] md:-top-[60px]" aria-hidden="true" />
+      <GalaFrame />
 
-      {/* Carousel row, inset from the screen edges; arrows sit at its ends. */}
-      <div className="relative w-full max-w-[640px]">
-        <div
-          ref={scrollerRef}
-          onScroll={handleScroll}
-          onTouchStart={() => {
-            touching.current = true;
-            startGesture();
-          }}
-          onTouchEnd={() => {
-            touching.current = false;
-            scheduleSettle();
-          }}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory cursor-grab active:cursor-grabbing"
-          style={{
-            height: AVATAR + 24,
-            // Pad so the first and last avatars can reach the center.
-            paddingInline: `calc(50% - ${SLOT / 2}px)`,
-            maskImage: EDGE_FADE,
-            WebkitMaskImage: EDGE_FADE,
-          }}
-          role="listbox"
-          aria-label={t("picker.carouselLabel")}
-          aria-activedescendant={`person-${current}`}
-        >
-          {people.map((name, i) => (
-            <div
-              key={name}
-              id={`person-${name}`}
-              role="option"
-              aria-selected={i === index}
-              className="snap-center shrink-0 flex items-center justify-center"
-              style={{ width: SLOT }}
-            >
-              <div
-                ref={(el) => {
-                  itemRefs.current[i] = el;
-                }}
-                className="shrink-0 transition-opacity duration-300 ease-out will-change-transform"
-                style={{ width: AVATAR, height: AVATAR }}
-                onClick={() => i !== index && scrollToIndex(i)}
-              >
-                <ProfileImage
-                  name={name}
-                  className="w-full h-full pointer-events-none"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="absolute inset-[18px] md:inset-[26px] overflow-x-hidden overflow-y-auto no-scrollbar">
+        <div className="min-h-full flex flex-col items-center md:justify-center gap-[clamp(14px,4dvh,34px)] px-3.5 pt-[clamp(44px,7dvh,58px)] pb-5">
+          <div className="flex flex-col items-center gap-3.5 text-center">
+            <GalaLabel className="tracking-[0.26em]!">{t("picker.eyebrow")}</GalaLabel>
+            <svg width="140" height="10" viewBox="0 0 140 10" className="text-leaf" aria-hidden="true">
+              <path d="M0 5H58M82 5H140" stroke="currentColor" />
+              <path d="M70 0L75 5L70 10L65 5Z" fill="currentColor" />
+              <circle cx="54" cy="5" r="1.5" fill="currentColor" />
+              <circle cx="86" cy="5" r="1.5" fill="currentColor" />
+            </svg>
+            <h1 className="font-limelight text-[clamp(36px,11.2vw,46px)] md:text-[60px] leading-none whitespace-nowrap tracking-[0.02em] text-champagne">
+              {t("picker.title")}
+            </h1>
+            <GalaAside>{t("picker.tagline")}</GalaAside>
+          </div>
 
-        <ArrowButton
-          direction="left"
-          hidden={gesture || index === 0}
-          onClick={() => scrollToIndex(index - 1)}
-        />
-        <ArrowButton
-          direction="right"
-          hidden={gesture || index === lastIndex}
-          onClick={() => scrollToIndex(index + 1)}
-        />
-      </div>
-
-      <div className="w-full max-w-[280px] flex flex-col gap-3">
-        <label className="relative">
-          <span className="sr-only">{t("picker.selectLabel")}</span>
-          <select
-            value={current}
-            onChange={handleSelectChange}
-            className="w-full appearance-none rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md px-5 py-3 pr-11 text-center font-marquee text-xl uppercase tracking-[0.08em] text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-projector"
-          >
-            {people.map((name) => (
-              <option key={name} value={name} className="text-black">
-                {displayName(name)}
-              </option>
-            ))}
-          </select>
-          <svg
-            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/70"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+          <motion.div
+            className="relative w-full max-w-[420px] h-[190px] shrink-0 cursor-grab active:cursor-grabbing touch-pan-y"
+            onPointerDown={handlePointerDown}
+            onPan={handlePan}
+            onPanEnd={handlePanEnd}
             aria-hidden="true"
           >
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </label>
+            {people.map((name, i) => (
+              <CarouselItem
+                key={name}
+                name={name}
+                index={i}
+                count={count}
+                position={position}
+                onPick={pick}
+              />
+            ))}
+          </motion.div>
 
-        <button
-          type="button"
-          onClick={() => onSelect(current)}
-          className="w-full rounded-2xl bg-projector px-5 py-3 font-marquee text-lg font-semibold uppercase tracking-[0.12em] text-black cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98]"
-        >
-          {t("picker.confirm")}
-        </button>
+          <div
+            role="group"
+            aria-label={t("picker.carouselLabel")}
+            className="flex items-center justify-center gap-3.5 w-full"
+          >
+            <ArrowButton direction="left" disabled={count < 2} onClick={() => step(-1)} />
+            <div className="flex-1 max-w-[190px] h-14 border-y border-leaf flex flex-col items-center justify-center">
+              <span className="text-[11px] leading-none tracking-[0.28em] uppercase text-sand">
+                {t("picker.admitOne")}
+              </span>
+              <span
+                className="mt-1 font-limelight text-2xl leading-none tracking-[0.06em]"
+                aria-live="polite"
+              >
+                {displayName(people[index])}
+              </span>
+            </div>
+            <ArrowButton direction="right" disabled={count < 2} onClick={() => step(1)} />
+          </div>
+
+          <button
+            type="button"
+            onClick={confirm}
+            className={clsx(
+              "flex w-[250px] h-[54px] shrink-0 cursor-pointer font-josefin text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne",
+              torn && "ticket-torn"
+            )}
+          >
+            <span className="ticket-main flex-1 flex items-center justify-center bg-leaf pt-0.5 text-[15px] font-bold uppercase tracking-[0.22em]">
+              {t("picker.confirm")}
+            </span>
+            <span
+              className="ticket-stub w-14 flex items-center justify-center bg-leaf border-l-2 border-dashed border-ink"
+              aria-hidden="true"
+            >
+              <Chevron path="M5 12h14M13 6l6 6-6 6" size={20} />
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );
 };
 
+const Chevron = ({ path, size = 18 }: { path: string; size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d={path} />
+  </svg>
+);
+
 interface ArrowButtonProps {
   direction: "left" | "right";
-  hidden: boolean;
+  disabled: boolean;
   onClick: () => void;
 }
 
-const ArrowButton = ({ direction, hidden, onClick }: ArrowButtonProps) => (
+const ArrowButton = ({ direction, disabled, onClick }: ArrowButtonProps) => (
   <button
     type="button"
     onClick={onClick}
+    disabled={disabled}
     aria-label={t(direction === "left" ? "picker.previous" : "picker.next")}
-    tabIndex={hidden ? -1 : 0}
-    className={clsx(
-      "absolute top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full border border-white/15 bg-white/10 backdrop-blur-md text-white/80 cursor-pointer transition-opacity duration-300 hover:bg-white/20 hover:text-white",
-      direction === "left" ? "left-0" : "right-0",
-      hidden ? "opacity-0 pointer-events-none" : "opacity-100"
-    )}
+    className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full border border-leaf/50 bg-ink text-champagne cursor-pointer transition-colors hover:bg-[#1c1810] disabled:opacity-40"
   >
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={direction === "left" ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"} />
-    </svg>
+    <Chevron path={direction === "left" ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"} />
   </button>
 );
 

@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { diary } from "../../data/2026/diary";
+import { PICKER_PEOPLE } from "../../data/2026/pickerPeople";
+import { ballots as realBallots } from "../../data/2026/ballots";
+import { sampleBallots } from "../../data/2026/ballots.sample";
 import tmdbData from "../../data/2026/tmdb.json";
 import { calculateStats2026 } from "../../utils/stats2026";
 import { calculatePersonStats2026 } from "../../utils/personStats2026";
@@ -23,6 +26,14 @@ import OurSpotSlide from "../slides2026/person/OurSpotSlide";
 import OurMonthSlide from "../slides2026/person/OurMonthSlide";
 import SharedFavoritesSlide from "../slides2026/person/SharedFavoritesSlide";
 import YourCardSlide from "../slides2026/person/YourCardSlide";
+import AwardsSlide from "../slides2026/poll/AwardsSlide";
+import BestPictureSlide from "../slides2026/poll/BestPictureSlide";
+import RecommendationsSlide from "../slides2026/poll/RecommendationsSlide";
+import {
+  showAwards,
+  showBestPictureRace,
+  showRecommendations,
+} from "../slides2026/poll/types";
 import {
   showOpeningNight,
   showOurMonth,
@@ -31,8 +42,14 @@ import {
 } from "../slides2026/person/visibility";
 import type { TmdbLookup } from "../../types";
 
-/** Diary tags of the people offered in the "who are you?" picker. */
-const PICKER_PEOPLE = ["alex", "michael", "nir", "brenna"];
+const tmdb = tmdbData as TmdbLookup;
+
+/** `?sample-ballots` previews the poll slides with made-up answers (dev only). */
+const ballots =
+  import.meta.env.DEV &&
+  new URLSearchParams(window.location.search).has("sample-ballots")
+    ? sampleBallots
+    : realBallots;
 
 const fade = {
   initial: { opacity: 0 },
@@ -48,7 +65,7 @@ const fade = {
  */
 const Wrapped2026 = () => {
   const stats = useMemo(
-    () => calculateStats2026(diary, tmdbData as TmdbLookup),
+    () => calculateStats2026(diary, tmdb),
     [],
   );
   // null until the viewer picks themselves in the PersonPicker.
@@ -65,8 +82,10 @@ const Wrapped2026 = () => {
 
   // The viewer's own slides open the deck; each optional one is omitted when
   // there isn't enough data for it.
+  const poll = { ballots, viewer: person ?? "", tmdb };
   const personSlides = personStats
     ? [
+        <WelcomeSlide2026 key="welcome" person={personStats} stats={stats} />,
         <TogetherSlide
           key="person-together"
           person={personStats}
@@ -97,12 +116,20 @@ const Wrapped2026 = () => {
             stats={stats}
           />
         ),
+        showAwards(ballots, personStats.name) && (
+          <AwardsSlide key="poll-awards" {...poll} />
+        ),
+        showBestPictureRace(ballots) && (
+          <BestPictureSlide key="poll-best-picture" {...poll} />
+        ),
+        showRecommendations(ballots) && (
+          <RecommendationsSlide key="poll-recommendations" {...poll} />
+        ),
         <YourCardSlide key="person-card" person={personStats} stats={stats} />,
       ].filter(Boolean)
     : [];
 
   const slides = [
-    <WelcomeSlide2026 key="welcome" stats={stats} />,
     ...personSlides,
     <TotalFilmsSlide key="total" stats={stats} />,
     // stats.runtimeKnownFor > 0 && (
@@ -133,7 +160,7 @@ const Wrapped2026 = () => {
         </motion.div>
       ) : (
         <motion.div key="deck" className="w-full h-full" {...fade}>
-          <SlideDeck slides={slides} className="cards-2026" />
+          <SlideDeck slides={slides} className="cards-2026" variant="gala" />
         </motion.div>
       )}
     </AnimatePresence>

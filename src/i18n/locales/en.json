@@ -12,11 +12,13 @@
     "percent": "{{value}}%",
     "titleWithYear": "{{title}} ({{year}})",
     "listSeparator": ", ",
-    "dotSeparator": " · ",
+    "dotSeparator": " · ",
     "andList": "{{rest}} and {{last}}",
     "ampersandList": "{{rest}} & {{last}}",
     "soloWatch": "solo watch",
     "withPeople": "with {{names}}",
+    "withOthers_one": "with {{names}} & {{count}} other",
+    "withOthers_other": "with {{names}} & {{count}} others",
     "yourPlace": "your place",
     "someonesPlace": "{{owner}}'s place",
     "everyDay": "every day",
@@ -39,28 +41,30 @@
   "picker": {
     "eyebrow": "Movies with Jerry Wrapped · 2026",
     "title": "Who are you?",
+    "tagline": "Kindly take your seat.",
     "carouselLabel": "Choose your name",
-    "selectLabel": "Your name",
-    "confirm": "That’s me →",
+    "admitOne": "Admit one",
+    "confirm": "That’s me",
     "previous": "Previous person",
     "next": "Next person"
   },
   "welcome": {
-    "eyebrow": "Your personalized review for 2026",
-    "title": "Movies with Jerry Wrapped",
+    "eyebrow": "Your personalized review",
+    "title": "Movies\nwith Jerry",
+    "wrapped": "Wrapped",
     "tagline": "Dazzling lights on a huge silver screen",
-    "openingNight": "opening night",
-    "mostRecent": "most recent",
-    "dataFrom": "Data from",
-    "letterboxdAlt": "Letterboxd",
-    "madeBy": "Made with <3 by Jerry"
+    "openingNight": "Opening night",
+    "finalReel": "Final reel",
+    "countTogether_one": "{{count}} movie together",
+    "countTogether_other": "{{count}} movies together",
+    "credits": "Data from Letterboxd · Made with <3 by Jerry"
   },
   "totalFilms": {
     "eyebrow": "the year in numbers",
     "title": "Films watched",
     "entries": "diary entries · {{unique}} different films",
     "liked": "liked — {{liked}} of {{total}}",
-    "runtime": "{{hours}} hours {{minutes}} minutes of runtime"
+    "runtime": "of runtime"
   },
   "pace": {
     "eyebrow": "pace",
@@ -101,11 +105,13 @@
     "peopleInRoom": "people in the room"
   },
   "soloVsSocial": {
-    "eyebrow": "taste check",
     "titleCompany": "Company makes the movie better",
     "titleSolo": "Solo watches held up better",
-    "solo": "liked watching solo — {{liked}} of {{total}}",
-    "social": "liked watching with others — {{liked}} of {{total}}"
+    "subtitle": "Share of watches Jerry liked",
+    "winner": "Winner",
+    "solo": "Solo",
+    "social": "With others",
+    "liked": "liked {{liked}} of {{total}}"
   },
   "director": {
     "eyebrow": "director loyalty",
@@ -127,69 +133,79 @@
   "person": {
     "moviesTogether_one": "movie together",
     "moviesTogether_other": "movies together",
-    "inTheDark": "hours watched",
     "together": {
-      "eyebrow": "you & jerry",
       "title_one": "We saw {{count}} movie together",
       "title_other": "We saw {{count}} movies together",
-      "rankTied": "Tied for #{{rank}} with {{names}}",
-      "rankFirst": "You're Jerry's #1 movie buddy",
-      "rank": "You're #{{rank}} on Jerry's list",
-      "shareOfYear": "of Jerry's year",
-      "timeWatched": "{{time}} watched together",
-      "justUs_one": "{{count}} of those was just the two of you.",
-      "justUs_other": "{{count}} of those were just the two of you."
+      "rankNumber": "#{{rank}}",
+      "rankTied": "tied with {{names}}",
+      "rankFirst": "Jerry’s movie buddy",
+      "rank": "on Jerry’s list",
+      "shareOfYear": "of Jerry’s year",
+      "timeWatched": "watched together"
     },
     "spot": {
-      "eyebrow": "our spot",
-      "title": "Most of our movies were at {{venues}}",
-      "count": "<hl>{{count}}</hl> of our {{total}} movies",
-      "countAtVenue": "<venue>{{venue}} · </venue><hl>{{count}}</hl> of our {{total}} movies"
+      "title": "Most of our movies shown at…",
+      "count": "<hl>{{count}}</hl> of our {{total}} movies"
     },
     "month": {
-      "eyebrow": "our month",
       "title_one": "{{months}} was our top month",
       "title_other": "{{months}} were our top months",
       "heading_one": "{{month}} · {{count}} movie",
       "heading_other": "{{month}} · {{count}} movies"
     },
     "sharedFavorites": {
-      "eyebrow": "jerry's favorites",
       "title": "You were there for {{shared}} of Jerry’s top {{total}}",
-      "numberOne": "Jerry’s #1 movie watched this year",
+      "winner": "And the winner is",
       "together": "together · {{date}}"
     },
     "openingNight": {
-      "eyebrow": {
-        "premieres": "opening night",
-        "classics": "repertory",
-        "mix": "old & new"
-      },
       "title": {
-        "premieres": "You were Jerry's opening-night crew",
-        "classics": "You were Jerry's classics buddy",
+        "premieres": "You were Jerry’s opening-night crew",
+        "classics": "You were Jerry’s classics buddy",
         "mix": "A little old, a little new"
       },
       "newReleasesValue": "{{count}} of {{total}}",
       "newReleasesLabel": "were new releases",
       "averageYearLabel": "average release year",
-      "wholeYear": "Across Jerry’s whole year: {{percent}}% new releases, averaging {{year}}.",
+      "wholeYear": "Across Jerry’s year: {{percent}}% new releases, averaging {{year}}.",
       "oldestTogether": "oldest together",
       "newestTogether": "newest together",
-      "ratingOlderWon": "Old Good New Bad: Jerry gave older films {{older}}★ and newer ones {{fresh}}★ on average.",
-      "ratingNewerWon": "We're so back: Jerry gave newer films {{fresh}}★ and older ones {{older}}★ on average."
+      "ratingOlderWon": "<hl>Old Good New Bad:</hl> Jerry gave older films {{older}}★ and newer ones {{fresh}}★ on average.",
+      "ratingNewerWon": "<hl>We’re so back:</hl> Jerry gave newer films {{fresh}}★ and older ones {{older}}★ on average."
     },
     "card": {
       "brand": "Movies with Jerry Wrapped {{year}}",
+      "hours": "{{hours}}h",
+      "minutes": "{{minutes}}m",
+      "watched": "watched",
       "ourSpot": "our spot",
       "ourMonth": "our month",
-      "sharedFavorites": "jerry's favorites",
-      "sharedFavoritesValue": "{{shared}} of Jerry's top {{total}}",
-      "bestTogether": "jerry's top movie, watched together",
+      "sharedFavorites": "Jerry’s favorites",
+      "sharedFavoritesValue": "{{shared}} of Jerry’s top {{total}}",
       "jerrysRank": "Jerry’s #{{rank}}",
       "first": "first",
-      "latest": "last",
-      "bookend": "{{label}} · {{date}}"
+      "latest": "last"
+    }
+  },
+  "poll": {
+    "bestPicture": "Best Picture",
+    "bestPerformance": "Best Performance",
+    "bestOlderFilm": "Best Rewatch or Older Film",
+    "noAnswer": "No answer",
+    "awards": {
+      "title": "And the award goes to…",
+      "subtitle": "Your winners vs. Jerry’s"
+    },
+    "bestPictureRace": {
+      "title": "The Best Picture race",
+      "subtitle": "Everyone’s favorite of 2026",
+      "yourPick": "Your pick"
+    },
+    "recommendations": {
+      "title": "Coming attractions",
+      "subtitle": "What Jerry should watch next",
+      "byYou": "Recommended by you",
+      "from": "from {{name}}"
     }
   }
 }

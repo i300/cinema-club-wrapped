@@ -72,6 +72,26 @@ To change it:
 The deck renders fine before step 2 — a new film just shows without a poster
 and doesn't contribute to the runtime total until the cache is refreshed.
 
+### Adding the year-end poll answers
+
+Three 2026 slides come from a poll: "And the award goes to…" (the viewer's
+picks vs. Jerry's), "The Best Picture race" and "Coming attractions". They stay
+hidden until `src/data/2026/ballots.ts` has answers; that file explains what
+each slide needs.
+
+1. Add one entry per person, Jerry included.
+2. Run `npm run fetch-tmdb-2026` to get posters for films outside the diary and
+   photos of the performers (saved to `src/data/2026/tmdb-people.json`).
+
+To preview the slides with made-up answers, add `?sample-ballots` to the dev
+server's URL. Production builds ignore it.
+
+### Adding venue art
+
+"Most of our movies shown at…" uses a logo per venue, listed in
+`src/components/slides2026/venueLogos.ts`. A venue without one shows its name
+instead. Export logos as WebP, about 1000px wide, with a transparent background.
+
 ### Editing 2026 copy and adding languages
 
 Every piece of text in the 2026 deck lives in

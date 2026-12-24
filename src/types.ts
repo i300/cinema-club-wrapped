@@ -378,3 +378,18 @@ export interface PersonStats2026 {
   firstWatch: DiaryWatch | null;
   lastWatch: DiaryWatch | null;
 }
+
+/**
+ * One person's answers to the year-end poll (`data/2026/ballots.ts`). Every
+ * answer is optional; film titles match the diary CSV where the film is in it.
+ */
+export interface Ballot {
+  /** Who answered, as tagged in the diary, or "jerry". */
+  voter: string;
+  bestPicture?: string;
+  bestPerformance?: { actor: string; film?: string };
+  /** Best rewatch or older film. */
+  bestOlderFilm?: string;
+  /** What Jerry should watch next. */
+  recommendation?: string;
+}

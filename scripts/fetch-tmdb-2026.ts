@@ -14,6 +14,9 @@ import {
  * personal 2026 deck, keyed by the movie title exactly as it appears in the
  * diary CSV. The CSV is the source of truth; this is only an enrichment cache.
  *
+ * Films and performers named in the poll (`ballots.ts`) are looked up too; the
+ * performers' photos go to `tmdb-people.json`.
+ *
  * Prints a resolution report so bad matches, misses and missing runtimes are
  * visible rather than silent. Re-run after editing the CSV.
  */
@@ -22,6 +25,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, "../src/data/2026");
 const CSV_PATH = path.join(DATA_DIR, "letterboxd_2026_diary.csv");
 const OUT_PATH = path.join(DATA_DIR, "tmdb.json");
+const PEOPLE_PATH = path.join(DATA_DIR, "tmdb-people.json");
 
 /** Split one CSV line on commas, respecting double-quoted fields. */
 const splitRow = (line: string): string[] => {
@@ -50,8 +54,8 @@ const splitRow = (line: string): string[] => {
 
 interface Film {
   title: string;
-  year: number;
-  director: string;
+  /** Unknown for a film only named in the poll. */
+  year?: number;
 }
 
 const readUniqueFilms = async (): Promise<Film[]> => {
@@ -64,10 +68,8 @@ const readUniqueFilms = async (): Promise<Film[]> => {
 
   const byTitle = new Map<string, Film>();
   for (const line of lines) {
-    const [, title, year, director] = splitRow(line);
-    if (!byTitle.has(title)) {
-      byTitle.set(title, { title, year: Number(year), director });
-    }
+    const [, title, year] = splitRow(line);
+    if (!byTitle.has(title)) byTitle.set(title, { title, year: Number(year) });
   }
   return [...byTitle.values()];
 };
@@ -75,7 +77,20 @@ const readUniqueFilms = async (): Promise<Film[]> => {
 const main = async () => {
   const tmdb = createClient();
   const { tmdbOverrides } = await import("../src/data/2026/tmdbOverrides.ts");
+  const { ballots } = await import("../src/data/2026/ballots.ts");
   const films = await readUniqueFilms();
+  const known = new Set(films.map((film) => film.title));
+  for (const ballot of ballots) {
+    for (const title of [
+      ballot.bestPicture,
+      ballot.bestOlderFilm,
+      ballot.recommendation,
+    ]) {
+      if (!title || known.has(title)) continue;
+      known.add(title);
+      films.push({ title });
+    }
+  }
 
   console.log(`Resolving ${films.length} unique 2026 films against TMDB...\n`);
 
@@ -84,6 +99,7 @@ const main = async () => {
 
   for (const film of films) {
     const override = tmdbOverrides[film.title];
+    const label = `${film.title} (${film.year ?? "from the poll"})`;
     try {
       let searchHit: { id: number } | null = null;
 
@@ -98,7 +114,7 @@ const main = async () => {
       }
 
       if (!searchHit) {
-        console.log(`  ✗  ${film.title} (${film.year}) — no match`);
+        console.log(`  ✗  ${label} — no match`);
         flags.push(`MISS: ${film.title}`);
         continue;
       }
@@ -124,7 +140,9 @@ const main = async () => {
         details.title.toLowerCase() !== film.title.toLowerCase() &&
         !override?.tmdbId;
       const yearDrifted =
-        resolvedYear !== 0 && Math.abs(resolvedYear - film.year) > 1;
+        film.year !== undefined &&
+        resolvedYear !== 0 &&
+        Math.abs(resolvedYear - film.year) > 1;
       const noRuntime = !details.runtime;
 
       const marks: string[] = [];
@@ -134,7 +152,7 @@ const main = async () => {
       if (override) marks.push("override");
 
       console.log(
-        `  ${marks.some((m) => m !== "override") ? "⚠" : "✓"}  ${film.title} (${film.year})` +
+        `  ${marks.some((m) => m !== "override") ? "⚠" : "✓"}  ${label}` +
           (marks.length ? `  [${marks.join(", ")}]` : "")
       );
       if (titleDrifted) flags.push(`TITLE DRIFT: "${film.title}" → "${details.title}"`);
@@ -147,6 +165,16 @@ const main = async () => {
   }
 
   await fs.writeFile(OUT_PATH, JSON.stringify(lookup, null, 2) + "\n", "utf-8");
+
+  const photos: Record<string, string | null> = {};
+  for (const { bestPerformance } of ballots) {
+    const actor = bestPerformance?.actor;
+    if (!actor || actor in photos) continue;
+    const { results } = await tmdb.search.people({ query: actor });
+    photos[actor] = results[0]?.profile_path ?? null;
+    if (!photos[actor]) flags.push(`NO PHOTO: ${actor}`);
+  }
+  await fs.writeFile(PEOPLE_PATH, JSON.stringify(photos, null, 2) + "\n", "utf-8");
 
   console.log(
     `\n✅  Wrote ${Object.keys(lookup).length}/${films.length} films to ${path.relative(process.cwd(), OUT_PATH)}`

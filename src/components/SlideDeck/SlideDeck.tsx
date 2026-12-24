@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, animate } from "framer-motion";
 import type { ReactNode } from "react";
 import clsx from "clsx";
+import GalaFrame from "../gala/GalaFrame";
 import ProgressBar from "../ProgressBar/ProgressBar";
 
 interface SlideDeckProps {
@@ -9,6 +10,8 @@ interface SlideDeckProps {
   slides: ReactNode[];
   /** Extra classes for the deck wrapper (e.g. a per-year theme class). */
   className?: string;
+  /** "gala" draws the 2026 gold frame and keeps the slides inside it. */
+  variant?: "default" | "gala";
 }
 
 /**
@@ -16,10 +19,11 @@ interface SlideDeckProps {
  * year's wrapped. Owns the drag gesture, arrow/space keys, and the progress
  * bar; knows nothing about what a slide contains.
  */
-const SlideDeck = ({ slides, className }: SlideDeckProps) => {
+const SlideDeck = ({ slides, className, variant = "default" }: SlideDeckProps) => {
   const [index, setIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
+  const gala = variant === "gala";
 
   useEffect(() => {
     const handleResize = () => {
@@ -65,9 +69,18 @@ const SlideDeck = ({ slides, className }: SlideDeckProps) => {
         className
       )}
     >
-      <ProgressBar totalSlides={slides.length} currentSlide={index} inset />
+      <ProgressBar totalSlides={slides.length} currentSlide={index} inset variant={variant} />
+      {gala && <GalaFrame />}
 
-      <div className="w-full h-full pt-16 pb-2 max-md:pt-12 relative overflow-hidden">
+      <div
+        className={clsx(
+          "overflow-hidden",
+          gala
+            ? // Just inside the frame's inner rule, so slides never cross it.
+              "absolute inset-[18px] md:inset-[26px]"
+            : "relative w-full h-full pt-16 pb-2 max-md:pt-12"
+        )}
+      >
         <motion.div
           className="flex h-full cursor-grab active:cursor-grabbing select-none"
           ref={containerRef}
@@ -104,7 +117,10 @@ const SlideDeck = ({ slides, className }: SlideDeckProps) => {
           {slides.map((slide, i) => (
             <div
               key={i}
-              className="w-full h-full flex shrink-0 items-start md:justify-center md:items-center px-2"
+              className={clsx(
+                "w-full h-full flex shrink-0",
+                !gala && "items-start md:justify-center md:items-center px-2"
+              )}
             >
               {slide}
             </div>

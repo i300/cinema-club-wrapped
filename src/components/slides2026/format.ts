@@ -9,6 +9,10 @@ export const posterOf = (watch: DiaryWatch): PosterLike => ({
   title: watch.title,
 });
 
+/** "alex" -> "Alex". The diary tags people in lowercase. */
+export const displayName = (name: string): string =>
+  name.charAt(0).toUpperCase() + name.slice(1);
+
 const parse = (iso: string): Date => new Date(`${iso}T00:00:00Z`);
 
 /** "22nd" */
@@ -81,6 +85,35 @@ export const companions = (people: string[]): string =>
     ? t("format.soloWatch")
     : t("format.withPeople", { names: nameList(people) });
 
+/** More companions than this get shortened to two names "& N others". */
+const COMPANIONS_MAX = 3;
+
+/**
+ * Who else was at a movie `viewer` saw with Jerry: "with Michael, Nir & 6
+ * others". Names in `known` (best known first) are the ones kept. Null when it
+ * was just the two of them.
+ */
+export const otherCompanions = (
+  watch: DiaryWatch,
+  viewer: string,
+  known: string[]
+): string | null => {
+  const others = watch.people.filter((name) => name !== viewer);
+  if (others.length === 0) return null;
+  const familiar = known.filter((name) => others.includes(name));
+  const rest = others.filter((name) => !known.includes(name));
+  const ordered = [...familiar, ...rest];
+  if (ordered.length <= COMPANIONS_MAX) {
+    return t("format.withPeople", {
+      names: nameList([...familiar.sort(), ...rest].map(displayName)),
+    });
+  }
+  return t("format.withOthers", {
+    names: commaList(ordered.slice(0, 2).sort().map(displayName)),
+    count: ordered.length - 2,
+  });
+};
+
 /**
  * How to show a venue tag to `viewer`: a label from the `venues` section of
  * the translations, "your place" for the viewer's own "<name>'s" tag,
@@ -96,7 +129,7 @@ export const venueLabel = (tag: string, viewer: string): string => {
   if (owner) {
     return owner === viewer
       ? t("format.yourPlace")
-      : t("format.someonesPlace", { owner });
+      : t("format.someonesPlace", { owner: displayName(owner) });
   }
   return tag;
 };

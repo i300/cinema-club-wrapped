@@ -61,7 +61,12 @@ function App() {
         </AnimatePresence>
       </div>
 
-      {year !== null && <BackButton onClick={() => setYear(null)} />}
+      {year !== null && (
+        <BackButton
+          onClick={() => setYear(null)}
+          variant={year === 2026 ? "gala" : "default"}
+        />
+      )}
     </div>
   );
 }
