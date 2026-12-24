@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import enrichedMovies2025Data from "./data/2025/enriched-movies.json";
 import AppBackground from "./components/AppBackground/AppBackground";
@@ -7,6 +7,7 @@ import LandingPage from "./components/LandingPage/LandingPage";
 import YearWrapped from "./components/YearWrapped/YearWrapped";
 import Wrapped2026 from "./components/Wrapped2026/Wrapped2026";
 import ComingSoon from "./components/ComingSoon/ComingSoon";
+import { useYearRoute } from "./hooks/useYearRoute";
 import type { EnrichedMovie } from "./types";
 
 const enrichedMovies2025 = enrichedMovies2025Data as EnrichedMovie[];
@@ -20,7 +21,7 @@ const fade = {
 
 function App() {
   // null means the landing page is showing
-  const [year, setYear] = useState<number | null>(null);
+  const [year, setYear] = useYearRoute();
 
   useEffect(() => {
     if (year === null) {
@@ -35,7 +36,7 @@ function App() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [year]);
+  }, [year, setYear]);
 
   return (
     <div className="w-full h-full relative overflow-hidden">
