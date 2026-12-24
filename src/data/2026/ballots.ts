@@ -6,7 +6,7 @@ import type { Ballot } from "../../types";
  *
  * - "And the award goes to…" needs a `bestPicture` from Jerry. A viewer who
  *   hasn't answered sees only Jerry's winners.
- * - "The Best Picture race" needs a `bestPicture` from two or more friends.
+ * - "The Best Picture race" needs a `bestPicture` from two or more people.
  * - "Coming attractions" needs a `recommendation` from any friend.
  *
  * Write film titles as they appear in the diary CSV, so posters already in the

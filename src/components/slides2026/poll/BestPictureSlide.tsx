@@ -3,16 +3,14 @@ import GalaSlide, { GalaAside, GalaTitle } from "../../gala/GalaSlide";
 import GalaPoster from "../../gala/GalaPoster";
 import { t } from "../../../i18n";
 import { displayName } from "../format";
-import { friendBallots, posterFor, type PollSlideProps } from "./types";
+import { bestPictureEntries, posterFor, type PollSlideProps } from "./types";
 
 /** Posters this many or fewer get the big two-per-row layout on phones. */
 const TWO_PER_ROW_MAX = 4;
 
-/** Everyone's Best Picture side by side, with the viewer's tagged. */
+/** Everyone's Best Picture side by side, Jerry's too, with the viewer's tagged. */
 const BestPictureSlide = ({ ballots, viewer, tmdb }: PollSlideProps) => {
-  const entries = friendBallots(ballots).flatMap(({ voter, bestPicture }) =>
-    bestPicture ? [{ voter, title: bestPicture }] : []
-  );
+  const entries = bestPictureEntries(ballots);
 
   return (
     <GalaSlide
